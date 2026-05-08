@@ -1,0 +1,169 @@
+﻿
+@model OutwardPaymentModel
+@{
+    ViewData["Title"] = "Payment "; 
+}
+ 
+<form asp-action="OutTxnView" enctype="multipart/form-data" method="get">
+    <div class="row">
+        <div class="col-sm-8">
+            <div class="card">
+                <div class="card-header">@ViewData["Title"] : Transfer {@Model.TxnNo }</div>                     
+                <div class="card-body">
+                    <input asp-for="Data1" type="hidden" />
+                    <input asp-for="TxnNo" type="hidden" />
+
+                    <div class="input-group input-group-sm mb-1">
+                        <div class="input-group-prepend">
+                            <span class="input-group-text" style="width: 150px; ">Txn No:</span>
+                        </div>
+                        <input asp-for="TxnNo" class="form-control  form-control-sm border border-info" readonly />
+                    </div>
+                    <div class="input-group input-group-sm mb-1">
+                        <div class="input-group-prepend">
+                            <span class="input-group-text" style="width: 150px; ">MsgId:</span>
+                        </div>
+                        <input asp-for="MsgId" class="form-control  form-control-sm border border-info" readonly />
+                    </div>
+                    <div class="input-group input-group-sm mb-1">
+                        <div class="input-group-prepend">
+                            <span class="input-group-text" style="width: 150px; ">CreDtTm:</span>
+                        </div>
+                        <input asp-for="CreDtTm" class="form-control  form-control-sm border border-info" readonly />
+                    </div>
+                    <div class="input-group input-group-sm mb-1">
+                        <div class="input-group-prepend">
+                            <span class="input-group-text" style="width: 150px; ">InstgAgt:</span>
+                        </div>
+                        <input asp-for="BankId" class="form-control  form-control-sm border border-info" readonly />
+                    </div>
+                    <div class="input-group input-group-sm mb-1">
+                        <div class="input-group-prepend">
+                            <span class="input-group-text" style="width: 150px; ">InstrId:</span>
+                        </div>
+                        <input asp-for="InstrId" class="form-control  form-control-sm border border-info" readonly />
+                    </div>
+                    <div class="input-group input-group-sm mb-1">
+                        <div class="input-group-prepend">
+                            <span class="input-group-text" style="width: 150px; ">EndToEndId:</span>
+                        </div>
+                        <input asp-for="EndToEndId" class="form-control  form-control-sm border border-info" readonly />
+                    </div>
+                    <div class="input-group input-group-sm mb-1">
+                        <div class="input-group-prepend">
+                            <span class="input-group-text" style="width: 150px; ">TxId:</span>
+                        </div>
+                        <input asp-for="TxId" class="form-control  form-control-sm border border-info" readonly />
+                    </div>
+                    <div class="input-group input-group-sm mb-1">
+                        <div class="input-group-prepend">
+                            <span class="input-group-text" style="width: 150px; ">Ccy:</span>
+                        </div>
+                        <input asp-for="Ccy" class="form-control  form-control-sm border border-info" readonly />
+                    </div>
+                    <div class="input-group input-group-sm mb-1">
+                        <div class="input-group-prepend">
+                            <span class="input-group-text" style="width: 150px; ">IntrBkSttlmAmt:</span>
+                        </div>
+                        <input asp-for="Amount" class="form-control  form-control-sm border border-info" readonly />
+                    </div>
+                    <div class="input-group input-group-sm mb-1">
+                        <div class="input-group-prepend">
+                            <span class="input-group-text" style="width: 150px; ">IntrBkSttlmDt:</span>
+                        </div>
+                        <input asp-for="IntrBkSttlmDt" class="form-control  form-control-sm border border-info" readonly />
+                    </div>
+                    <div class="input-group input-group-sm mb-1">
+                        <div class="input-group-prepend">
+                            <span class="input-group-text" style="width: 150px; ">DbtrNm:</span>
+                        </div>
+                        <input asp-for="DbtrNm" class="form-control  form-control-sm border border-info" readonly />
+                    </div>
+                    <div class="input-group input-group-sm mb-1">
+                        <div class="input-group-prepend">
+                            <span class="input-group-text" style="width: 150px; ">DbtrAcct:</span>
+                        </div>
+                        <input asp-for="DbtrAcct" class="form-control  form-control-sm border border-info" readonly />
+                    </div>
+                    <div class="input-group input-group-sm mb-1">
+                        <div class="input-group-prepend">
+                            <span class="input-group-text" style="width: 150px; ">DbtrAgt:</span>
+                        </div>
+                        <input asp-for="DbtrAgt" class="form-control  form-control-sm border border-info" readonly />
+                    </div>
+                    <div class="input-group input-group-sm mb-1">
+                        <div class="input-group-prepend">
+                            <span class="input-group-text" style="width: 150px; ">CdtrNm:</span>
+                        </div>
+                        <input asp-for="CdtrNm" class="form-control  form-control-sm border border-info" readonly />
+                    </div> 
+                    <div class="input-group input-group-sm mb-1">
+                        <div class="input-group-prepend">
+                            <span class="input-group-text" style="width: 150px; ">CdtrAcct:</span>
+                        </div>
+                        <input asp-for="CdtrAcct" class="form-control  form-control-sm border border-info" readonly />
+                    </div>
+                    <div class="input-group input-group-sm mb-1">
+                        <div class="input-group-prepend">
+                            <span class="input-group-text" style="width: 150px; ">CdtrAgt:</span>
+                        </div>
+                        <input asp-for="CdtrAgt" class="form-control  form-control-sm border border-info" readonly />
+                    </div> 
+                    <div class="input-group input-group-sm mb-1">
+                        <div class="input-group-prepend">
+                            <span class="input-group-text" style="width: 150px; ">RmtInf:</span>
+                        </div>
+                        <input asp-for="RmtInf" class="form-control  form-control-sm border border-info" readonly />
+                    </div>
+                    <div class="input-group input-group-sm mb-1">
+                        <div class="input-group-prepend">
+                            <span class="input-group-text" style="width: 150px; ">CbsStat:</span>
+                        </div>
+                        <input asp-for="CbsStat" class="form-control  form-control-sm border border-info" readonly />
+                    </div>
+                    <div class="input-group input-group-sm mb-1">
+                        <div class="input-group-prepend">
+                            <span class="input-group-text" style="width: 150px; ">CBSRef:</span>
+                        </div>
+                        <input asp-for="CBSRef" class="form-control  form-control-sm border border-info" readonly />
+                    </div>
+                    <div class="input-group input-group-sm mb-1">
+                        <div class="input-group-prepend">
+                            <span class="input-group-text" style="width: 150px; ">CBSMessage:</span>
+                        </div>
+                        <input asp-for="CBSMessage" class="form-control  form-control-sm border border-info" readonly />
+                    </div> 
+                </div>
+                 
+            </div>
+        </div>
+        <div class="col-sm-4">
+            <div class="card">
+                <div class="card-header">Activities</div>
+                <div class="card-body">
+                    <ul class="list-group">
+                        <li class="list-group-item">
+                            <a asp-action="outdownload" asp-route-txnno="@Model.TxnNo" asp-route-type="1"><i class="fa fa-download"></i> Request to Rswitch -pacs.008.001.08</a>
+                        </li>
+                        <li class="list-group-item">
+                            <a asp-action="outdownload" asp-route-txnno="@Model.TxnNo" asp-route-type="2"><i class="fa fa-download"></i>Rswitch Response -pacs.002.001.10(Async)</a>
+                        </li>
+                        <li class="list-group-item">
+                            <a asp-action="outdownload" asp-route-txnno="@Model.TxnNo" asp-route-type="3"><i class="fa fa-download"></i> Rswitch Response -pacs.002.001.10(CallBack)</a>
+                        </li>
+                        <li class="list-group-item">
+                            <a asp-action="outdownload" asp-route-txnno="@Model.TxnNo" asp-route-type="4"><i class="fa fa-download"></i> Request to CBS -pacs.002.001.10(Callback)</a>
+                        </li>
+                        <li class="list-group-item">
+                            <a asp-action="outdownload" asp-route-txnno="@Model.TxnNo" asp-route-type="5"><i class="fa fa-download"></i> Response from ECW</a>
+                        </li>
+                        <li class="list-group-item">
+                            <a data-dismiss="modal"><i class="fa fa-close"></i> Close</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+        </div>
+    </div>
+</form>

@@ -1,0 +1,108 @@
+﻿body {
+    font-family: "Poppins", sans-serif;
+    color: #212529;
+    font-weight: 200 !important;
+}
+
+/* Styles for validation helpers
+-----------------------------------------------------------*/
+.field-validation-error {
+    color: #f00;
+    font-size: 10px;
+}
+
+.field-validation-valid {
+    display: none;
+}
+
+.input-validation-error {
+    border: 1px solid #f00 !important;
+    background-color: #fee !important;
+}
+
+.validation-summary-errors {
+    font-weight: normal;
+    color: #f00;
+    font-size: 12px;
+}
+
+.validation-summary-valid {
+    display: none;
+}
+
+.validation-summary-errors ul {
+    list-style: none;
+}
+
+.validation-summary-errors span {
+    font-weight: bold;
+}
+
+.field-error-box {
+    color: #f00;
+    font-size: 10px;
+    background-color: #ffcccc;
+    margin: 3px 0;
+    padding: 3px 7px;
+    border-radius: 4px;
+    border: 1px solid #ff6666;
+}
+
+.field-error-box i {
+    margin-right: 5px;
+}
+/*--------------------------------------------------------------*/
+
+.container-scroller {
+    overflow: hidden;
+}
+
+.auth.register-bg-1 {
+    background: url("../images/account_bg.jpg") center center no-repeat;
+    background-size: auto;
+    background-size: cover;
+}
+
+.content-wrapper {
+    background: #F3F3F3;
+    padding: 1.5rem 1.7rem;
+    width: 100%;
+    -webkit-box-flex: 1;
+    -ms-flex-positive: 1;
+    flex-grow: 1;
+}
+
+.auth {
+    min-height: 100vh;
+}
+
+    .auth.theme-one .auto-form-wrapper {
+        background: #fff;
+        padding: 40px 40px 10px;
+        border-radius: 4px;
+        -webkit-box-shadow: 0 -25px 37.7px 11.3px rgba(37,48,133, 0.1);
+        box-shadow: 0 -25px 37.7px 11.3px rgba(37,48,133, 0.1);
+    }
+
+.auth.theme-one .auto-form-wrapper .form-group .input-group .form-control, .auth.theme-one .auto-form-wrapper .form-group .asColorPicker-wrap .form-control, .auth.theme-one .auto-form-wrapper .form-group .input-group .asColorPicker-input, .auth.theme-one .auto-form-wrapper .form-group .asColorPicker-wrap .asColorPicker-input, .auth.theme-one .auto-form-wrapper .form-group .input-group .dataTables_wrapper select, .dataTables_wrapper .auth.theme-one .auto-form-wrapper .form-group .input-group select, .auth.theme-one .auto-form-wrapper .form-group .asColorPicker-wrap .dataTables_wrapper select, .dataTables_wrapper .auth.theme-one .auto-form-wrapper .form-group .asColorPicker-wrap select, .auth.theme-one .auto-form-wrapper .form-group .input-group .jsgrid .jsgrid-table .jsgrid-filter-row input[type="text"], .jsgrid .jsgrid-table .jsgrid-filter-row .auth.theme-one .auto-form-wrapper .form-group .input-group input[type="text"], .auth.theme-one .auto-form-wrapper .form-group .asColorPicker-wrap .jsgrid .jsgrid-table .jsgrid-filter-row input[type="text"], .jsgrid .jsgrid-table .jsgrid-filter-row .auth.theme-one .auto-form-wrapper .form-group .asColorPicker-wrap input[type="text"], .auth.theme-one .auto-form-wrapper .form-group .input-group .jsgrid .jsgrid-table .jsgrid-filter-row select, .jsgrid .jsgrid-table .jsgrid-filter-row .auth.theme-one .auto-form-wrapper .form-group .input-group select, .auth.theme-one .auto-form-wrapper .form-group .asColorPicker-wrap .jsgrid .jsgrid-table .jsgrid-filter-row select, .jsgrid .jsgrid-table .jsgrid-filter-row .auth.theme-one .auto-form-wrapper .form-group .asColorPicker-wrap select, .auth.theme-one .auto-form-wrapper .form-group .input-group .jsgrid .jsgrid-table .jsgrid-filter-row input[type="number"], .jsgrid .jsgrid-table .jsgrid-filter-row .auth.theme-one .auto-form-wrapper .form-group .input-group input[type="number"], .auth.theme-one .auto-form-wrapper .form-group .asColorPicker-wrap .jsgrid .jsgrid-table .jsgrid-filter-row input[type="number"], .jsgrid .jsgrid-table .jsgrid-filter-row .auth.theme-one .auto-form-wrapper .form-group .asColorPicker-wrap input[type="number"], .auth.theme-one .auto-form-wrapper .form-group .input-group .select2-container--default .select2-selection--single, .select2-container--default .auth.theme-one .auto-form-wrapper .form-group .input-group .select2-selection--single, .auth.theme-one .auto-form-wrapper .form-group .asColorPicker-wrap .select2-container--default .select2-selection--single, .select2-container--default .auth.theme-one .auto-form-wrapper .form-group .asColorPicker-wrap .select2-selection--single, .auth.theme-one .auto-form-wrapper .form-group .input-group .select2-container--default .select2-selection--single .select2-search__field, .select2-container--default .select2-selection--single .auth.theme-one .auto-form-wrapper .form-group .input-group .select2-search__field, .auth.theme-one .auto-form-wrapper .form-group .asColorPicker-wrap .select2-container--default .select2-selection--single .select2-search__field, .select2-container--default .select2-selection--single .auth.theme-one .auto-form-wrapper .form-group .asColorPicker-wrap .select2-search__field, .auth.theme-one .auto-form-wrapper .form-group .input-group .tt-hint, .auth.theme-one .auto-form-wrapper .form-group .asColorPicker-wrap .tt-hint, .auth.theme-one .auto-form-wrapper .form-group .input-group .tt-query, .auth.theme-one .auto-form-wrapper .form-group .asColorPicker-wrap .tt-query, .auth.theme-one .auto-form-wrapper .form-group .input-group .typeahead, .auth.theme-one .auto-form-wrapper .form-group .asColorPicker-wrap .typeahead {
+    border: 1px solid #cfd5db;
+    border-right-color: rgb(207, 213, 219);
+    border-right-style: solid;
+    border-right-width: 1px;
+    border-right: none;
+    border-radius: 6px 0 0 6px;
+    height: 44px;
+    line-height: 4px;
+    display: inline-block;
+    padding-top: 0px;
+    padding-bottom: 0px;
+}
+.btn-primary {
+    color: #fac500;
+    background-color: #253085;
+    border-color: #253085;
+}
+.input-group-text {
+    color: #fac500;
+    background-color: #e9ecef;
+}

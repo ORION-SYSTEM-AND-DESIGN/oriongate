@@ -1,0 +1,72 @@
+﻿@model User
+@{
+    ViewData["Title"] = "Security";
+    var usrprofile = ViewData["UserGroups"] as List<SelectListItem>;
+}
+
+<div class="card small">
+    <div class="card-header bg-transparent">
+        @ViewData["Title"] : Modify User
+    </div>
+    <div class="card-body">
+        <form asp-action="amendUser" method="post" autocomplete="off" class="form-horizontal" role="form" id="amendUserform">
+            <div class="form-group row">
+                <div class="col-md-12">
+                    <div asp-validation-summary="ModelOnly"></div>
+                    @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+                </div>
+                <input asp-for="UserCode" type="hidden" />
+                <input asp-for="ProfileName" type="hidden" /> 
+                <input asp-for="Pwd" type="hidden" />  
+            </div>
+
+            <div class="form-group row">
+                    <label asp-for="ProfileName" class="col-md-4 col-form-label"></label>
+                    <div class="col-md-8">
+                        <select asp-for="ProfileCode" asp-items="usrprofile" class="form-control"><option>----Select Profile----</option></select>
+                        <span asp-validation-for="ProfileCode" class="text-danger"></span>
+                    </div>
+                </div>
+            <div class="form-group row">
+                <label asp-for="UserName" class="col-md-4 col-form-label"></label>
+                <div class="col-md-8">
+                    <input asp-for="UserName" class="form-control" />
+                    <span asp-validation-for="UserName" class="text-danger"></span>
+                </div>
+            </div>
+            <div class="form-group row">
+                <label asp-for="FullNames" class="col-md-4 col-form-label"></label>
+                <div class="col-md-8">
+                    <input asp-for="FullNames" class="form-control" />
+                    <span asp-validation-for="FullNames" class="text-danger"></span>
+                </div>
+            </div>
+            <div class="form-group row">
+                <label asp-for="PhoneNo" class="col-md-4 col-form-label"></label>
+                <div class="col-md-8">
+                    <input asp-for="PhoneNo" class="form-control" />
+                    <span asp-validation-for="PhoneNo" class="text-danger"></span>
+                </div>
+            </div>
+            <div class="form-group row">
+                <label asp-for="Email" class="col-md-4 col-form-label"></label>
+                <div class="col-md-8">
+                    <input asp-for="Email" class="form-control" />
+                    <span asp-validation-for="Email" class="text-danger"></span>
+                </div>
+            </div>
+            <div class="form-group row">
+                <div class="offset-sm-4 col-sm-8">
+                    <button type="submit" class="btn btn-outline-info   form-control-sm  btn-sm"><i class="fa fa-check"></i>Submit  </button>
+                    <a class="btn btn-outline-danger  form-control-sm  btn-sm" data-dismiss="modal"><i class="fa fa-close"></i> Cancel</a>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts{
+    <partial name="_ValidationScriptsPartial" />
+    <script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"></script>
+}
+

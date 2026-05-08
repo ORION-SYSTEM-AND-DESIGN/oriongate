@@ -1,0 +1,22 @@
+﻿@model UserLoginModel
+@{
+    ViewData["Title"] = "OrionGate-User Authentication";
+    Layout = "_LayoutAccount";
+}
+
+
+<!-- Login Form -->
+<form method="post" asp-route-returnurl="@ViewData["ReturnUrl"]">
+    <div>
+        <input asp-for="Username" class="fadeIn second account-control" />
+        <span asp-validation-for="Username"></span>
+    </div>
+    <div>
+        <input asp-for="Password" class="fadeIn third account-control" />
+        <span asp-validation-for="Password"></span>
+    </div>
+
+    <button type="submit" class="form-submit fadeIn fourth mb-3"><i class="fa fa-check"></i> Log In</button>
+
+</form>
+

@@ -1,0 +1,38 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>netcoreapp3.1</TargetFramework>
+    <AspNetCoreHostingModel>InProcess</AspNetCoreHostingModel>
+    <UserSecretsId>0eb42350-0728-4f96-8775-05bfc5513e4c</UserSecretsId>
+    <Version>2.1.5</Version>
+    <Description>OrionGateSTPA-Rswitch Integration API</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Remove="Controllers\TransactionController.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Bmat.Tools.DbConnection" Version="1.0.3" />
+    <PackageReference Include="Bmat.Tools.Security" Version="1.0.0" />
+    <PackageReference Include="Dapper" Version="2.0.143" />
+    <PackageReference Include="Microsoft.AspNetCore.Mvc.NewtonsoftJson" Version="3.1.9" />
+    <PackageReference Include="Microsoft.AspNetCore.Mvc.Razor.RuntimeCompilation" Version="3.1.32" />
+    <PackageReference Include="Microsoft.VisualStudio.Web.CodeGeneration.Design" Version="3.1.5" />
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\DBL\DBL.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="Bmat.Security">
+      <HintPath>..\DBL\bin\Debug\netcoreapp2.2\Bmat.Security.dll</HintPath>
+    </Reference>
+    <Reference Include="Bmat.Tools.DbManager">
+      <HintPath>..\DBL\bin\Debug\netcoreapp2.2\Bmat.Tools.DbManager.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+
+</Project>

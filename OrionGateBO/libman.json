@@ -1,0 +1,148 @@
+{
+  "version": "1.0",
+  "defaultProvider": "cdnjs",
+  "libraries": [
+    {
+      "library": "twitter-bootstrap@4.4.0",
+      "destination": "wwwroot/lib/bootstrap/",
+      "files": [
+        "css/bootstrap-grid.css",
+        "css/bootstrap-grid.css.map",
+        "css/bootstrap-grid.min.css",
+        "css/bootstrap-grid.min.css.map",
+        "css/bootstrap-reboot.css",
+        "css/bootstrap-reboot.css.map",
+        "css/bootstrap-reboot.min.css",
+        "css/bootstrap-reboot.min.css.map",
+        "css/bootstrap.css",
+        "css/bootstrap.css.map",
+        "css/bootstrap.min.css",
+        "css/bootstrap.min.css.map",
+        "js/bootstrap.bundle.js",
+        "js/bootstrap.bundle.js.map",
+        "js/bootstrap.bundle.min.js",
+        "js/bootstrap.bundle.min.js.map",
+        "js/bootstrap.js",
+        "js/bootstrap.js.map",
+        "js/bootstrap.min.js",
+        "js/bootstrap.min.js.map"
+      ]
+    },
+    {
+      "library": "jquery@3.5.0",
+      "destination": "wwwroot/lib/jquery/",
+      "files": [
+        "jquery.js",
+        "jquery.min.js",
+        "jquery.min.map",
+        "jquery.slim.js",
+        "jquery.slim.min.js",
+        "jquery.slim.min.map"
+      ]
+    },
+    {
+      "library": "datatables@1.10.21",
+      "destination": "wwwroot/lib/datatables/",
+      "files": [
+        "js/jquery.dataTables.min.js",
+        "css/dataTables.bootstrap.css",
+        "css/dataTables.bootstrap.min.css",
+        "css/dataTables.bootstrap4.css",
+        "css/dataTables.bootstrap4.min.css",
+        "css/jquery.dataTables.css",
+        "css/jquery.dataTables.min.css",
+        "images/sort_asc.png",
+        "images/sort_asc_disabled.png",
+        "images/sort_both.png",
+        "images/sort_desc.png",
+        "images/sort_desc_disabled.png",
+        "js/dataTables.bootstrap.js",
+        "js/dataTables.bootstrap.min.js",
+        "js/dataTables.bootstrap4.js",
+        "js/dataTables.bootstrap4.min.js",
+        "js/dataTables.dataTables.js",
+        "js/dataTables.dataTables.min.js",
+        "js/jquery.dataTables.js"
+      ]
+    },
+    {
+      "provider": "unpkg",
+      "library": "@microsoft/signalr@latest",
+      "destination": "wwwroot/lib/signalr/",
+      "files": [
+        "dist/browser/signalr.js",
+        "dist/browser/signalr.js.map",
+        "dist/browser/signalr.min.js",
+        "dist/browser/signalr.min.js.map"
+      ]
+    },
+    {
+      "library": "file-uploader@5.16.2",
+      "destination": "wwwroot/lib/file-uploader/",
+      "files": [
+        "jquery.fine-uploader/continue.gif",
+        "jquery.fine-uploader/edit.gif",
+        "jquery.fine-uploader/fine-uploader-new.css",
+        "jquery.fine-uploader/fine-uploader-new.min.css",
+        "jquery.fine-uploader/fine-uploader-new.min.css.map",
+        "jquery.fine-uploader/jquery.fine-uploader.js",
+        "jquery.fine-uploader/jquery.fine-uploader.js.map",
+        "jquery.fine-uploader/jquery.fine-uploader.min.js",
+        "jquery.fine-uploader/jquery.fine-uploader.min.js.map",
+        "jquery.fine-uploader/loading.gif",
+        "jquery.fine-uploader/pause.gif",
+        "jquery.fine-uploader/processing.gif",
+        "jquery.fine-uploader/retry.gif",
+        "jquery.fine-uploader/trash.gif",
+        "jquery.fine-uploader/placeholders/not_available-generic.png",
+        "jquery.fine-uploader/placeholders/waiting-generic.png"
+      ]
+    },
+    {
+      "library": "font-awesome@4.7.0",
+      "destination": "wwwroot/lib/font-awesome/",
+      "files": [
+        "css/font-awesome.min.css",
+        "css/font-awesome.css",
+        "fonts/fontawesome-webfont.eot",
+        "fonts/fontawesome-webfont.svg",
+        "fonts/fontawesome-webfont.ttf",
+        "fonts/fontawesome-webfont.woff",
+        "fonts/fontawesome-webfont.woff2",
+        "fonts/FontAwesome.otf"
+      ]
+    },
+    {
+      "library": "MaterialDesign-Webfont@3.4.93",
+      "destination": "wwwroot/lib/mdw/",
+      "files": [
+        "css/materialdesignicons.min.css",
+        "css/materialdesignicons.css",
+        "fonts/materialdesignicons-webfont.eot",
+        "fonts/materialdesignicons-webfont.svg",
+        "fonts/materialdesignicons-webfont.ttf",
+        "fonts/materialdesignicons-webfont.woff",
+        "fonts/materialdesignicons-webfont.woff2"
+      ]
+    },
+    {
+      "library": "knockout@3.5.1",
+      "destination": "wwwroot/lib/knockout/",
+      "files": [
+        "knockout-latest.js"
+      ]
+    },
+    {
+      "library": "limonte-sweetalert2@11.0.17",
+      "destination": "wwwroot/lib/sweetalert2/",
+      "files": [
+        "sweetalert2.min.js",
+        "sweetalert2.all.js",
+        "sweetalert2.all.min.js",
+        "sweetalert2.css",
+        "sweetalert2.js",
+        "sweetalert2.min.css"
+      ]
+    }
+  ]
+}

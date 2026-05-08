@@ -1,0 +1,182 @@
+﻿ 
+
+@model IEnumerable<Profile>
+@{
+    ViewData["Title"] = "Security";
+} 
+<div class="card small">
+    <div class="card-header d-flex align-items-center bg-transparent">
+        <div class="text-muted flex-grow-1">
+            @ViewData["Title"] : Profiles List
+        </div>
+        <div>
+            <form method="get" asp-action="groups">
+                <div class="input-group">
+                    <div class="input-group-append">
+                        <a href="javascript:viewAddGroup();" class="btn btn-outline-info  btn-sm "><i class="fa fa-plus-circle"></i> Add Profile</a>
+                        <a asp-action="AllUsers" class="btn btn-outline-info  btn-sm "><i class="fa fa-users"></i> All Users</a>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+    <div class="card-body">
+        <table class="table table-sm table-bordered table-striped" id="grp" style="width:100%;">
+            <thead>
+                <tr>
+                    <th></th>
+                    <th>Group Name</th>
+                    <th>Description</th>
+                    <th>E-Mail</th>
+                    <th>Status</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td><i class="fa fa-group"></i></td>
+                        <td>@item.ProfileName</td>
+                        <td>@item.Descr</td>
+                        <td>@item.GroupMail</td>
+                        <td>@item.StatusName</td>
+                        <td class="text-right">  
+                        <a asp-action="ManageGroup" asp-route-code="@item.ProfileCode.ToGuid()"><span class="fa fa-cogs"></span> Manage</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+
+    </div>
+    <!--Add Profile -->
+    <div class="modal fade" id="viewAddGroup" role="dialog" aria-labelledby="myModalLabel"
+         aria-hidden="true">
+        <div class="modal-dialog" id="viewAddGroup_modal" role="document">
+            <div class="modal-content">
+                <div class="modal-body" id="viewAddGroup_modal_body">
+                    <div id="viewAddGroup_dets">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+</div>
+   
+@section css{
+    <link href="~/css/mydatatable.min.css" rel="stylesheet" />
+    <link href="~/lib/sweetalert2/sweetalert2.min.css" rel="stylesheet" />
+}
+ 
+@section Scripts{
+    <script src="~/js/mydatatable.min.js"></script>
+    <script src="~/lib/sweetalert2/sweetalert2.min.js"></script>
+    <script> 
+
+        $(function () {
+            $('#grp').DataTable();
+        });
+        $(document).ready(function () {
+            $('.confirm-action').click(function (e) {
+                e.preventDefault();
+                var el = $(this);
+                var url = el.attr('href');
+                var title = el.attr('data-dg-title');
+                var message = el.attr('data-dg-msg');
+
+                showConfirmMessage(title, message, function () {
+                    $.get(url, function () {
+                        location.reload();
+                    });
+                })
+            })
+        });
+        function viewAddGroup() {
+            $('#viewAddGroup').modal({
+                keyboard: false,
+                backdrop: 'static'
+            })
+            $.get("@Url.Action("Group")", function (data) {
+                $("#viewAddGroup_dets").empty().append(data);
+                $("#viewAddGroup_dets").modal("show");
+                manageAddGroupButton();
+            });
+        }
+        
+        function manageAddGroupButton() {
+            $('#AddGroupform').on('submit', function (e) {
+                e.preventDefault();
+                var formData = $(this).serialize();
+                swal.fire({
+                    title: '<i class="fa fa-spin fa-spinner fa-3x"></i>',
+                    html: '<h4>Processing.....</h4>',
+                    footer: 'Please wait....',
+                    showConfirmButton: false
+                });
+                $.post("@Url.Action("Group")", formData, function (data) {
+                    if (data.successfull)
+                    {
+                        Swal.fire({
+                            title: 'Profile Creation-Success',
+                            text: data.message,
+                            type: 'success',
+                            showCancelButton: false,
+                            showConfirmButton: true,
+                            confirmButtonText: '<i class="fa fa-check"></i> OK',
+                            confirmButtonClass: 'btn-success btn ml-1',
+                            cancelButtonClass: 'btn-success btn ml-1',
+                            buttonsStyling: false
+                        }).then((result) => {
+                            if (result.value) {
+                                location.reload();
+                            }
+                        });
+
+                    }
+                    else
+                    {
+                        Swal.fire({
+                            title: 'Profile Creation-Error',
+                            text: data.message,
+                            type: 'error',
+                            showCancelButton: false,
+                            showConfirmButton: true,
+                            confirmButtonText: '<i class="fa fa-close"></i> Close',
+                            confirmButtonClass: 'btn-danger btn ml-1',
+                            cancelButtonClass: 'btn-danger btn ml-1',
+                            buttonsStyling: false
+                        }).then((result) => {
+                            if (result.value) {
+                                location.reload();
+                               /* window.location.href = "ManageGroup?code=" + data.data1;*/
+                            }
+                        });
+
+                    }
+                })
+
+            })
+        }
+
+        function showConfirmMessage(title, message, callback) {
+            Swal.fire({
+                title: title,
+                text: message,
+                type: 'warning',
+                showCancelButton: true,
+                confirmButtonText: '<i class="fa fa-check"></i> Yes',
+                cancelButtonText: '<i class="fa fa-close"></i> No',
+                confirmButtonClass: 'btn-success btn mr-1',
+                cancelButtonClass: 'btn-danger btn ml-1',
+                buttonsStyling: false
+            }).then((result) => {
+                if (result.value) {
+                    callback();
+                }
+            });
+        }
+    </script>
+}
+

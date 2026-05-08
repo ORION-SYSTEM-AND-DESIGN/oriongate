@@ -1,0 +1,114 @@
+﻿
+@model BODeposit;
+@{
+    ViewData["Title"] = "eKash";
+}
+<div class="card small">
+    <div class="card-header d-flex align-items-center bg-transparent">
+        <div class="text-muted flex-grow-1"> List of eKash Out Transfer[Authorization] </div>
+        <div>
+            <div class="input-group input-group-sm">
+                <div class="input-group-append small">
+                    @*<a asp-action="pay" class="btn btn-outline-info  btn-sm"><i class="fa fa-plus-circle"></i> Add eKash Payment Request</a>*@
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="card-body">
+        <div class="row">
+            <form asp-action="ekashoutAuthtxnList" method="get" id="ekashoutAuthtxnListform">
+                <div id="report-filters">
+                    <p class="col-md-offset-4 col-md-8"><i class="fa fa-filter mr-1"></i> Report filters</p>
+                </div>
+            </form>
+        </div>
+    </div>
+    <div class="card-footer bg-transparent">
+        <div class="row">
+            <div id="stmnt-data" class="table-responsive">
+                <p class="text-center">
+                    <strong>Select Report Criteria then Search.</strong>
+                </p>
+            </div>
+        </div>
+    </div>
+    <!-- Account LookUp Add -->
+    <div class="modal fade" id="addpay" role="dialog" aria-labelledby="myModalLabel"
+         aria-hidden="true">
+        <div class="modal-dialog" id="addpay_modal" role="document">
+            <div class="modal-content">
+                <div class="modal-body" id="addpay_modal_body">
+                    <div id="addpay_dets">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+@section css{
+    <link href="~/css/mydatatable.min.css" rel="stylesheet" />
+    <link href="~/lib/sweetalert2/sweetalert2.min.css" rel="stylesheet" />
+}
+
+@section Scripts{
+    <script src="~/js/mydatatable.min.js"></script>
+    <script src="~/lib/sweetalert2/sweetalert2.min.js"></script>
+    <script type="text/javascript" src="~/lib/Buttons-1.6.1/js/buttons.flash.min.js"></script>
+    <script type="text/javascript" src="~/lib/JSZip-2.5.0/jszip.min.js"></script>
+    <script type="text/javascript" src="~/lib/Buttons-1.6.1/js/dataTables.buttons.min.js"></script>
+    <script type="text/javascript" src="~/lib/pdfmake-0.1.36/pdfmake.min.js"></script>
+    <script type="text/javascript" src="~/lib/pdfmake-0.1.36/vfs_fonts.js"></script>
+    <script type="text/javascript" src="~/lib/Buttons-1.6.1/js/buttons.html5.min.js"></script>
+    <script type="text/javascript" src="~/lib/Buttons-1.6.1/js/buttons.print.min.js"></script>
+    <script>
+        const pgView = "<p class='text-center'><i class='mdi mdi-loading mdi-48px mdi-spin'></i><br />Loading......</p>";
+        $(document).ready(function () {
+            $("#ekashoutAuthtxnListform").submit();
+            $.get("@Url.Action("ekashFilter")", function (data) {
+                $('#report-filters').html(data);
+            });
+        });
+       
+        $("#ekashoutAuthtxnListform").on('submit', function (e) {
+            //prevent Default functionality
+            e.preventDefault();
+            $('#stmnt-data').html(pgView);
+            //do your own request an handle the results
+            $.post({
+                url: "@Url.Action("ekashoutAuthtxnList")",
+                type: 'post',
+                data: $("#ekashoutAuthtxnListform").serialize(),
+                success: function (data) {
+                    $('#stmnt-data').html(data);
+                    $('#bodepositapp').DataTable({
+                        dom: 'Bfrtip',
+                        buttons: [{
+                            extend: 'excelHtml5',
+                            text: '<i class="fa fa-file-excel-o"></i> ',
+                            title: 'EKash Transfers',
+                        },
+                        {
+                            extend: 'pdfHtml5',
+                            text: '<i class="fa fa-file-pdf-o"></i> ',
+                            title: 'account lookups rpt',
+                            orientation: 'landscape',
+                            pageSize: 'EKash Transfers',
+
+                        },],
+                        pagingType: "full_numbers",
+                    });
+                },
+                error: function (error) {
+                    alert("Error loading data!")
+                }
+            });
+        });
+    </script>
+
+}
+
+
+
+

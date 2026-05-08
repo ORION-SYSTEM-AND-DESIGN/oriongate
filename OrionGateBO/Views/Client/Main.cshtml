@@ -1,0 +1,141 @@
+﻿@model IEnumerable<ClientApps>
+@{
+    ViewData["Title"] = "Clients";
+}
+
+<div class="card small">
+    <div class="card-header d-flex align-items-center bg-transparent">
+        <div class="text-muted flex-grow-1"> Third Party Clients/Applications </div>
+        <div>
+            <form asp-action="ekashouttxns" method="get">
+                <div class="input-group input-group-sm">
+                    <div class="input-group-append">
+                        <a href="javascript:addclientapp()" class="btn btn-outline-info btn-sm"> <i class="fa fa-plus-circle"></i> Add Apps </a>
+                        @*addclientapp*@
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+    <div class="card-body">
+        <div class="col-sm-12">
+            <div class="table-responsive">
+                <table class="table table-sm table-responsive-sm  table-bordered table-striped  mt-1 text-nowrap" id="Data">
+                    <thead>
+                        <tr>
+                            <td>Client Name</td>
+                            <td>App Name</td>
+                            <td>Contacts</td>
+                            <td>Email</td>
+                            <td>Address</td>
+                            <td>Status</td>
+                            <td></td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td>@item.ClientName </td>
+                                <td>@item.AppName</td>
+                                <td>@item.Contacts</td>
+                                <td>@item.EMail</td>
+                                <td>@item.PAddress</td>
+                                <td>
+
+                                    @if (item.ClientStat == 1)
+                                    {<span class="text-success"><a class="fa fa-check-square-o"> @item.ClientStatName</a></span> }
+                                else if (item.ClientStat == 0)
+                                {<span class="text-warning"><a class="fa fa-question-circle-o"> @item.ClientStatName</a></span> }
+                            else
+                            {<span class="text-danger"><a class="fa fa-exclamation-triangle"> @item.ClientStatName</a></span>}
+                                </td>
+                                <td><a asp-action="manage" asp-route-code="@item.ClientCode.ToGuid()" asp-route-appcode="@item.AppCode.ToGuid()"><span class="fa fa-cogs"></span> Manage</a></td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal -->
+    <div class="modal fade" id="createclient" role="dialog" aria-labelledby="myModalLabel"
+         aria-hidden="true">
+        <div class="modal-dialog modal-lg" id="viewepayhistory_modal" role="document">
+            <div class="modal-content">
+
+                <div class="modal-body" id="chq_modal_body">
+                    <div id="client_dets">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+@section css{
+    <link href="~/css/mydatatable.min.css" rel="stylesheet" />
+    <link href="~/lib/sweetalert2/sweetalert2.min.css" rel="stylesheet" />
+}
+
+@section Scripts{
+    <script src="~/lib/sweetalert2/sweetalert2.min.js"></script>
+    <partial name="_ValidationScriptsPartial" />
+    <script src="~/js/mydatatable.min.js"></script>
+    <script type="text/javascript">
+        $(document).ready(function () {
+            $('#Data').dataTable();
+        });
+        function addclientapp() {
+            $('#createclient').modal({
+                keyboard: false,
+                backdrop: 'static'
+            })
+            $.get("@Url.Action("Create", "client")", function (data) {
+                $("#client_dets").empty().append(data);
+                $("#createclient").modal("show");
+                manageaddclientappButton();
+            });
+        }
+
+        function manageaddclientappButton() {
+            $('#CreateAppForm').on('submit', function (e) {
+                e.preventDefault();
+                var formData = $(this).serialize();
+                swal.fire({
+                    title: '<i class="fa fa-spin fa-spinner fa-3x"></i>',
+                    html: '<h4>Processing.....</h4>',
+                    footer: 'Please wait....',
+                    showConfirmButton: false
+                });
+                $.post("@Url.Action("Create")", formData, function (data) {
+                    if (data.successfull)
+                    {
+                        location.reload();
+                    }
+                    else
+                    {
+                        Swal.fire({
+                            title: 'Create Application-Error',
+                            text: data.message,
+                            icon: 'error',
+                            showCancelButton: false,
+                            showConfirmButton: true,
+                            confirmButtonText: '<i class="fa fa-close"></i> Close',
+                            confirmButtonClass: 'btn-danger btn ml-1',
+                            cancelButtonClass: 'btn-danger btn ml-1',
+                            buttonsStyling: false
+                        }).then((result) => {
+                            if (result.value) {
+                            }
+                        });
+                    }
+                })
+
+            })
+        }
+
+    </script>
+}

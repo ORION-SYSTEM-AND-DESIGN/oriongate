@@ -1,0 +1,87 @@
+﻿@model ClientCBSSett
+@{
+    ViewData["Title"] = "Client";
+}
+
+<div class="card">
+    <div class="text-muted card-header bg-transparent">
+        @ViewData["Title"]-CBS Setting
+    </div>
+    <div class="card-body">
+        <div class="row">
+            <div class="col-sm-12">
+                <form asp-action="clientcbsadd" method="post" class="form-horizontal" role="form" id="frmclientcbsadd">
+                    <div class="form-group">
+                        <div class="col-md-12">
+                            <div asp-validation-summary="ModelOnly"></div>
+                        </div>
+                        <input asp-for="ClientCode" type="hidden" />
+                        <input asp-for="AppCode" type="hidden" />
+                        <input asp-for="CBSSettCode" type="hidden" />
+                    </div>
+                    <div class="input-group input-group-sm mb-1">
+                        <div class="input-group-prepend">
+                            <span class="input-group-text" style="width: 150px; "> CBS Parameter Name</span>
+                        </div>
+                        <input asp-for="CBSSettName" class="form-control  border border-info" maxlength="35" autocomplete="off" autofocus required />
+                        <span asp-validation-for="CBSSettName" class="text-danger"></span>
+                    </div>
+                    <div class="input-group input-group-sm mb-1">
+                        <div class="input-group-prepend">
+                            <span class="input-group-text" style="width: 150px; "> CBS Parameter Value </span>
+                        </div>
+                        <input asp-for="CBSSettEndPoint" class="form-control  border border-info" autocomplete="off" required />
+                        <span asp-validation-for="CBSSettEndPoint" class="text-danger"></span>
+                    </div>
+                    <div class="input-group input-group-sm mb-1">
+                        <div class="input-group-prepend">
+                            <span class="input-group-text" style="width: 150px; "> CBS Parameter Descr </span>
+                        </div>
+                        <input asp-for="CBSSettDescr" class="form-control  border border-info" autocomplete="off" maxlength="100" required />
+                        <span asp-validation-for="CBSSettDescr" class="text-danger"></span>
+                    </div>
+                    <div class="input-group input-group-sm mb-1">
+                        <div class="input-group-prepend">
+                            <span class="input-group-text" style="width: 150px; "> CBS UserName </span>
+                        </div>
+                        <input asp-for="CBSSettUsr" class="form-control  border border-info" autocomplete="off" maxlength="50" />
+                        <span asp-validation-for="CBSSettUsr" class="text-danger"></span>
+                    </div>
+                    <div class="input-group input-group-sm mb-1">
+                        <div class="input-group-prepend">
+                            <span class="input-group-text" style="width: 150px; "> CBS Password </span>
+                        </div>
+                        <input asp-for="CBSSettPwd" type="password" class="form-control  border border-info" autocomplete="off" maxlength="50" />
+                        <span asp-validation-for="CBSSettPwd" class="text-danger"></span>
+                    </div>
+
+                    <div class="input-group input-group-sm mb-1">
+                        <div class="input-group-prepend">
+                            <span class="input-group-text" style="width: 150px; "> CBS Certificate Path </span>
+                        </div>
+                        <input asp-for="CBSSettCertPath" class="form-control  border border-info" autocomplete="off" />
+                        <span asp-validation-for="CBSSettCertPath" class="text-danger"></span>
+                    </div>
+                    <div class="input-group input-group-sm mb-1">
+                        <div class="input-group-prepend">
+                            <span class="input-group-text" style="width: 150px; "> CBS Certificate Password </span>
+                        </div>
+                        <input asp-for="CBSSettCertPwd" type="password" class="form-control  border border-info" autocomplete="off" maxlength="100" />
+                        <span asp-validation-for="CBSSettCertPwd" class="text-danger"></span>
+                    </div>
+                    <div class="form-group row">
+                        <div class="offset-sm-4 col-sm-8">
+                            <button type="submit" id="btnclientcbsamendsubmit" class="btn btn-outline-info form-control-sm  btn-sm"><i class="fa fa-check"></i> Submit</button>
+                            <a class="btn btn-outline-danger  form-control-sm  btn-sm" data-dismiss="modal"><i class="fa fa-close"></i> Cancel</a>
+                        </div>
+                    </div>
+                </form>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+

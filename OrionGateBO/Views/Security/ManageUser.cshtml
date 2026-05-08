@@ -1,0 +1,336 @@
+﻿@model SysUserModel
+@{ ViewData["Title"] = "Security"; }
+
+
+<div class="col-sm-8">
+    <div class="card small">
+        <div class="card-header d-flex align-items-center bg-transparent">
+            <div class="text-muted flex-grow-1">
+                @ViewData["Title"] : Manage User Info..
+            </div>
+            <div>
+                <div class="input-group">
+                    <div class="input-group-append">
+
+                        @if (Model.UserStat == 0)
+                        {
+                            <a asp-action="SecRevokeAction"
+                               itemcode="@Model.UserCode"
+                               groupcode="11"
+                               data-dg-title="Confirm Revoke"
+                               data-dg-msg="Are you sure you want to REVOKE this action?"
+                               class="btn btn-outline-danger btn-sm sec_revoke_action">
+                                <i class="fa fa-trash"></i> Revoke Action
+                            </a>
+                        }
+                        else if (Model.UserStat == 1)
+                        {
+                            <a href="javascript:amendUser('@Model.UserCode','@Model.ProfileCode');" class="btn btn-outline-warning btn-sm"> <i class="fa fa-pencil-square-o"></i> Modify User </a>
+                            <a href="javascript:addpwdresetadmin('@Model.UserCode','@Model.ProfileCode');" class="btn btn-outline-secondary btn-sm"> <i class="fa fa-recycle"></i> Reset Password </a> 
+                            <a asp-action="useraction" asp-route-code="@Model.UserCode" asp-route-actn="2"
+                               data-dg-title="Confirm Disable"
+                               data-dg-msg="Are you sure you want to disable this user?"
+                               class="btn btn-outline-danger btn-sm confirm-action">
+                                <i class="fa fa-ban"></i> Disable User
+                            </a>
+                        }
+                        else if (Model.UserStat == 2 || Model.UserStat == 3)
+                        {
+                            <a asp-action="useraction"
+                               asp-route-code="@Model.UserCode"
+                               asp-route-actn="3"
+                               data-dg-title="Confirm Activate"
+                               data-dg-msg="Are you sure you want to activate this user?"
+                               class="btn btn-outline-success btn-sm confirm-action">
+                                <i class="fa fa-check"></i> Activate User
+                            </a>
+                        }
+                        <a asp-action="managegroup" asp-route-code="@Model.ProfileCode.ToGuid()" class="btn btn-outline-primary  btn-sm"><i class="fa fa-arrow-left"></i> Return</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card-body">
+
+            <div class="input-group input-group-sm mb-1">
+                <div class="input-group-prepend">
+                    <span class="input-group-text input-group-sm" style="width: 150px; "> Profile Name:</span>
+                </div>
+                <input asp-for="ProfileName" class="form-control form-control-sm  border border-info" readonly />
+            </div>
+            <div class="input-group input-group-sm mb-1">
+                <div class="input-group-prepend">
+                    <span class="input-group-text" style="width: 150px; "> UserName:</span>
+                </div>
+                <input asp-for="UserName" class="form-control form-control-sm  border border-info" readonly />
+            </div>
+            <div class="input-group input-group-sm mb-1">
+                <div class="input-group-prepend">
+                    <span class="input-group-text" style="width: 150px; ">FullNames:</span>
+                </div>
+                <input asp-for="FullNames" class="form-control form-control-sm  border border-info" readonly />
+            </div>
+            <div class="input-group input-group-sm mb-1">
+                <div class="input-group-prepend">
+                    <span class="input-group-text input-group-sm" style="width: 150px; "> Phone No:</span>
+                </div>
+                <input asp-for="PhoneNo" class="form-control form-control-sm  border border-info" readonly />
+            </div>
+            <div class="input-group input-group-sm mb-1">
+                <div class="input-group-prepend">
+                    <span class="input-group-text" style="width: 150px; "> Email:</span>
+                </div>
+                <input asp-for="Email" class="form-control form-control-sm  border border-info" readonly />
+            </div>
+            <div class="input-group input-group-sm mb-1">
+                <div class="input-group-prepend">
+                    <span class="input-group-text" style="width: 150px; "> Last Login:</span>
+                </div>
+                <input asp-for="LastLogin" class="form-control form-control-sm  border border-info" readonly />
+            </div>
+            <div class="input-group input-group-sm mb-1">
+                <div class="input-group-prepend">
+                    <span class="input-group-text input-group-sm" style="width: 150px; "> Last Password Change Date:</span>
+                </div>
+                <input asp-for="PwdChangeDate" class="form-control form-control-sm  border border-info" readonly />
+            </div>
+            <div class="input-group input-group-sm mb-1">
+                <div class="input-group-prepend">
+                    <span class="input-group-text" style="width: 150px; "> Must Change Password:</span>
+                </div>
+                <input asp-for="ChangePwd" class="form-control form-control-sm  border border-info" readonly />
+            </div>
+            <div class="input-group input-group-sm mb-1">
+                <div class="input-group-prepend">
+                    <span class="input-group-text" style="width: 150px; "> Invalid Attepts:</span>
+                </div>
+                <input asp-for="Attempts" class="form-control form-control-sm  border border-info" readonly />
+            </div>
+            <div class="input-group input-group-sm mb-1">
+                <div class="input-group-prepend">
+                    <span class="input-group-text input-group-sm" style="width: 150px; "> Status:</span>
+                </div>
+                <input asp-for="StatusName" class="form-control form-control-sm  border border-info text-@(Model.UserStat==1?"success":"danger")" readonly />
+            </div>
+            <div class="input-group input-group-sm mb-1">
+                <div class="input-group-prepend">
+                    <span class="input-group-text" style="width: 150px; "> Maker:</span>
+                </div>
+                <input asp-for="Maker" class="form-control form-control-sm  border border-info" readonly />
+            </div>
+            <div class="input-group input-group-sm mb-1">
+                <div class="input-group-prepend">
+                    <span class="input-group-text" style="width: 150px; "> Created Date:</span>
+                </div>
+                <input asp-for="CreateDate" class="form-control form-control-sm  border border-info" readonly />
+            </div>
+        </div>
+
+        <div class="card-footer bg-transparent">
+
+        </div>
+
+
+    </div>
+    <!-- Amend User -->
+    <div class="modal fade" id="viewamendUser" role="dialog" aria-labelledby="myModalLabel"
+         aria-hidden="true">
+        <div class="modal-dialog" id="viewamendUser_modal" role="document">
+            <div class="modal-content">
+                <div class="modal-body" id="viewamendUser_modal_body">
+                    <div id="viewamendUser_dets">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Amend User Pwd -->
+    <div class="modal fade" id="viewpwdresetadmin" role="dialog" aria-labelledby="myModalLabel"
+         aria-hidden="true">
+        <div class="modal-dialog" id="viewpwdresetadmin_modal" role="document">
+            <div class="modal-content">
+                <div class="modal-body" id="viewpwdresetadmin_modal_body">
+                    <div id="viewpwdresetadmin_dets">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section css{
+    <link href="~/lib/sweetalert2/sweetalert2.min.css" rel="stylesheet" />
+}
+@section Scripts{
+    <script src="~/lib/sweetalert2/sweetalert2.min.js"></script>
+    <partial name="_ValidationScriptsPartial" /> 
+    <script>
+        $(document).ready(function () {
+             var Remov = "@Url.Action("SecRevokeAction", "Security")";
+            $('.sec_revoke_action').click(function (e) {
+                e.preventDefault();
+                var el1 = $(this);
+                var url1 = $(this).attr('href');
+                var title = el1.attr('data-dg-title');
+                var message = el1.attr('data-dg-msg');
+                var GroupCode = $(this).attr('groupcode');
+                var ItemCode = $(this).attr('itemcode');
+                showConfirmMessage(title, message, function () {
+                    executeAction(Remov, ItemCode, GroupCode);
+                })
+            });
+            $('.confirm-action').click(function (e) {
+                e.preventDefault();
+                var el = $(this);
+                var url = el.attr('href');
+                var title = el.attr('data-dg-title');
+                var message = el.attr('data-dg-msg');
+
+                showConfirmMessage(title, message, function () {
+                    $.get(url, function () {
+                        location.reload();
+                    });
+                })
+            });
+        })
+
+        function amendUser(UCode, PCode) {
+            $('#viewamendUser').modal({
+                keyboard: false,
+                backdrop: 'static'
+            })
+            $.get("@Url.Action("amendUser")", { code: UCode, pcode: PCode }, function (data) {
+                $("#viewamendUser_dets").empty().append(data);
+                $("#viewamendUser_dets").modal("show");
+                manageamendUserButton();
+            });
+        }
+
+        function addpwdresetadmin(UCode, PCode) {
+            $('#viewpwdresetadmin').modal({
+                keyboard: false,
+                backdrop: 'static' 
+            })
+            $.get("@Url.Action("pwdresetadmin")", { code: UCode, pcode: PCode }, function (data) {
+                $("#viewpwdresetadmin_dets").empty().append(data);
+                $("#viewpwdresetadmin_dets").modal("show", { backdrop: "static ", keyboard: false });
+                managepwdresetadminButton();
+            });
+        }
+
+        function manageamendUserButton() {
+            $('#amendUserform').on('submit', function (e) {
+                e.preventDefault();
+                var formData = $(this).serialize();
+                swal.fire({
+                    title: '<i class="fa fa-spin fa-spinner fa-3x"></i>',
+                    html: '<h4>Processing.....</h4>',
+                    footer: 'Please wait....',
+                    showConfirmButton: false
+                });
+                $.post("@Url.Action("amendUser")", formData, function (data) {
+                    if (data.successfull)
+                    {
+                        location.reload();
+                    }
+                    else
+                    {
+
+                        Swal.fire({
+                            title: 'User Amendment-Error',
+                            text: data.message,
+                            icon: 'error',
+                            showCancelButton: false,
+                            showConfirmButton: true,
+                            confirmButtonText: '<i class="fa fa-close"></i> Close',
+                            confirmButtonClass: 'btn-danger btn ml-1',
+                            cancelButtonClass: 'btn-danger btn ml-1',
+                            buttonsStyling: false
+                        }).then((result) => {
+                            if (result.value) { 
+                            }
+                        });
+
+                    }
+                })
+
+            })
+        }
+
+        function managepwdresetadminButton() {
+            $('#pwdresetadminForm').on('submit', function (e) {
+                e.preventDefault();
+                var formData = $(this).serialize();
+                swal.fire({
+                    title: '<i class="fa fa-spin fa-spinner fa-3x"></i>',
+                    html: '<h4>Processing.....</h4>',
+                    footer: 'Please wait....',
+                    showConfirmButton: false
+                });
+                $.post("@Url.Action("pwdresetadmin")", formData, function (data) {
+                    if (data.successfull)
+                    {                        
+                        location.reload();
+                    }
+                    else
+                    {
+                        Swal.fire({
+                            title: 'User Password Reset-Error',
+                            text: data.message,
+                            icon: 'error',
+                            showCancelButton: false,
+                            showConfirmButton: true,
+                            confirmButtonText: '<i class="fa fa-close"></i> Close',
+                            confirmButtonClass: 'btn-danger btn ml-1',
+                            cancelButtonClass: 'btn-danger btn ml-1',
+                            buttonsStyling: false
+                        }).then((result) => {
+                            if (result.value) { 
+                            }
+                        });
+                    }
+                })
+
+            })
+        }
+
+
+        function showConfirmMessage(title, message, callback) {
+            Swal.fire({
+                title: title,
+                text: message,
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonText: '<i class="fa fa-check"></i> Yes',
+                cancelButtonText: '<i class="fa fa-close"></i> No',
+                confirmButtonClass: 'btn-success btn mr-1',
+                cancelButtonClass: 'btn-danger btn ml-1',
+                buttonsStyling: false
+            }).then((result) => {
+                if (result.value) {
+                    callback();
+                }
+            });
+        }
+        function executeAction(url, ItemCode, GroupCode) {
+            swal.fire({
+                title: '<i class="fa fa-spin fa-spinner fa-3x"></i>',
+                html: '<h4>Processing.....</h4>',
+                footer: 'Please wait....',
+                showConfirmButton: false
+            });
+            console.log(url);
+            $.ajax({
+                type: "post",
+                url: url,
+                data: { itemcode: ItemCode, groupcode: GroupCode }
+            }).done(function (data) {
+
+                window.location.href = data;
+
+            });
+        }
+    </script>
+}
+

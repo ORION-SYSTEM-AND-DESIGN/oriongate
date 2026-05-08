@@ -1,0 +1,42 @@
+﻿@model List<BOAccountOpeningRequest>
+<div class="row">
+    <div class="col-sm-12 table-responsive">
+        <table class="table table-sm table-responsive-sm  table-bordered table-striped no-wrap" id="acmtOpen">
+            <thead>
+                <tr>
+                    <th>TxnNo</th> 
+                    <th>TxnId</th>
+                    <th>AcctId</th>
+                    <th>Phone</th>
+                    <th>Source</th>
+                    <th>Created Date</th>
+                    <th>Status</th> 
+                    <th></th>
+
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                <tr>
+                    <td>@item.TxnNo</td>
+                    <td>@item.TxnId</td>
+                    <td>@item.AcctId</td>
+                    <td>@item.phoneno</td>
+                    <td>@item.AppName</td>
+                    <td>@item.CreDtTm.ToString("dd-MMM-yyyy HH:mm:ss")</td>
+                    <td>
+                        @if (item.RStatId == "100")
+                        {<span class="text-success"><a class="fa fa-check-square-o"></a> @item.RStatDesc</span> }
+                    else
+                    {<span class="text-danger"><a class="fa fa-exclamation-triangle"></a> @item.RStatDesc</span>}
+                    </td>
+                    <td><a href="javascript:viewboaccountOpeninfo('@item.TxnNo');" class="accountOpeninfo"><span class="fa fa-search-plus"></span>View</a></td>
+
+                </tr>                 
+            }
+            </tbody>
+        </table>
+
+    </div>
+</div>

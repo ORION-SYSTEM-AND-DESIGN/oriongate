@@ -1,0 +1,276 @@
+﻿ 
+@model TransferView 
+@{
+    ViewData["Title"] = "Pacs ";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h1 class="header-title">@ViewData["Title"] : Incoming Transfer</h1>
+<form asp-action="InTxnView" enctype="multipart/form-data" method="get">
+
+
+    <div class="row">
+        <div class="col-sm-6">
+            <div class="card">
+                <div class="card-header">@ViewData["Title"] : Transfer {@Model.TxnNo }</div>
+                <div class="card-body">
+                    <div class="card-body">
+
+                        <input asp-for="Data1" type="hidden" />
+                        <input asp-for="TxnNo" type="hidden" />
+
+                        <div class="form-group row">
+                            <label asp-for="TxnNo" class="col-sm-3 control-label form-control-sm"></label>
+                            <div class="col-sm-9">
+                                <input asp-for="TxnNo" class="form-control  form-control-sm" readonly />
+                            </div>
+                        </div>
+                        <div class="form-group row">
+                            <label asp-for="MessageId" class="col-sm-3 control-label form-control-sm"></label>
+                            <div class="col-sm-9">
+                                <input asp-for="MessageId" class="form-control  form-control-sm" readonly />
+                            </div>
+                        </div>
+                        <div class="form-group row">
+                            <label asp-for="CreateDate" class="col-sm-3 control-label form-control-sm"></label>
+                            <div class="col-sm-9">
+                                <input asp-for="CreateDate" class="form-control  form-control-sm" readonly />
+                            </div>
+                        </div>
+                        <div class="form-group row">
+                            <label asp-for="NbOfTxns" class="col-sm-3 control-label form-control-sm"></label>
+                            <div class="col-sm-9">
+                                <input asp-for="NbOfTxns" class="form-control  form-control-sm" readonly />
+                            </div>
+                        </div>
+                        <div class="form-group row">
+                            <label asp-for="Settlement" class="col-sm-3 control-label form-control-sm"></label>
+                            <div class="col-sm-9">
+                                <input asp-for="Settlement" class="form-control  form-control-sm" readonly />
+                            </div>
+                        </div>
+                        <div class="form-group row">
+                            <label asp-for="InstructingAgent" class="col-sm-3 control-label form-control-sm"></label>
+                            <div class="col-sm-9">
+                                <input asp-for="InstructingAgent" class="form-control  form-control-sm" readonly />
+                            </div>
+                        </div>
+                        <div class="form-group row">
+                            <label asp-for="InstructedAgent" class="col-sm-3 control-label form-control-sm"></label>
+                            <div class="col-sm-9">
+                                <input asp-for="InstructedAgent" class="form-control  form-control-sm" readonly />
+                            </div>
+                        </div>
+                        <div class="form-group row">
+                            <label asp-for="InstructionId" class="col-sm-3 control-label form-control-sm"></label>
+                            <div class="col-sm-9">
+                                <input asp-for="InstructionId" class="form-control  form-control-sm" readonly />
+                            </div>
+                        </div>
+                        <div class="form-group row">
+                            <label asp-for="EndToEndId" class="col-sm-3 control-label form-control-sm"></label>
+                            <div class="col-sm-9">
+                                <input asp-for="EndToEndId" class="form-control  form-control-sm" readonly />
+                            </div>
+                        </div>
+                        <div class="form-group row">
+                            <label asp-for="TransactionId" class="col-sm-3 control-label form-control-sm"></label>
+                            <div class="col-sm-9">
+                                <input asp-for="TransactionId" class="form-control  form-control-sm" readonly />
+                            </div>
+                        </div>
+                        <div class="form-group row">
+                            <label asp-for="CategoryPurpose" class="col-sm-3 control-label form-control-sm"></label>
+                            <div class="col-sm-9">
+                                <input asp-for="CategoryPurpose" class="form-control  form-control-sm" readonly />
+                            </div>
+                        </div>
+                        <div class="form-group row">
+                            <label asp-for="SettlementCurrency" class="col-sm-3 control-label form-control-sm"></label>
+                            <div class="col-sm-9">
+                                <input asp-for="SettlementCurrency" class="form-control  form-control-sm" readonly />
+                            </div>
+                        </div>
+                        <div class="form-group row">
+                            <label asp-for="SettlementAmount" class="col-sm-3 control-label form-control-sm"></label>
+                            <div class="col-sm-9">
+                                <input asp-for="SettlementAmount" class="form-control  form-control-sm" readonly />
+                            </div>
+                        </div>
+                        <div class="form-group row">
+                            <label asp-for="SettlementDate" class="col-sm-3 control-label form-control-sm"></label>
+                            <div class="col-sm-9">
+                                <input asp-for="SettlementDate" class="form-control  form-control-sm" readonly />
+                            </div>
+                        </div>
+                        <div class="form-group row">
+                            <label asp-for="Charge" class="col-sm-3 control-label form-control-sm"></label>
+                            <div class="col-sm-9">
+                                <input asp-for="Charge" class="form-control  form-control-sm" readonly />
+                            </div>
+                        </div>
+                        <div class="form-group row">
+                            <label asp-for="InitiatingParty" class="col-sm-3 control-label form-control-sm"></label>
+                            <div class="col-sm-9">
+                                <input asp-for="InitiatingParty" class="form-control  form-control-sm" readonly />
+                            </div>
+                        </div>
+                        <div class="form-group row">
+                            <label asp-for="InitiatingPartyId" class="col-sm-3 control-label form-control-sm"></label>
+                            <div class="col-sm-9">
+                                <input asp-for="InitiatingPartyId" class="form-control  form-control-sm" readonly />
+                            </div>
+                        </div>
+                        <div class="form-group row">
+                            <label asp-for="InitiatingPartyScheme" class="col-sm-3 control-label form-control-sm"></label>
+                            <div class="col-sm-9">
+                                <input asp-for="InitiatingPartyScheme" class="form-control  form-control-sm" readonly />
+                            </div>
+                        </div>
+                        <div class="form-group row">
+                            <label asp-for="DebtorName" class="col-sm-3 control-label form-control-sm"></label>
+                            <div class="col-sm-9">
+                                <input asp-for="DebtorName" class="form-control  form-control-sm" readonly />
+                            </div>
+                        </div>
+                        <div class="form-group row">
+                            <label asp-for="DebtorAccount" class="col-sm-3 control-label form-control-sm"></label>
+                            <div class="col-sm-9">
+                                <input asp-for="DebtorAccount" class="form-control  form-control-sm" readonly />
+                            </div>
+                        </div>
+                        <div class="form-group row">
+                            <label asp-for="DebtorAgent" class="col-sm-3 control-label form-control-sm"></label>
+                            <div class="col-sm-9">
+                                <input asp-for="DebtorAgent" class="form-control  form-control-sm" readonly />
+                            </div>
+                        </div>
+                        <div class="row">
+                            <label asp-for="CreditorName" class="col-sm-3 control-label form-control-sm"></label>
+                            <div class="col-sm-9">
+                                <input asp-for="CreditorName" class="form-control  form-control-sm" readonly />
+                            </div>
+                        </div>
+                        <div class="form-group row">
+                            <label asp-for="CreditorAgent" class="col-sm-3 control-label form-control-sm"></label>
+                            <div class="col-sm-9">
+                                <input asp-for="CreditorAgent" class="form-control  form-control-sm" readonly />
+                            </div>
+                        </div>
+                        <div class="form-group row">
+                            <label asp-for="CreditorAccount" class="col-sm-3 control-label form-control-sm"></label>
+                            <div class="col-sm-9">
+                                <input asp-for="CreditorAccount" class="form-control  form-control-sm" readonly />
+                            </div>
+                        </div>
+                        <div class="form-group row">
+                            <label asp-for="DebtorName" class="col-sm-3 control-label form-control-sm"></label>
+                            <div class="col-sm-9">
+                                <input asp-for="DebtorName" class="form-control  form-control-sm" readonly />
+                            </div>
+                        </div>
+                        <div class="form-group row">
+                            <label asp-for="DebtorAccount" class="col-sm-3 control-label form-control-sm"></label>
+                            <div class="col-sm-9">
+                                <input asp-for="DebtorAccount" class="form-control  form-control-sm" readonly />
+                            </div>
+                        </div>
+                        <div class="form-group row">
+                            <label asp-for="DebtorAgent" class="col-sm-3 control-label form-control-sm"></label>
+                            <div class="col-sm-9">
+                                <input asp-for="DebtorAgent" class="form-control  form-control-sm" readonly />
+                            </div>
+                        </div>
+                        <div class="form-group row">
+                            <label asp-for="DebtorAgent" class="col-sm-3 control-label form-control-sm"></label>
+                            <div class="col-sm-9">
+                                <input asp-for="DebtorAgent" class="form-control  form-control-sm" readonly />
+                            </div>
+                        </div>
+                        <div class="form-group row">
+                            <label asp-for="CreditorName" class="col-sm-3 control-label form-control-sm"></label>
+                            <div class="col-sm-9">
+                                <input asp-for="CreditorName" class="form-control  form-control-sm" readonly />
+                            </div>
+                        </div>
+                        <div class="form-group row">
+                            <label asp-for="CreditorAgent" class="col-sm-3 control-label form-control-sm"></label>
+                            <div class="col-sm-9">
+                                <input asp-for="CreditorAgent" class="form-control  form-control-sm" readonly />
+                            </div>
+                        </div>
+                        <div class="form-group row">
+                            <label asp-for="CreditorAccount" class="col-sm-3 control-label form-control-sm"></label>
+                            <div class="col-sm-9">
+                                <input asp-for="CreditorAccount" class="form-control  form-control-sm" readonly />
+                            </div>
+                        </div>
+                        <div class="form-group row">
+                            <label asp-for="PurposeCode" class="col-sm-3 control-label form-control-sm"></label>
+                            <div class="col-sm-9">
+                                <input asp-for="PurposeCode" class="form-control  form-control-sm" readonly />
+                            </div>
+                        </div>
+                        <div class="form-group row">
+                            <label asp-for="UnstructuredRemittance" class="col-sm-3 control-label form-control-sm"></label>
+                            <div class="col-sm-9">
+                                <input asp-for="UnstructuredRemittance" class="form-control  form-control-sm" readonly />
+                            </div>
+                        </div>
+                        <div class="form-group row">
+                            <label asp-for="RemittanceCode" class="col-sm-3 control-label form-control-sm"></label>
+                            <div class="col-sm-9">
+                                <input asp-for="RemittanceCode" class="form-control  form-control-sm" readonly />
+                            </div>
+                        </div>
+                        <div class="form-group row">
+                            <label asp-for="RemittanceNumber" class="col-sm-3 control-label form-control-sm"></label>
+                            <div class="col-sm-9">
+                                <input asp-for="RemittanceNumber" class="form-control  form-control-sm" readonly />
+                            </div>
+                        </div>
+                        <div class="form-group row">
+                            <label asp-for="RemittanceDate" class="col-sm-3 control-label form-control-sm"></label>
+                            <div class="col-sm-9">
+                                <input asp-for="RemittanceDate" class="form-control  form-control-sm" readonly />
+                            </div>
+                        </div>
+                        <div class="form-group row">
+                            <label asp-for="Status" class="col-sm-3 control-label form-control-sm"></label>
+                            <div class="col-sm-9">
+                                <input asp-for="Status" class="form-control  form-control-sm" readonly />
+                            </div>
+                        </div>
+                        <div class="form-group row">
+                            <label asp-for="CBSRef" class="col-sm-3 control-label form-control-sm"></label>
+                            <div class="col-sm-9">
+                                <input asp-for="CBSRef" class="form-control  form-control-sm" readonly />
+                            </div>
+                        </div>
+                        <div class="form-group row">
+                            <label asp-for="CBSMessage" class="col-sm-3 control-label form-control-sm"></label>
+                            <div class="col-sm-9">
+                                <input asp-for="CBSMessage" class="form-control  form-control-sm" readonly />
+                            </div>
+                        </div>
+                         
+                    </div>
+
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-6">
+            <ul class="list-group">
+                <li class="list-group-item">
+                    <a asp-action="transferdownload" asp-route-txnno="@Model.TxnNo" asp-route-type="1"><i class="fa fa-download"></i>Request to ECW -pacs.008.001.08(Request)</a>
+                </li>
+                <li class="list-group-item">
+                    <a asp-action="transferdownload" asp-route-txnno="@Model.TxnNo" asp-route-type="2"><i class="fa fa-download"></i> Response from ECW</a>
+                </li>
+                <li class="list-group-item">
+                    <a asp-action="InwardPayments" asp-route-data1="@Model.Data1"><i class="fa fa-arrow-left"></i> Return</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</form>

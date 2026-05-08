@@ -1,0 +1,36 @@
+﻿@model List<BOAccountLookUpData>
+<div class="row">
+    <table class="table table-bordered table-sm table-striped mt-1 text-nowrap" id="accountlookups">
+        <thead>
+            <tr>
+                <th>TxnNo</th>
+                <th>MsgId</th>
+                <th>TxnId</th>
+                <th>AcctId</th>
+                <th>Phone</th>
+                <th>CreateDate</th>
+                <th>Status</th>
+                <th></th>
+
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.TxnNo</td>
+                    <td>@item.MsgId</td>
+                    <td>@item.ReqTpId</td>
+                    <td>@item.AcctId</td>
+                    <td>@item.MobNb</td>
+                    <td>@item.CreDtTm.ToString("dd-MMM-yyyy HH:mm:ss")</td>
+                    <td>@item.RStatDesc</td>
+                    <td><a asp-action="accountlookupview" asp-route-txnno="@item.TxnNo"><span class="fa fa-search-plus"></span>View</a></td>
+
+                </tr>
+            }
+        </tbody>
+    </table>
+
+</div>
+

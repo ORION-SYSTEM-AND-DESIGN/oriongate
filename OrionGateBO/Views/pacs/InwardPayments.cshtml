@@ -1,0 +1,117 @@
+﻿@model InwardPaymentModel;
+@{
+    ViewData["Title"] = "Payments";
+    var txn = ViewData["Payments"] as List<InwardPaymentModel>;
+    if (txn == null)
+    {
+        txn = new List<InwardPaymentModel>();
+    }
+} 
+
+<div class="card small">     
+    <div class="card-header d-flex align-items-center">
+        <div class="text-muted flex-grow-1"> List of Inward Payments</div>
+        <div>
+            <form asp-action="InwardPayments" method="get">
+                <div class="input-group input-group-sm">
+                    <div class="input-group-append">
+                        <span class="input-group-text">Start Date</span>
+                        <input asp-for="DateFrom" type="date" id="dateFroUt" class="form-control form-control-sm" required /><span asp-validation-for="DateFrom" class="text-danger"></span>
+
+                    </div>
+                    <div class="input-group-append">
+                        <span class="input-group-text">End Date</span>
+                        <input asp-for="DateTo" class="form-control form-control-sm" type="date" id="dateTwo" required /><span asp-validation-for="DateTo" class="text-danger"></span>
+                    </div>
+                    <div class="input-group-append">
+                        <button type="submit" value="Search" class="btn btn-default btn-sm form-control-sm"><i class="fa fa-search" aria-hidden="true"></i>  Load</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+    <div class="card-body ">
+        <div class="row col-sm-12  table-responsive">
+            <table class="display table-bordered table-striped responsive nowrap" id="MyTable">
+                
+                <thead>
+                    <tr>
+                        <th></th>
+                        <th>Txn No</th>
+                        <th>Msg Id</th>
+                        <th>InstrId</th>
+                        <th>Bank</th>
+                        <th>AccountCr</th>
+                        <th>AccountDr</th>
+                        <th>Amount</th>
+                        <th>Ccy</th>
+                        <th>Status</th>
+                        <th>CreateDate</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in txn)
+                    {
+                        <tr>
+                            <td><a asp-action="InTxnView" asp-route-data1="@item.Data1" asp-route-actn="3"><span class="fa fa-search-plus"></span>View</a></td>
+                            <td>@item.TxnNo</td>
+                            <td>@item.MsgId</td>
+                            <td>@item.InstrId</td>
+                            <td>@item.BankId</td>
+                            <td>@item.DbtrAcct</td>
+                            <td>@item.CdtrAcct</td>
+                            <td>@item.Amount</td>
+                            <td>@item.Ccy</td>
+                            <td>@item.CBSMessage</td>
+                            <td>@item.CreDtTm.ToString("dd-MMM-yyyy HH:mm:ss")</td>
+
+                        </tr>
+                    }
+                </tbody>
+            
+            </table>
+
+        </div>
+    </div>
+</div>
+
+@section css{
+    <link href="~/css/mydatatable.min.css" rel="stylesheet" /> 
+     
+}
+@section Scripts{
+    <script src="~/js/mydatatable.min.js"></script>
+    <script type="text/javascript" src="~/lib/Buttons-1.6.1/js/buttons.flash.min.js"></script>
+    <script type="text/javascript" src="~/lib/JSZip-2.5.0/jszip.min.js"></script>
+    <script type="text/javascript" src="~/lib/Buttons-1.6.1/js/dataTables.buttons.min.js"></script>
+    <script type="text/javascript" src="~/lib/pdfmake-0.1.36/pdfmake.min.js"></script>
+    <script type="text/javascript" src="~/lib/pdfmake-0.1.36/vfs_fonts.js"></script>
+    <script type="text/javascript" src="~/lib/Buttons-1.6.1/js/buttons.html5.min.js"></script>
+    <script type="text/javascript" src="~/lib/Buttons-1.6.1/js/buttons.print.min.js"></script> 
+    <script>
+        $(function () {
+             
+            $('#MyTable').DataTable({
+                dom: 'Bfrtip',
+                buttons: [
+                    {
+                        extend: 'excelHtml5',
+                        text: '<i class="fa fa-file-excel-o"></i> ',
+                        title: 'Inward Transfers',
+                    },
+                    {
+                        extend: 'pdfHtml5',
+                        text: '<i class="fa fa-file-pdf-o"></i> ',
+                        title: 'Inward Transfers',
+                        orientation: 'landscape',
+                        pageSize: 'LEGAL',
+                    },
+
+                ],
+
+            });
+        });
+
+    </script>
+}
+

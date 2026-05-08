@@ -1,0 +1,64 @@
+﻿@model IEnumerable<OutwardPaymentModel>
+
+
+<div class="card">
+    <div class="card-body">
+        <div class="row table-responsive">
+            <table class="table table-sm table-responsive-sm  table-bordered table-striped  mt-1 text-nowrap" id="outtxnslist">
+                <thead>
+                    <tr>
+                        <th>Txn No</th>
+                        <th>TxnId</th>
+                        <th>Bank Id</th>
+                        <th>AccountCr</th>
+                        <th>AccountDr</th>
+                        <th>Amount</th>
+                        <th>Ccy</th>
+                        <th>Status</th>
+                        <th>CBS Status</th>
+                        <th>CreateDate</th>
+                        <th></th>
+
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>@item.TxnNo</td>
+                            <td>@item.InstrId</td>
+                            <td>@item.BankId</td>
+                            <td>@item.DbtrAcct</td>
+                            <td>@item.CdtrAcct</td>
+                            <td>@item.Amount</td>
+                            <td>@item.Ccy</td>
+                            <td>
+                                @if (item.CBSMessage.Length > 100)
+                                {
+                                    @item.CBSMessage.Substring(0, 100)
+                                }
+                                else
+                                {
+                                    @item.CBSMessage
+                                }
+                            </td>
+                            <td>
+                                @if (item.Data2.Length > 100)
+                                {
+                                    @item.Data2.Substring(0, 100)
+                                }
+                                else
+                                {
+                                    @item.Data2
+                                }
+                            </td>
+                            <td>@item.CreDtTm.ToString("dd-MMM-yyyy HH:mm:ss")</td>
+                            @*<td><a asp-action="OutTxnView" asp-route-txnno="@item.TxnNo"><span class="fa fa-search-plus"></span>View</a></td>*@
+                            <td><a href="javascript:viewoutCredit('@item.TxnNo');" id="@item.TxnNo" val="@item.TxnNo" class="viewouttxn"><span class="fa fa-search-plus"></span>View</a></td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

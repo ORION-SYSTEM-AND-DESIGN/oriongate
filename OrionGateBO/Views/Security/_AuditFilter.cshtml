@@ -1,0 +1,27 @@
+﻿@model AuditFilterModel;
+@{
+    var userd = ViewData["Users"] as List<SelectListItem>;
+}
+<div class="card">
+    <div class="card-body">
+        <div class="input-group input-group-sm">
+            <div class="input-group-append">
+                <span class="input-group-text">  <i class="fa fa-calendar mr-1"></i> Start Date</span>
+                <input asp-for="DateFrom" type="date" id="dateFrom" class="form-control form-control-sm" required /><span asp-validation-for="DateFrom" class="text-danger"></span>
+
+            </div>
+            <div class="input-group-append">
+                <span class="input-group-text"><i class="fa fa-calendar mr-1"></i>End Date</span>
+                <input asp-for="DateTo" class="form-control form-control-sm" type="date" id="dateTo" required /><span asp-validation-for="DateTo" class="text-danger"></span>
+            </div>
+            <div class="input-group-append">
+                <span class="input-group-text"><i class="fa fa-user mr-1"></i>Filter By UserName</span>
+                <select id="ucode" asp-for="UserCode" asp-items="@userd" class="form-control"><option value="">--ALL--</option></select>
+                    <span asp-validation-for="UserCode" class="text-danger"></span>                     
+            </div>
+            <div class="input-group-append">
+                <button type="submit" value="Search" class="btn btn-default btn-sm form-control-sm"><i class="fa fa-search" aria-hidden="true"></i>  View..</button>
+            </div>
+        </div>
+    </div>
+</div>

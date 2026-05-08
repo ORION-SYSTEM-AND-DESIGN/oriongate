@@ -1,0 +1,29 @@
+﻿@model List<MCActionData>
+<div class="card mt-2">
+    <div class="card-header">
+        Action Extra Data
+    </div>
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-sm table-bordered table-responsive-sm table-striped">
+                <thead>
+                    <tr>
+                        <th>Item Name</th>
+                        <th>Old Value</th>
+                        <th>New Value</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var d in Model)
+                    {
+                    <tr>
+                        <td>@d.ItemName</td>
+                        <td>@d.OldValue</td>
+                        <td>@d.NewValue</td>
+                    </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

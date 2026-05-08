@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk.Worker">
+
+  <PropertyGroup>
+    <TargetFramework>netcoreapp3.1</TargetFramework>
+    <UserSecretsId>dotnet-OrionGateService-01FF673E-7F2C-449E-8DF1-04D79ECE862E</UserSecretsId>
+    <GeneratePackageOnBuild>false</GeneratePackageOnBuild>
+    <Authors>Orion/BMAT Developers</Authors>
+    <Company>Orion System and Design</Company>
+    <Copyright>OrionGate@2020</Copyright>
+    <StartupObject>OrionGateService.Program</StartupObject>
+  </PropertyGroup>
+
+	<ItemGroup>
+		<PackageReference Include="Bmat.Tools.DbConnection" Version="1.0.3" />
+		<PackageReference Include="Bmat.Tools.Security" Version="1.0.0" />
+		<PackageReference Include="Microsoft.Extensions.Hosting" Version="5.0.0" />
+		<PackageReference Include="Microsoft.Extensions.Hosting.WindowsServices" Version="5.0.1" />
+	</ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\DBL\DBL.csproj" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,77 @@
+﻿
+
+@{
+    ViewData["Title"] = "Customer";
+}
+@*<h1>CustomerList</h1>*@
+<div class="row">
+    <div class="col-sm-12">
+        <div class="card border-success"> 
+            <div class="card-header d-flex align-items-center bg-transparent">
+                <span class="flex-grow-1">@ViewData["Title"]-Account List </span>
+                <a asp-action="Customer" class="btn btn-sm btn-outline-primary"><i class="mdi mdi-plus-circle"></i> Add Account</a>
+            </div>
+            <div class="card-body" id="custlist">
+
+            </div>
+        </div>
+    </div>
+</div>
+@section css{
+    <link href="~/css/mydatatable.min.css" rel="stylesheet" />
+    <link href="~/lib/sweetalert2/sweetalert2.min.css" rel="stylesheet" />
+}
+@section Scripts{
+    <script src="~/js/mydatatable.min.js"></script>
+     
+    <script>
+         const pgView = "<p class='text-center'><i class='mdi mdi-loading mdi-48px mdi-spin'></i><br />Loading......</p>";
+        $(document).ready(function () {
+            $('#custlist').html(pgView);
+            var Url = "@Url.Action("Customers","Customer")";
+            $.get(Url, function (data) {
+                $('#custlist').html(data);
+                $("#custtbl1").DataTable();
+            });
+        });
+    </script>
+    <script src="~/lib/sweetalert2/sweetalert2.min.js"></script>
+    <script>
+        
+        $(document).ready(function () {
+            $('.confirm-action').click(function (e) {
+                e.preventDefault()
+                var url = $(this).attr('href');
+                var title = $(this).attr('data-title');
+                var msg = $(this).attr('data-msg');
+
+                showConfirmMessage(title, msg, function () {
+                    $.get(url, function (data) {
+                        location.reload();
+                    });
+                });
+            });
+        });
+
+        function showConfirmMessage(title, message, callback) {
+            Swal.fire({
+                title: title,
+                text: message,
+                type: 'warning',
+                showCancelButton: true,
+                confirmButtonText: '<i class="mdi mdi-check"></i> Yes',
+                cancelButtonText: '<i class="mdi mdi-close"></i> No',
+                confirmButtonClass: 'btn-success btn mr-1',
+                cancelButtonClass: 'btn-danger btn ml-1',
+                buttonsStyling: false
+            }).then((result) => {
+                if (result.value) {
+                    callback();
+                }
+            });
+        }
+    </script>
+}
+
+
+

@@ -1,0 +1,81 @@
+﻿@model APIAccountOpenRequest
+@{
+    ViewData["Title"] = "acmt";
+}
+ 
+
+<div class="card small">
+    <div class="card-header bg-transparent"><h4 class="header-title">eKash-Registration</h4> </div>
+    <div class="card-body"> 
+
+                <form asp-action="eKashReg" method="post" autocomplete="off" class="form-horizontal" role="form" id="eKashRegform">
+                    @Html.AntiForgeryToken()
+                    <div class="form-group">
+                        <div class="col-sm-12">
+                            <div asp-validation-summary="ModelOnly"></div>
+                        </div>
+                        <input asp-for="TxnId" type="hidden" />
+                        <input asp-for="TxnNo" type="hidden" />
+                        <input asp-for="data2" type="hidden" />
+                        <input asp-for="data3" type="hidden" />
+                        <input asp-for="data4" type="hidden" />
+                        <input asp-for="data5" type="hidden" />
+                    </div>
+                    <div class="input-group input-group-sm mb-1">
+                        <div class="input-group-prepend">
+                            <span class="input-group-text" style="width: 150px; "> Account No</span>
+                        </div>
+                        <input asp-for="acctid" class="form-control form-control-sm" maxlength="20"  minlength="5" autocomplete="off" required autofocus />
+                        <span asp-validation-for="acctid" class="text-danger"></span>
+                    </div>
+                    <div class="input-group input-group-sm mb-1">
+                        <div class="input-group-prepend">
+                            <span class="input-group-text" style="width: 150px; "> Account Name</span>
+                        </div>
+                        <input asp-for="acctnm" class="form-control form-control-sm" maxlength="35"  minlength="5"  autocomplete="off" required />
+                        <span asp-validation-for="acctnm" class="text-danger"></span>
+                    </div>
+                    <div class="input-group input-group-sm mb-1">
+                        <div class="input-group-prepend">
+                            <span class="input-group-text" style="width: 150px; "> Currency</span>
+                        </div>
+                        <select asp-for="ccy" class="form-control form-control-sm selectpicker">
+                            <option>RWF</option>
+                        </select>
+                        <span asp-validation-for="ccy" class="text-danger"></span>
+                    </div>
+                    <div class="input-group input-group-sm mb-1">
+                        <div class="input-group-prepend">
+                            <span class="input-group-text" style="width: 150px; "> Nation Id/Passport No</span>
+                        </div>
+                        <input asp-for="Idno" class="form-control form-control-sm" maxlength="24"  minlength="5" autocomplete="off" required />
+                        <span asp-validation-for="Idno" class="text-danger"></span>
+                    </div>
+                    <div class="input-group input-group-sm mb-2">
+                        <div class="input-group-prepend">
+                            <span class="input-group-text" style="width: 150px; "> Phone No</span>
+                        </div>
+                        <input asp-for="phoneno" class="form-control form-control-sm" maxlength="24"  minlength="5" autocomplete="off" required />
+                        <span asp-validation-for="phoneno" class="text-danger"></span>
+                    </div>                    
+                    <div class="form-group row">
+                        <div class="offset-sm-4 col-sm-8">
+                            <button type="submit" class="btn btn-outline-info form-control-sm  btn-sm"><i class="fa fa-check"></i> Submit</button>
+                            <a class="btn btn-outline-danger  form-control-sm  btn-sm" data-dismiss="modal"><i class="fa fa-close"></i> Cancel</a>
+                        </div>
+                    </div> 
+                </form> 
+             
+    </div>  
+    <div class="card-footer bg-transparent">
+        <span class="text text-danger"><i class="fa fa-asterisk">acmt.007.001.02[Account Opening at Rswitch]</i> </span>
+    </div>
+
+</div> 
+
+@section Scripts{
+    <partial name="_ValidationScriptsPartial" />
+}
+
+
+

@@ -1,0 +1,64 @@
+﻿
+@model BOAccountLookUpInfo
+@{
+    ViewData["Title"] = "acmt";
+}
+<div class="card">
+    <div class="card-header bg-transparent"><h4>@ViewData["Title"] : Account Activation</h4> </div>
+    <div class="card-body">
+        <form asp-action="boacctReactivate" method="post" autocomplete="off" class="form-horizontal" role="form" id="boacctReactivateform">
+            @Html.AntiForgeryToken()
+            <div class="form-group">
+                <div class="col-sm-12">
+                    <div asp-validation-summary="ModelOnly"></div>
+                </div>
+                <input asp-for="Data1" type="hidden" />
+                <input asp-for="TxnNo" type="hidden" />
+                <input asp-for="msgid" type="hidden" />
+                <input asp-for="AcctId" type="hidden" />
+                <input asp-for="proxyid" type="hidden" />
+                <input asp-for="emailadr" type="hidden" />
+                <input asp-for="accname" type="hidden" />
+                <input asp-for="mobnb" type="hidden" />
+            </div>
+            <div class="input-group input-group-sm mb-1">
+                <div class="input-group-prepend">
+                    <span class="input-group-text" style="width: 150px; "> Account No</span>
+                </div>
+                <input asp-for="AcctId" class="form-control form-control-sm  border border-info" readonly />
+                <span asp-validation-for="AcctId" class="text-danger"></span>
+            </div>
+            <div class="input-group input-group-sm mb-1">
+                <div class="input-group-prepend">
+                    <span class="input-group-text" style="width: 150px; "> Account Name</span>
+                </div>
+                <input asp-for="accname" class="form-control form-control-sm  border border-info" readonly />
+                <span asp-validation-for="accname" class="text-danger"></span>
+            </div>
+            <div class="input-group input-group-sm mb-1">
+                <div class="input-group-prepend">
+                    <span class="input-group-text" style="width: 150px; "> Phone No</span>
+                </div>
+                <input asp-for="mobnb" class="form-control form-control-sm  border border-info" readonly />
+                <span asp-validation-for="mobnb" class="text-danger"></span>
+            </div>
+            <div class="input-group input-group-sm mb-1">
+                <div class="input-group-prepend">
+                    <span class="input-group-text" style="width: 150px; ">Activation Reason</span>
+                </div>
+                <textarea asp-for="reason" class="form-control  border border-info" type="text" maxlength="50" minlength="7" required rows="10"> </textarea>
+                <span asp-validation-for="reason" class="text-danger"></span>
+            </div>
+            <div class="form-group row">
+                <div class="offset-sm-4 col-sm-8">
+                    <button type="submit" class="btn btn-outline-info form-control-sm  btn-sm"><i class="fa fa-check"></i> Submit</button>
+                    <a class="btn btn-outline-danger  form-control-sm  btn-sm" data-dismiss="modal"><i class="fa fa-close"></i> Cancel</a>
+                </div>
+            </div>
+        </form>
+    </div>
+    <div class="card-footer bg-transparent">
+        <span class="text text-danger"><i class="fa fa-asterisk">[Account Activation at Rswitch]</i> </span>
+    </div>
+</div>
+

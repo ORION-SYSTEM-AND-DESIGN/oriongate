@@ -1,0 +1,52 @@
+﻿@model List<BODeposit>
+@{
+    ViewData["Title"] = "eKash";
+    }
+<div class="row">
+    <div class="col-sm-12 table-responsive">
+        <div class="card-body table-responsive">
+            <table class="table table-sm table-responsive-sm  table-bordered table-striped   mt-1 text-nowrap" id="bodepositapp">
+                <thead>
+                    <tr>
+                        <th></th>
+                        <th>TxnId</th>
+                        <th>DbtrNm</th>
+                        <th>DbtrAgt</th>
+                        <th>CdtrNm</th>
+                        <th>CdtrAgt</th>
+                        <th>Ccy</th>
+                        <th>Amount</th>
+                        <th>CreateDate</th>
+                        <th>Approved?</th>
+                        <th>Rswitch Status</th>
+                        <th>Maker</th>
+
+
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td><a asp-action="PayAuth" asp-route-txnno="@item.TxnNo"><span class="fa fa-search-plus"></span>View</a></td>
+                            <td>@item.TxnNo</td>
+                            <td>@item.DbtrNm</td>
+                            <td>@item.DbtrAgtName</td>
+                            <td>@item.CdtrNm</td>
+                            <td>@item.CdtrAgtName</td>
+                            <td>@item.Ccy</td>
+                            <td>@item.Amnt</td>
+                            <td>@item.CreDtTm.ToString("dd-MMM-yyyy HH:mm:ss")</td>
+                            <td>@item.CheckerStatName</td>
+                            <td>@item.RStatDesc</td>
+                            <td>@item.Maker</td>
+
+
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+        </div>
+        </div>
+

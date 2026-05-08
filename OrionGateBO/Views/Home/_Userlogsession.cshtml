@@ -1,0 +1,30 @@
+﻿@model IEnumerable<UserSession>
+<div class="row">
+    <div class="col-sm-12 table-responsive">
+        <table class="table table-striped table-bordered nowrap" id="sessiontbl" style="width:100%;">
+            <thead>
+                <tr>
+                    <td>Id</td>
+                    <td>Date</td>
+                    <td>Time(IN)</td>
+                    <td>Time(OUT)</td> 
+                    <td>Guid</td>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item2 in Model)
+                {
+                    <tr>
+                        <td>@item2.Id</td>
+                        <td>@item2.SessionDate.ToString("dd-MM-yyyy")</td>
+                        <td>@item2.SessionTimeIn.ToString("HH:mm:ss")</td>
+                        <td>@item2.SessionTimeOut.ToString("HH:mm:ss")</td> 
+                        <td>@item2.SessionId </td>
+                    </tr>
+                }
+
+            </tbody>
+
+        </table>
+    </div>
+</div>

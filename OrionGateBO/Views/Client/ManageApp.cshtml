@@ -1,0 +1,143 @@
+﻿@model ClientApp
+@{
+    ViewData["Title"] = "Manage App";
+}
+<a asp-action="manage" asp-route-code="@Model.ClientCode"><i class="fa fa-long-arrow-alt-left"></i> Go back</a>
+<h1 class="h4 mb-1 text-gray-800">Manage App</h1>
+<div class="row">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="text-muted card-header">Client app details:</div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-4 text-right">
+                        App Name:
+                    </div>
+                    <div class="col-md-8">
+                        <strong>@Model.AppName</strong>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-4 text-right">
+                        App Code:
+                    </div>
+                    <div class="col-md-8">
+                        <strong>@Model.AppCode</strong>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-4 text-right">
+                        App ID:
+                    </div>
+                    <div class="col-md-8">
+                        <small class="badge badge-secondary">@Model.AppId</small>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-4 text-right">
+                        Client Status:
+                    </div>
+                    <div class="col-md-8">
+                        <strong>@Model.AppStatName</strong>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-4 text-right">
+                        Create Date:
+                    </div>
+                    <div class="col-md-8">
+                        <strong>@Model.CreateDate.ToString("dd/MM/yyyy HH:mm")</strong>
+                    </div>
+                </div>
+            </div>
+            <div class="card-footer">
+                @if (Model.AppStat == 0)
+                {
+                    <a asp-action="resetapp"
+                       asp-route-code="@Model.AppCode"
+                       class="btn btn-outline-secondary resetapp"><i class="fa fa-recycle"></i> Reset Key</a>
+
+                    <a asp-action="changeappstat"
+                       asp-route-code="@Model.AppCode"
+                       asp-route-stat="1"
+                       data-msg="Are you sure you want to DISABLE this user?"
+                       class="btn btn-outline-danger takeaction"><i class="fa fa-ban"></i> Disable</a>
+                }
+                else if (Model.AppStat == 1)
+                {
+                    <a asp-action="changeappstat"
+                       asp-route-code="@Model.AppCode"
+                       asp-route-stat="0"
+                       data-msg="Are you sure you want to ACTIVATE this app?"
+                       class="btn btn-outline-success takeaction"><i class="fa fa-check-circle"></i> Activate</a>
+                }
+            </div>
+        </div>
+    </div>
+    <div id="app_key" class="col-md-6">
+
+    </div>
+</div>
+@section css{
+    <link href="~/lib/sweetalert2/sweetalert2.min.css" rel="stylesheet" />
+}
+@section Scripts{
+    <script src="~/lib/sweetalert2/sweetalert2.all.min.js"></script>
+    <script>
+        $(document).ready(function () {
+            $('.takeaction').click(function (e) {
+                e.preventDefault();
+                var actionUrl = $(this).attr('href');
+                var actionMsg = $(this).attr('data-msg');
+
+                Swal.fire({
+                    title: 'Confirm Action!',
+                    text: actionMsg,
+                    type: 'warning',
+                    showCancelButton: true,
+                    confirmButtonText: '<i class="fa fa-check"></i> Yes',
+                    cancelButtonText: '<i class="fa fa-close"></i> No',
+                    confirmButtonClass: 'btn-success btn mr-1',
+                    cancelButtonClass: 'btn-danger btn ml-1',
+                    buttonsStyling: false
+                }).then((result) => {
+                    if (result.value) {
+                        $.get(actionUrl, function (data) { location.reload(); })
+                    }
+                });
+            });
+
+            $('.resetapp').click(function (e) {
+                e.preventDefault();
+                var actionUrl = $(this).attr('href');
+
+                Swal.fire({
+                    title: 'Confirm Reset!',
+                    text: 'Are you sure you want to RESET this app?',
+                    type: 'warning',
+                    showCancelButton: true,
+                    confirmButtonText: '<i class="fa fa-check"></i> Yes',
+                    cancelButtonText: '<i class="fa fa-close"></i> No',
+                    confirmButtonClass: 'btn-success btn mr-1',
+                    cancelButtonClass: 'btn-danger btn ml-1',
+                    buttonsStyling: false
+                }).then((result) => {
+                    if (result.value) {
+
+                        swal.fire({
+                            title: '<i class="fa fa-spin fa-spinner fa-3x"></i>',
+                            html: '<h4>Processing</h4>',
+                            footer: 'Please wait....',
+                            showConfirmButton: false
+                        });
+
+                        $.get(actionUrl, function (data) {
+                            Swal.close();
+                            $('#app_key').html(data);
+                        })
+                    }
+                });
+            })
+        })
+    </script>
+}

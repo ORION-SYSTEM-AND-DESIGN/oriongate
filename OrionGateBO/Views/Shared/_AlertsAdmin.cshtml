@@ -1,0 +1,31 @@
+﻿@{
+    var alerts = new List<AlertAdmin>();
+    var jsonData = TempData.ContainsKey(AlertAdmin.TempDataKey) ? (string)TempData[AlertAdmin.TempDataKey] : "";
+    if (!string.IsNullOrEmpty(jsonData))
+    {
+        alerts = Newtonsoft.Json.JsonConvert.DeserializeObject<List<AlertAdmin>>(jsonData);
+    }
+
+    foreach (var alert in alerts)
+    {
+        @*<script>
+            Swal.fire({
+                type: '@alert.AlertStyle',
+                text: '@alert.Message'
+            })
+            </script>*@
+
+        var dismissableClass = alert.Dismissable ? "alert-dismissable" : null;
+        <div class="alert alert-@alert.AlertStyle @dismissableClass">
+            @if (alert.Dismissable)
+            {
+                <button type="button" class="close" data-dismiss="alert" aria-hidden="true">
+                    &times;
+                </button>
+            }
+            <i class="@alert.IconClass"></i>
+            @Html.Raw(alert.Message)
+        </div>
+    }
+}
+

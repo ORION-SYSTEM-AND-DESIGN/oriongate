@@ -1,0 +1,463 @@
+﻿@model Profile
+@{
+    ViewData["Title"] = "Security";
+}
+
+<div class="card small">
+    <div class="card-header d-flex align-items-center bg-transparent">
+        <div class="text-muted flex-grow-1">
+            @ViewData["Title"] :  Manage Profile
+        </div>
+        <div>
+            <div class="input-group-sm">
+                <div class="input-group-append">
+                    @if (Model.ProfileStat == 0)
+                    {
+                        <a asp-action="SecRevokeAction" asp-controller="security"
+                           itemcode="@Model.ProfileCode"
+                           groupcode="10"
+                           data-dg-title="Confirm Revoke"
+                           data-dg-msg="Are you sure you want to REVOKE this action?"
+                           class="btn btn-outline-danger btn-sm sec_revoke_action">
+                            <i class="fa fa-trash"></i> Revoke Action
+                        </a>
+
+                    }
+                    else if (Model.ProfileStat == 2 || Model.ProfileStat == 3)
+                    {
+                        <a asp-action="ProfileAction"
+                           asp-route-code="@Model.ProfileCode"
+                           asp-route-actn="3"
+                           data-dg-title="Confirm Activate"
+                           data-dg-msg="Are you sure you want to activate this Profile?"
+                           class="btn btn-outline-success btn-sm confirm-action">
+                            <i class="fa fa-check"></i> Activate Profile
+                        </a>
+
+                    }
+                    else if (Model.ProfileStat == 1)
+                    {
+                        <a href="javascript:viewgroupamend('@Model.ProfileCode');" class="btn btn-outline-warning btn-sm">
+                            <i class="fa fa-pencil-square-o"></i> Modify Profile
+                        </a>
+                        <a asp-action="ProfileAction"
+                           asp-route-code="@Model.ProfileCode"
+                           asp-route-actn="2"
+                           data-dg-title="Confirm Disable"
+                           data-dg-msg="Are you sure you want to disable this Profile?"
+                           class="btn btn-outline-danger btn-sm confirm-action">
+                            <i class="fa fa-ban"></i> Disable Profile
+                        </a>
+                        <a href="javascript:adduser('@Model.ProfileCode','@Model.ProfileName');" class="btn btn-outline-info">
+                            <i class="fa fa-plus-circle"></i> Add User
+                        </a>
+                    }
+                    <a asp-action="groups" class="btn btn-outline-info  btn-sm"><i class="fa fa-arrow-left"></i> Return</a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="card-body">
+
+        <div class="input-group input-group-sm mb-1">
+            <div class="input-group-prepend">
+                <span class="input-group-text input-group-sm" style="width: 150px; "> Profile Name:</span>
+            </div>
+            <input asp-for="ProfileName" class="form-control form-control-sm  border border-info" />
+            <div class="input-group-prepend">
+                <span class="input-group-text" style="width: 150px; "> Description:</span>
+            </div>
+            <input asp-for="Descr" class="form-control form-control-sm  border border-info" />
+            <div class="input-group-prepend">
+                <span class="input-group-text" style="width: 150px; "> Group E-Mail:</span>
+            </div>
+            <input asp-for="GroupMail" class="form-control form-control-sm  border border-info" />
+        </div>
+
+        <div class="input-group input-group-sm mb-1">
+
+            <div class="input-group-prepend">
+                <span class="input-group-text" style="width: 150px; "> Created Date:</span>
+            </div>
+            <input asp-for="CreateDate" class="form-control form-control-sm  border border-info" />
+            <div class="input-group-prepend">
+                <span class="input-group-text" style="width: 150px; "> Profile Status:</span>
+            </div>
+            <input asp-for="StatusName" class="form-control text text-@(Model.ProfileStat==1?"success":"danger")form-control-sm  border border-info" />
+            <div class="input-group-prepend">
+                <span class="input-group-text" style="width: 150px; "> Maker:</span>
+            </div>
+            <input asp-for="Maker" class="form-control form-control-sm  border border-info" />
+        </div>
+    </div>
+
+    <div class="card-footer bg-transparent">
+        <div class="row">
+            <div class="col-sm-6">
+                <div class="card">
+                    <div class="card-header bg-transparent">
+                        <span class="mr-1 flex-grow-1">List of users attached to the profile</span>
+                    </div>
+                    <div class="card-body">
+                        @if (Model.ProfileStat == 0)
+                        {
+                            <div class="alert alert-warning">Pending Approval!</div>
+                        }
+                        else
+                        {
+
+                            <div id="myUsers">
+                                <p class="text-center">
+                                    <i class="fa fa-spin fa-spinner fa-3x"></i><br />
+                                    Loading.........
+                                </p>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-6">
+
+                <div class="card ">
+                    <div class="card-header d-flex align-items-center flex-wrap bg-transparent">
+                        <span class="mr-1 flex-grow-1">List of Rights attached to the profile</span>
+                    </div>
+                    <div class="card-body">
+                        @if (Model.ProfileStat == 0)
+                        {
+                            <div class="alert alert-warning">Pending Approval!</div>
+                        }
+                        else
+                        {
+                            <div id="myprofileaccess">
+                                <p class="text-center">
+                                    <i class="fa fa-spin fa-spinner fa-3x"></i><br />
+                                    Loading.........
+                                </p>
+                            </div>
+                        }
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Access Rights Auth -->
+    <div class="modal fade" id="viewaccessauth" role="dialog" aria-labelledby="myModalLabel"
+         aria-hidden="true">
+        <div class="modal-dialog" id="viewaccessauth_modal" role="document">
+            <div class="modal-content">
+                <div class="modal-body" id="viewaccessauth_modal_body">
+                    <div id="viewaccessauth_dets">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Amend Profile -->
+    <div class="modal fade" id="viewgroupamend" role="dialog" aria-labelledby="myModalLabel"
+         aria-hidden="true">
+        <div class="modal-dialog" id="viewgroupamend_modal" role="document">
+            <div class="modal-content">
+                <div class="modal-body" id="viewgroupamend_modal_body">
+                    <div id="viewgroupamend_dets">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!--Add User -->
+    <div class="modal fade" id="viewadduser" role="dialog" aria-labelledby="myModalLabel"
+         aria-hidden="true">
+        <div class="modal-dialog" id="viewadduser_modal" role="document">
+            <div class="modal-content">
+                <div class="modal-body" id="viewadduser_modal_body">
+                    <div id="viewadduser_dets">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+@section css
+{
+    <link href="~/css/mydatatable.min.css" rel="stylesheet" />
+    <link href="~/lib/sweetalert2/sweetalert2.min.css" rel="stylesheet" />
+}
+@section Scripts
+{
+    <script src="~/js/mydatatable.min.js"></script>
+    <script src="~/lib/sweetalert2/sweetalert2.min.js"></script>
+    <script>
+        $(document).ready(function () {
+            var usersUrl = "@Url.Action("GetProfileAccessList", new { code = Model.ProfileCode })";
+            $.get(usersUrl, function (data) {
+                $('#myprofileaccess').html(data);
+                $("#myprofileaccesstbl").DataTable();
+            });
+            var usersUrl2 = "@Url.Action("users", new { code = Model.ProfileCode })";
+            $.get(usersUrl2, function (data) {
+                $('#myUsers').html(data);
+                $("#myusertbl").DataTable();
+            });
+
+            var Remov = "@Url.Action("SecRevokeAction", "Security")";
+            $('.sec_revoke_action').click(function (e) {
+                e.preventDefault();
+                var el = $(this);
+                var url = $(this).attr('href');
+                var title = el.attr('data-dg-title');
+                var message = el.attr('data-dg-msg');
+                var GroupCode = $(this).attr('groupcode');
+                var ItemCode = $(this).attr('itemcode');
+                showConfirmMessage(title, message, function () {
+                    executeAction(Remov, ItemCode, GroupCode);
+                })
+            });
+            $('.confirm-action').click(function (e) {
+                e.preventDefault();
+                var el2 = $(this);
+                var url = el2.attr('href');
+                var title = el2.attr('data-dg-title');
+                var message = el2.attr('data-dg-msg');
+                showConfirmMessage(title, message, function () {
+                    $.get(url, function () {
+                        location.reload();
+                    });
+                })
+            });
+        })
+
+        function viewaccessauth(id, code) {
+            $('#viewaccessauth').modal({
+                keyboard: false,
+                backdrop: 'static'
+            })
+            $.get("@Url.Action("accessauth")", { pcode: id, pacode: code }, function (data) {
+                $("#viewaccessauth_dets").empty().append(data);
+                $("#viewaccessauth_dets").modal("show");
+                manageaccessauthButton();
+            });
+        }
+        function viewgroupamend(id) {
+            $('#viewgroupamend').modal({
+                keyboard: false,
+                backdrop: 'static'
+            })
+            $.get("@Url.Action("groupamend")", { code: id }, function (data) {
+                $("#viewgroupamend_dets").empty().append(data);
+                $("#viewgroupamend_dets").modal("show");
+                managegroupamendButton();
+            });
+        }
+        function adduser(id, pname) {
+            $('#viewadduser').modal({
+                keyboard: false,
+                backdrop: 'static'
+            })
+            $.get("@Url.Action("adduser")", { code: id, pName: pname }, function (data) {
+                $("#viewadduser_dets").empty().append(data);
+                $("#viewadduser_dets").modal("show");
+                manageadduserButton();
+            });
+        }
+        function manageaccessauthButton() {
+            $('#accessauthform').on('submit', function (e) {
+                e.preventDefault();
+                var formData = $(this).serialize();
+                swal.fire({
+                    title: '<i class="fa fa-spin fa-spinner fa-3x"></i>',
+                    html: '<h4>Processing.....</h4>',
+                    footer: 'Please wait....',
+                    showConfirmButton: false
+                });
+                $.post("@Url.Action("accessauth")", formData, function (data) {
+                    if (data.successfull) {
+                        Swal.fire({
+                            title: 'Profile Access-Success',
+                            text: data.message,
+                            icon: 'success',
+                            showCancelButton: false,
+                            showConfirmButton: true,
+                            confirmButtonText: '<i class="fa fa-check"></i> OK',
+                            confirmButtonClass: 'btn-success btn ml-1',
+                            cancelButtonClass: 'btn-success btn ml-1',
+                            buttonsStyling: false
+                        }).then((result) => {
+                            if (result.value) {
+                                location.reload();
+                            }
+                        });
+
+                    }
+                    else {
+                        Swal.fire({
+                            title: 'Profile Access-Error',
+                            text: data.message,
+                            icon: 'error',
+                            showCancelButton: false,
+                            showConfirmButton: true,
+                            confirmButtonText: '<i class="fa fa-close"></i> Close',
+                            confirmButtonClass: 'btn-danger btn ml-1',
+                            cancelButtonClass: 'btn-danger btn ml-1',
+                            buttonsStyling: false
+                        }).then((result) => {
+                            if (result.value) {
+                                location.reload();
+                                /* window.location.href = "ManageGroup?code=" + data.data1;*/
+                            }
+                        });
+
+                    }
+                })
+
+            })
+        }
+
+
+        function manageadduserButton() {
+            $('#adduserform').on('submit', function (e) {
+                e.preventDefault();
+                var formData = $(this).serialize();
+                swal.fire({
+                    title: '<i class="fa fa-spin fa-spinner fa-3x"></i>',
+                    html: '<h4>Processing.....</h4>',
+                    footer: 'Please wait....',
+                    showConfirmButton: false
+                });
+                $.post("@Url.Action("adduser")", formData, function (data) {
+                    if (data.successfull) {
+                        Swal.fire({
+                            title: 'User Creation-Success',
+                            text: data.message,
+                            icon: 'success',
+                            showCancelButton: false,
+                            showConfirmButton: true,
+                            confirmButtonText: '<i class="fa fa-check"></i> OK',
+                            confirmButtonClass: 'btn-success btn ml-1',
+                            cancelButtonClass: 'btn-success btn ml-1',
+                            buttonsStyling: false
+                        }).then((result) => {
+                            if (result.value) {
+                                location.reload();
+                            }
+                        });
+
+                    }
+                    else {
+                        Swal.fire({
+                            title: 'User Creation-Error',
+                            text: data.message,
+                            icon: 'error',
+                            showCancelButton: false,
+                            showConfirmButton: true,
+                            confirmButtonText: '<i class="fa fa-close"></i> Close',
+                            confirmButtonClass: 'btn-danger btn ml-1',
+                            cancelButtonClass: 'btn-danger btn ml-1',
+                            buttonsStyling: false
+                        }).then((result) => {
+                            if (result.value) {
+                                location.reload();
+                                /* window.location.href = "ManageGroup?code=" + data.data1;*/
+                            }
+                        });
+
+                    }
+                })
+
+            })
+        }
+
+        function managegroupamendButton() {
+            $('#groupamendform').on('submit', function (e) {
+                e.preventDefault();
+                var formData = $(this).serialize();
+                swal.fire({
+                    title: '<i class="fa fa-spin fa-spinner fa-3x"></i>',
+                    html: '<h4>Processing.....</h4>',
+                    footer: 'Please wait....',
+                    showConfirmButton: false
+                });
+                $.post("@Url.Action("groupamend")", formData, function (data) {
+                    if (data.successfull) {
+                        Swal.fire({
+                            title: 'Profile Amend-Success',
+                            text: data.message,
+                            icon: 'success',
+                            showCancelButton: false,
+                            showConfirmButton: true,
+                            confirmButtonText: '<i class="fa fa-check"></i> OK',
+                            confirmButtonClass: 'btn-success btn ml-1',
+                            cancelButtonClass: 'btn-success btn ml-1',
+                            buttonsStyling: false
+                        }).then((result) => {
+                            if (result.value) {
+                                location.reload();
+                            }
+                        });
+                    }
+                    else {
+                        Swal.fire({
+                            title: 'Profile Amend-Error',
+                            text: data.message,
+                            icon: 'error',
+                            showCancelButton: false,
+                            showConfirmButton: true,
+                            confirmButtonText: '<i class="fa fa-close"></i> Close',
+                            confirmButtonClass: 'btn-danger btn ml-1',
+                            cancelButtonClass: 'btn-danger btn ml-1',
+                            buttonsStyling: false
+                        }).then((result) => {
+                            if (result.value) {
+                                location.reload();
+                            }
+                        });
+                    }
+                })
+            })
+        }
+
+        function showConfirmMessage(title, message, callback) {
+            Swal.fire({
+                title: title,
+                text: message,
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonText: '<i class="fa fa-check"></i> Yes',
+                cancelButtonText: '<i class="fa fa-close"></i> No',
+                confirmButtonClass: 'btn-success btn mr-1',
+                cancelButtonClass: 'btn-danger btn ml-1',
+                buttonsStyling: false
+            }).then((result) => {
+                if (result.value) {
+                    callback();
+                }
+            });
+        }
+
+        function executeAction(url, ItemCode, GroupCode) {
+            swal.fire({
+                title: '<i class="fa fa-spin fa-spinner fa-3x"></i>',
+                html: '<h4>Processing.....</h4>',
+                footer: 'Please wait....',
+                showConfirmButton: false
+            });
+            console.log(url);
+            $.ajax({
+                type: "post",
+                url: url,
+                data: { itemcode: ItemCode, groupcode: GroupCode }
+            }).done(function (data) {
+
+                window.location.href = data;
+
+            });
+        }
+    </script>
+
+}

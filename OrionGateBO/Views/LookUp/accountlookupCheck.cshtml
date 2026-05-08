@@ -1,0 +1,93 @@
+﻿@model BOAccountLookUpInfo;
+@{
+    ViewData["Title"] = "LookUp Check ";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+        <form asp-action="accountlookupCheck" enctype="multipart/form-data" method="get">
+            <div class="card small">
+                <div class="card-header bg-transparent d-flex align-items-center">
+                    <div class="text-muted flex-grow-1">
+                        Look Up Info..
+                    </div>
+                    <div>
+                        <div class="input-group input-group-sm">
+                            <div class="input-group-append">
+                                <a asp-action="accountlookups" class="btn btn-outline-info  btn-sm"><i class="fa fa-arrow-left"></i> Return</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-sm-6">
+                            <div class="input-group">
+                                <input asp-for="txnId" type="hidden" />
+                                <input asp-for="TxnNo" type="hidden" />
+                                <input asp-for="Data1" type="hidden" />
+                                <input asp-for="msgid" type="hidden" />
+                            </div>
+                            <div class="input-group input-group-sm mb-1">
+                                <div class="input-group-prepend">
+                                    <span class="input-group-text" style="width: 150px; "> AccountId/Proxy:</span>
+                                </div>
+                                <input asp-for="AcctId" class="form-control  border border-info" type="text" readonly />
+                            </div>
+                            <div class="input-group input-group-sm mb-1">
+                                <div class="input-group-prepend">
+                                    <span class="input-group-text" style="width: 150px; "> Account Name:</span>
+                                </div>
+                                <input asp-for="accname" class="form-control  border border-info" type="text" readonly />
+                            </div>
+                            <div class="input-group input-group-sm mb-1">
+                                <div class="input-group-prepend">
+                                    <span class="input-group-text" style="width: 150px; "> Phone No:</span>
+                                </div>
+                                <input asp-for="mobnb" class="form-control  border border-info" type="text" readonly />
+                            </div>
+                            <div class="input-group input-group-sm mb-1">
+                                <div class="input-group-prepend">
+                                    <span class="input-group-text" style="width: 150px; "> Email:</span>
+                                </div>
+                                <input asp-for="emailadr" class="form-control  border border-info" type="text" readonly />
+                            </div>
+                            <div class="input-group input-group-sm mb-1">
+                                <div class="input-group-prepend">
+                                    <span class="input-group-text" style="width: 150px; "> ProxyId/Alias:</span>
+                                </div>
+                                <input asp-for="proxyid" class="form-control  border border-info" type="text" readonly />
+                            </div>
+                            <div class="input-group input-group-sm mb-1">
+                                <div class="input-group-prepend">
+                                    <span class="input-group-text" style="width: 150px; "> Bank:</span>
+                                </div>
+                                <input asp-for="bankid" class="form-control  border border-info" type="text" readonly />
+                            </div>
+                            <div class="input-group input-group-sm mb-1">
+                                <div class="input-group-prepend">
+                                    <span class="input-group-text" style="width: 150px; "> Created Date:</span>
+                                </div>
+                                <input asp-for="CreateDate" class="form-control  border border-info" type="text" readonly />
+                            </div>
+                            <div class="input-group input-group-sm mb-1">
+                                <div class="input-group-prepend">
+                                    <span class="input-group-text" style="width: 150px; "> Created By:</span>
+                                </div>
+                                <input asp-for="Maker" class="form-control  border border-info" type="text" readonly />
+                            </div>
+
+                            <div class="input-group input-group-sm mb-1">
+                                <div class="input-group-prepend">
+                                    <span class="input-group-text" style="width: 150px; "> Status:</span>
+                                </div>
+                                <textarea asp-for="RespMessage" class="form-control  border border-info" type="text" readonly rows="3"> </textarea>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                </div>
+
+
+        </form>
+   

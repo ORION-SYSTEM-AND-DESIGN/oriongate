@@ -1,0 +1,39 @@
+﻿@model List<AccountLookUpRequest>
+<div class="row">
+    <div class="col-sm-12 table-responsive">
+        <table class="table table-sm table-responsive-sm  table-bordered table-striped no-wrap" id="accountlookupData">
+            <thead>
+                <tr>
+                    <th>TxnNo</th>
+                    <th>MsgId</th>
+                    <th>ReqTpId</th>
+                    <th>AcctId</th>
+                    <th>MobNb</th>
+                    <th>Resp.MsgId</th>
+                    <th>Status</th>
+                    <th>Created Date</th> 
+                    <th></th>
+
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@item.TxnNo</td>
+                        <td>@item.MsgId</td>
+                        <td>@item.ReqTpId</td>
+                        <td>@item.AcctId</td>
+                        <td>@item.MobNb</td>
+                        <td>@item.RMsgId</td>
+                        <td>@item.RespMessage</td>
+                        <td>@item.CreDtTm.ToString("dd-MMM-yyyy HH:mm:ss")</td>                        
+                        <td><a href="javascript:accountlookupinfo('@item.TxnNo');" class="viewouttxn"><span class="fa fa-search-plus"></span>View</a></td>
+
+                    </tr>
+                }
+            </tbody>
+        </table>
+
+    </div>
+</div>

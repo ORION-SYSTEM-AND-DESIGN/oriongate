@@ -1,0 +1,52 @@
+﻿@model Profile
+@{
+    ViewData["Title"] = "Security";
+}
+        
+<div class="card small">
+    <div class="card-header bg-transparent"><h4 class="header-title">@ViewData["Title"] : Create User Profile</h4> </div>
+    <div class="card-body"> 
+        <form asp-action="Group" method="post" autocomplete="off" class="form-horizontal" role="form" id="AddGroupform">
+            @Html.AntiForgeryToken()
+            <div class="form-group">
+                <div class="col-md-12">
+                    <div asp-validation-summary="ModelOnly"></div>
+                </div>
+            </div>
+            <div class="input-group input-group-sm mb-1">
+                <div class="input-group-prepend">
+                    <span class="input-group-text" style="width: 150px; "> Profile Name:</span>
+                </div>
+                <input asp-for="ProfileName" class="form-control form-control-sm  border border-info" required maxlength="50" minlength="5" autocomplete="off" autofocus />
+                <span asp-validation-for="ProfileName" class="text-danger"></span>
+            </div>
+            <div class="input-group input-group-sm mb-1">
+                <div class="input-group-prepend">
+                    <span class="input-group-text" style="width: 150px; "> Profile/Group Email:</span>
+                </div>
+                <input asp-for="GroupMail" type="email" class="form-control form-control-sm  border border-info" autocomplete="off"  />
+                <span asp-validation-for="GroupMail" class="text-danger"></span>
+            </div>
+            <div class="input-group input-group-sm mb-2">
+                <div class="input-group-prepend">
+                    <span class="input-group-text" style="width: 150px; "> Description:</span>
+                </div>
+                <textarea asp-for="Descr" class="form-control  border border-info" type="text" maxlength="50" minlength="5" required rows="5"> </textarea>
+                <span asp-validation-for="Descr" class="text-danger"></span>
+            </div>            
+            <div class="form-group row">
+                <div class="offset-sm-4 col-sm-8">
+                    <button type="submit" class="btn btn-outline-info   form-control-sm  btn-sm"><i class="fa fa-check"></i>Submit  </button>
+                    <a class="btn btn-outline-danger  form-control-sm  btn-sm" data-dismiss="modal"><i class="fa fa-close"></i> Cancel</a>
+                </div>
+            </div>
+        </form>
+                    
+                    
+    </div>
+</div>
+ 
+
+@section Scripts{
+    <partial name="_ValidationScriptsPartial" />
+}

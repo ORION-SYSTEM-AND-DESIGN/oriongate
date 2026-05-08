@@ -1,0 +1,66 @@
+﻿@model Client
+@{
+    ViewData["Title"] = "Create Client";
+}
+
+<div class="card">
+    <div class="text-muted card-header bg-transparent">
+        Create Client-Third Party Applications
+    </div>
+    <div class="card-body">
+        <div class="row">
+            <div class="col-sm-12">
+
+                <form asp-action="clientcbsamend" method="post" class="form-horizontal" role="form" id="frmclientcbsadd">
+                    <div class="form-group">
+                        <div class="col-md-12">
+                            <div asp-validation-summary="ModelOnly"></div>
+                        </div>
+                        <input asp-for="ClientCode" type="hidden" />
+                    </div>
+
+                    <div class="input-group input-group-sm mb-1">
+                        <div class="input-group-prepend">
+                            <span class="input-group-text" style="width: 150px; "> Client App <i class="fa fa-building" aria-hidden="true"></i></span>
+                        </div>
+                        <input asp-for="ClientName" class="form-control  border border-info" maxlength="35" autocomplete="off" autofocus />
+                        <span asp-validation-for="ClientName" class="text-danger"></span>
+                    </div>
+                    <div class="input-group input-group-sm mb-1">
+                        <div class="input-group-prepend">
+                            <span class="input-group-text" style="width: 150px; "> Email <i class="fa fa-envelope-o" aria-hidden="true"></i></span>
+                        </div>
+                        <input asp-for="EMail" type="email" class="form-control  border border-info" autocomplete="off" maxlength="50" />
+                        <span asp-validation-for="EMail" class="text-danger"></span>
+                    </div>
+                    <div class="input-group input-group-sm mb-1">
+                        <div class="input-group-prepend">
+                            <span class="input-group-text" style="width: 150px; "> Contacts <i class="fa fa-address-card-o" aria-hidden="true"></i></span>
+                        </div>
+                        <input asp-for="Contacts"  class="form-control  border border-info" autocomplete="off" maxlength="35" />
+                        <span asp-validation-for="Contacts" class="text-danger"></span>
+                    </div>
+                    <div class="input-group input-group-sm mb-1">
+                        <div class="input-group-prepend">
+                            <span class="input-group-text" style="width: 150px; "> Location <i class="fa fa-map-marker" aria-hidden="true"></i></span>
+                        </div>
+                        <input asp-for="PAddress"  class="form-control  border border-info" autocomplete="off" maxlength="150" />
+                        <span asp-validation-for="PAddress" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-group row">
+                        <div class="offset-sm-4 col-sm-8">
+                            <button type="submit" id="btnclientamendsubmit" class="btn btn-outline-info form-control-sm  btn-sm"><i class="fa fa-check"></i> Submit</button>
+                            <a class="btn btn-outline-danger  form-control-sm  btn-sm" data-dismiss="modal"><i class="fa fa-close"></i> Cancel</a>
+                        </div>
+                    </div>
+                </form>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+

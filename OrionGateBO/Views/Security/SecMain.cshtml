@@ -1,0 +1,47 @@
+﻿@model IEnumerable<SupervisorQueueModel>
+@{ ViewData["Title"] = "Security Supervisor"; } 
+<div class="card small">
+    <div class="card-header">
+        <span>List of actions pending approval:</span>
+    </div>
+    <div class="card-body">
+        <div class="table-responsive mt-2">
+            <table class="table table-sm table-responsive-sm  table-bordered table-striped no-wrap" id="sectbl">
+                <thead>
+                    <tr>
+                        <th>Created On</th>
+                        <th>Action Type</th>
+                        <th>Group</th>
+                        <th>Maker</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var client in Model)
+                    {
+                    <tr>
+                        <td>@client.CreateTime.ToString("dd-MMM-yyyy HH:mm:ss")</td>
+                        <td>@client.ActionType</td>
+                        <td>@client.GroupName</td>
+                        <td>@client.Maker</td>
+                        <td class="text-right"><a asp-action="SecManage" asp-route-code="@client.ActionCode.ToGuid()"><span class="fa fa-cogs"></span> Manage</a></td>
+                    </tr>
+                    }
+                </tbody>
+            </table>
+
+        </div>
+    </div>
+</div>
+
+@section css{
+    <link href="~/css/mydatatable.min.css" rel="stylesheet" />
+}
+@section Scripts{
+    <script src="~/js/mydatatable.min.js"></script>
+    <script>
+        $(document).ready(function () {
+            $('#sectbl').DataTable();
+        });
+    </script>
+}

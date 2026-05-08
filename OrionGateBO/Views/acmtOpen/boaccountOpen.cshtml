@@ -1,0 +1,181 @@
+﻿@{
+    ViewData["Title"] = "Acmt";
+}
+<div class="card small">
+    <div class="card-header d-flex align-items-center bg-transparent">
+        <div class="text-muted flex-grow-1"> List of Account Opening </div>
+        <div>
+            <div class="input-group input-group-sm">
+                <div class="input-group-append small">
+                    <a href="javascript:addeKashReg();" class="btn btn-outline-info  btn-sm"><i class="fa fa-plus-circle"></i>Register EKash Request</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="card-body">
+        <div class="row">
+            <form asp-action="boaccountOpenList" method="get" id="boaccountOpenListform">
+                <div id="report-filters">
+                    <p class="col-md-offset-4 col-md-8"><i class="fa fa-filter"></i> Report filters</p>
+                </div>
+            </form>
+        </div>
+    </div>
+    <div class="card-footer bg-transparent">
+        <div class="row">
+            <div id="stmnt-data" class="table-responsive">
+                <p class="text-center">
+                    <strong>Select Report Criteria then Search.</strong>
+                </p>
+            </div>
+        </div>
+    </div>
+    <!-- Modal -->
+    <div class="modal fade" id="viewboaccountOpeninfo" role="dialog" aria-labelledby="myModalLabel"
+         aria-hidden="true">
+        <div class="modal-dialog modal-lg" id="viewboaccountOpeninfo_modal" role="document">
+            <div class="modal-content">
+                <div class="modal-body" id="boaccountOpeninfo_modal_body">
+                    <div id="viewboaccountOpeninfo_dets">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Account LookUp Add -->
+    <div class="modal fade" id="addeKashReg" role="dialog" aria-labelledby="myModalLabel"
+         aria-hidden="true">
+        <div class="modal-dialog" id="addeKashReg_modal" role="document">
+            <div class="modal-content">                
+                <div class="modal-body" id="addeKashReg_modal_body">
+                    <div id="addeKashReg_dets">
+                    </div>
+                </div>
+                <div class="modal-footer">
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+@section css{
+    <link href="~/css/mydatatable.min.css" rel="stylesheet" />
+    <link href="~/lib/sweetalert2/sweetalert2.min.css" rel="stylesheet" />
+}
+@section Scripts{
+    <partial name="_ValidationScriptsPartial" />
+    <script src="~/js/mydatatable.min.js"></script>
+    <script src="~/lib/sweetalert2/sweetalert2.min.js"></script>
+    <script type="text/javascript" src="~/lib/Buttons-1.6.1/js/buttons.flash.min.js"></script>
+    <script type="text/javascript" src="~/lib/JSZip-2.5.0/jszip.min.js"></script>
+    <script type="text/javascript" src="~/lib/Buttons-1.6.1/js/dataTables.buttons.min.js"></script>
+    <script type="text/javascript" src="~/lib/pdfmake-0.1.36/pdfmake.min.js"></script>
+    <script type="text/javascript" src="~/lib/pdfmake-0.1.36/vfs_fonts.js"></script>
+    <script type="text/javascript" src="~/lib/Buttons-1.6.1/js/buttons.html5.min.js"></script>
+    <script type="text/javascript" src="~/lib/Buttons-1.6.1/js/buttons.print.min.js"></script>
+    <script>
+        const pgView = "<p class='text-center'><i class='mdi mdi-loading mdi-48px mdi-spin'></i><br />Loading......</p>";
+        $(document).ready(function () {
+            $("#boaccountOpenListform").submit();
+            $.get("@Url.Action("accountOpenFilter")", function (data) {
+                $('#report-filters').html(data);
+            });
+        });
+        function viewboaccountOpeninfo(id) {
+            $('#viewboaccountOpeninfo').modal({
+                keyboard: false,
+                backdrop: 'static'
+            })
+            $.get("@Url.Action("boaccountOpeninfo")", { txnno: id }, function (data) {
+                $("#viewboaccountOpeninfo_dets").empty().append(data);
+                $("#viewboaccountOpeninfo_dets").modal("show");
+                /*manageButton();*/
+            });
+        }
+        function addeKashReg() {
+            $('#addeKashReg').modal({
+                keyboard: false,
+                backdrop: 'static'
+            })
+            $.get("@Url.Action("eKashReg")", function (data) {
+                $("#addeKashReg_dets").empty().append(data);
+                $("#addeKashReg").modal("show");
+                manageButton();
+            });
+        }
+
+        $("#boaccountOpenListform").on('submit', function (e) {
+            //prevent Default functionality
+            e.preventDefault();
+            $('#stmnt-data').html(pgView);
+            //do your own request an handle the results
+            $.post({
+                url:"@Url.Action("boaccountOpenList")",
+                type: 'post',
+                data: $("#boaccountOpenListform").serialize(),
+                success: function (data) {
+                    $('#stmnt-data').html(data);
+                    $('#acmtOpen').DataTable({
+                        dom: 'Bfrtip',
+                        buttons: [{
+                            extend: 'excelHtml5',
+                            text: '<i class="fa fa-file-excel-o"></i> ',
+                            title: 'account Opening rpt',
+                        },
+                        {
+                            extend: 'pdfHtml5',
+                            text: '<i class="fa fa-file-pdf-o"></i> ',
+                            title: 'account Opening rpt',
+                            orientation: 'landscape',
+                            pageSize: 'LEGAL',
+
+                        },],
+                        pagingType: "full_numbers",
+                    });
+                },
+                error: function (error) {
+                    alert("Error loading data!")
+                }
+            });
+        });
+        function manageButton() {
+
+            $('#eKashRegform').on('submit', function (e) {
+                e.preventDefault();
+                var formData = $(this).serialize();
+                swal.fire({
+                    title: '<i class="fa fa-spin fa-spinner fa-3x"></i>',
+                    html: '<h4>Processing.....</h4>',
+                    footer: 'Please wait....',
+                    showConfirmButton: false
+                });
+                $.post("@Url.Action("eKashReg")", formData, function (data) {
+                    if (data.successfull) {
+                        window.location.href = "boaccountOpenCheck?txnno=" + data.data1;
+                    } else {
+
+                        //alert(data.message);
+                        Swal.fire({
+                            title: 'eKash Registration Error-Response',
+                            text: data.message,
+                            type: 'error',
+                            showCancelButton: false,
+                            showConfirmButton: true,
+                            confirmButtonText: '<i class="fa fa-close"></i> Close',
+                            /*cancelButtonText: '<i class="fa fa-close"></i> No',*/
+                            confirmButtonClass: 'btn-danger btn ml-1',
+                            cancelButtonClass: 'btn-danger btn ml-1',
+                            buttonsStyling: false
+                        }).then((result) => {
+                            if (result.value) {
+                                location.reload();
+                            }
+                        });
+                    }
+                })
+
+            })
+        }
+    </script>
+}
+ 

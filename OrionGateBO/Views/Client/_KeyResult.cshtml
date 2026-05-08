@@ -1,0 +1,26 @@
+﻿@model ReqResult
+
+@if (Model.Success)
+{
+    <div class="card">
+        <div class="card-header">
+            New App Key:
+        </div>
+        <div class="card-body">
+            <div class="alert alert-success">
+                <strong>@Model.Data</strong>
+            </div>           
+        </div>
+        <div class="card-footer">
+            <div class="text-danger">
+                <small><b>Note:</b> The app key will not be available after you refresh the page, make sure you copy the key to a secure location!</small> 
+            </div>
+        </div>
+    </div>
+}
+else
+{
+    <div class="alert alert-danger">
+        <i class="fa fa-exclamation-circle"></i> @Model.Message
+    </div>
+}

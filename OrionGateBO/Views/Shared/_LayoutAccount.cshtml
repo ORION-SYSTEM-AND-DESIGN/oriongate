@@ -1,0 +1,46 @@
+﻿@*REF: https://bootsnipp.com/snippets/X2bG0*@
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="keywords" content="OrionGate">
+    <meta name="description" content="OrionGate Rswitch Solution!">
+    <meta name="author" content="Orion System and Design">
+
+    <link rel="shortcut icon" href="~/images/favicon.ico">
+    <title>Orion Gate| @ViewData["Title"]</title>
+
+    <link href="~/css/import.css" rel="stylesheet" />
+    <link rel="stylesheet" href="~/css/account.min.css" />
+</head>
+<body>
+    <div class="wrapper fadeInDown">
+        <div id="formContent">
+            <div id="AlertsContainer">
+                <partial name="_AlertsAdmin" />
+            </div>
+            <div class="fadeIn first">
+                <i class="fa fa-user-circle-o fa-5x mt-3 app-color" id="icon"></i>
+                <h4 class="app-color mt-2">@ViewData["Title"]</h4>
+            </div>
+            @RenderBody()
+            <div id="formFooter">
+                <div class="col-sm-12 login-disclaimer">
+                    <i class="fa fa-warning warning"></i>  By loging in, you ACCEPT to use this system ONLY for approved business purposes.
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="text-center">
+        <a class="underlineHover copyright" href="#">Copyright © 2020 - @DateTime.Now.Year Orion System and Design. All rights reserved.</a>
+    </div>
+    <script src="~/js/site.min.js"></script>
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+
+    </script>
+    @RenderSection("scripts", required: false)
+</body>
+</html>

@@ -1,0 +1,38 @@
+﻿@model IEnumerable<ProfileAccess>
+
+<div class="table-responsive">
+    <table class="table table-sm table-bordered table-striped" id="myprofileaccesstbl" style="width:100%;">
+        <thead>
+            <tr>
+                <th>Main Menu</th>
+                <th>Sub Menu</th>
+                <th>Granted</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+            <tr>
+                <td>@item.ParentName</td>
+                <td>@item.MenuName</td>
+                <td>@if (item.Granted == true) {<span class="text-success">@item.StatusName</span> } else {<span class="text-danger">@item.StatusName</span> }</td>
+                <td class="text-right">
+                    @*<a asp-action="ManageProfileAccess"
+        asp-route-pcode="@item.ProfileCode"
+        asp-route-pacode="@item.ProfileAccessCode"><span class="fa fa-cogs"></span> Manage</a>*@
+                    <a href="javascript:viewaccessauth('@item.ProfileCode',@item.ProfileAccessCode);" class="btn form-control-sm  btn-sm">
+                        @if (item.Granted == true)
+                        {<span class="text-danger">Revoke <i class="fa fa-ban"></i></span> }
+                        else
+                        {<span class="text-success">Grant <i class="fa fa-check-circle-o"></i></span>}
+                        
+                    </a>
+                    
+                </td>
+            </tr>
+}
+        </tbody>
+    </table>
+</div>
+ 

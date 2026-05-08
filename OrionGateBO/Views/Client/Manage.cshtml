@@ -1,0 +1,352 @@
+﻿@model ClientApps
+@{
+    ViewData["Title"] = "Manage Apps";
+}
+
+<div class="card small">
+    <div class="card-header d-flex align-items-center bg-transparent">
+        <div class="text-muted flex-grow-1">
+            Manage Third Party Application
+        </div>
+        <div>
+            <div class="input-group">
+                <div class="input-group-append">
+                    <a asp-action="main" class="btn btn-outline-info  btn-sm"><i class="fa fa-arrow-left"></i> Return</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="card-body">
+        <div class="row">
+            <div class="col-sm-5">
+                <div class="card"> 
+                    <div class="card-header d-flex align-items-center bg-transparent">
+                        <div class="text-muted flex-grow-1">
+                            Client:[@Model.ClientName]
+                        </div>
+                        <div>
+                            <div class="input-group">
+                                <div class="input-group-append">
+
+                                    @if (Model.ClientStat == 1)
+                                    { 
+                                        <a href="javascript:clientamend('@Model.ClientCode');"  class="btn btn-outline-warning  btn-sm "><i class="fa fa-pencil-square-o"></i> Modify Client App</a> 
+                                        <a asp-action="changestat"
+                                           asp-route-code="@Model.ClientCode"
+                                           asp-route-stat="2"
+                                           data-msg="Are you sure you want to DISABLE this App?"
+                                           class="btn btn-outline-danger form-control-sm btn-sm takeaction"><i class="fa fa-ban"></i> Disable Client App</a>
+                                    }
+                                    else if (Model.ClientStat == 0)
+                                    {
+
+                                    }
+                                    else
+                                    {
+                                <a asp-action="changestat"
+                                   asp-route-code="@Model.ClientCode"
+                                   asp-route-stat="1"
+                                   data-msg="Are you sure you want to ACTIVATE this App?"
+                                   class="btn btn-outline-success form-control-sm btn-sm takeaction"><i class="fa fa-check-circle"></i> Activate Client App</a>
+                                    }
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <input asp-for="ClientCode" id="clientcode" type="hidden" />
+                        <input asp-for="AppCode" id="appcode" type="hidden" />
+                        <div class="input-group input-group-sm mb-1">
+                            <div class="input-group-prepend">
+                                <span class="input-group-text" style="width: 150px; "> Client Name <i class="fa fa-institution" aria-hidden="true"></i></span>
+                            </div>
+                            <input asp-for="ClientName" class="form-control  border border-info" readonly />
+                        </div>
+                        <div class="input-group input-group-sm mb-1">
+                            <div class="input-group-prepend">
+                                <span class="input-group-text" style="width: 150px; "> Client Code <i class="fa fa-institution" aria-hidden="true"></i></span>
+                            </div>
+                            <input asp-for="ClientCode" id="clientcode" class="form-control  border border-info" readonly />
+                        </div>
+                        <div class="input-group input-group-sm mb-1">
+                            <div class="input-group-prepend">
+                                <span class="input-group-text " style="width: 150px; ">Contacts <i class="fa fa-address-card-o" aria-hidden="true"></i> </span>
+                            </div>
+                            <input asp-for="Contacts" class="form-control  border border-info" readonly />
+                        </div>
+                        <div class="input-group input-group-sm mb-1">
+                            <div class="input-group-prepend">
+                                <span class="input-group-text" style="width: 150px; ">Email <i class="fa fa-envelope-o" aria-hidden="true"></i> </span>
+                            </div>
+                            <input asp-for="EMail" class="form-control  border border-info" readonly />
+                        </div>
+                        <div class="input-group input-group-sm mb-1">
+                            <div class="input-group-prepend">
+                                <span class="input-group-text" style="width: 150px; "> Location <i class="fa fa-map-marker" aria-hidden="true"></i></span>
+                            </div>
+                            <input asp-for="PAddress" class="form-control  border border-info" readonly />
+                        </div>
+
+                        <div class="input-group input-group-sm mb-1">
+                            <div class="input-group-prepend">
+                                <span class="input-group-text" style="width: 150px; "> Application Id <i class="fa fa-info-circle" aria-hidden="true"></i> </span>
+                            </div>
+                            <input asp-for="AppId" class="form-control  border border-info" readonly />
+                        </div>
+                        <div class="input-group input-group-sm mb-1">
+                            <div class="input-group-prepend">
+                                <span class="input-group-text" style="width: 150px; ">Application Key <i class="fa fa-key" aria-hidden="true"></i></span>
+                            </div>
+                            <input asp-for="AppKey" class="form-control  border border-info" readonly />
+                        </div>
+                        <div class="input-group input-group-sm mb-1">
+                            <div class="input-group-prepend">
+                                <span class="input-group-text" style="width: 150px; "> Status: </span>
+                            </div>
+                            <input asp-for="ClientStatName" class="form-control  border border-info" readonly />
+                        </div>
+                        <div class="input-group input-group-sm mb-1">
+                            <div class="input-group-prepend">
+                                <span class="input-group-text" style="width: 150px; ">Create Date <i class="fa fa-calendar" aria-hidden="true"></i> </span>
+                            </div>
+                            <input asp-for="CreateDate" class="form-control  border border-info" readonly />
+                        </div>
+                        <div class="input-group input-group-sm mb-1">
+                            <div class="input-group-prepend">
+                                <span class="input-group-text" style="width: 150px; "> Maker <i class="fa fa-user" aria-hidden="true"></i></span>
+                            </div>
+                            <input asp-for="Maker" class="form-control  border border-info" readonly />
+                        </div>
+
+                    </div> 
+                </div>
+            </div>
+            <div class="col-sm-7">
+                <div class="card">
+                    <div class="card-header d-flex align-items-center bg-transparent">
+                        <div class="flex-grow-1"> Other Settings </div>
+                        <div> 
+                            <div class="input-group">
+                                <div class="input-group-append"> 
+                                    @*<a href="javascript:clientcbsadd('@Model.ClientCode','@Model.AppCode');" class="btn btn-outline-info  btn-sm "><i class="fa fa-plus-circle"></i>Add CBS Setting</a>*@
+                                 
+                                </div>
+                            </div> 
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        @*<div id="client-cbs">
+                            <p class="text-center">
+                                <i class="fa fa-spin fa-spinner fa-3x"></i><br />
+                                Loading.....
+                            </p>
+                        </div>*@
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Modal Client Modify -->
+    <div class="modal fade" id="viewclientamend" role="dialog" aria-labelledby="myModalLabel"
+         aria-hidden="true">
+        <div class="modal-dialog" id="viewclientamend_modal" role="document">
+            <div class="modal-content">
+                <div class="modal-body">
+                    <div id="viewclientamend_dets">
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Modal  CBS Setting Add -->
+    <div class="modal fade" id="viewclientcbsadd" role="dialog" aria-labelledby="myModalLabel"
+         aria-hidden="true">
+        <div class="modal-dialog" id="viewclientcbsadd_modal" role="document">
+            <div class="modal-content">
+                <div class="modal-body">
+                    <div id="viewclientcbsadd_dets">
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="clientcbsamend" role="dialog" aria-labelledby="myModalLabel"
+         aria-hidden="true">
+        <div class="modal-dialog modal-lg" id="clientcbsamend_modal" role="document">
+            <div class="modal-content">
+                <div class="modal-body">
+                    <div id="clientcbsamend_dets">
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+@section css{
+    <link href="~/lib/sweetalert2/sweetalert2.min.css" rel="stylesheet" />
+    <link href="~/css/mydatatable.min.css" rel="stylesheet" />
+}
+@section Scripts{
+    <partial name="_ValidationScriptsPartial" />
+    <script src="~/lib/sweetalert2/sweetalert2.all.min.js"></script>
+    <script src="~/js/mydatatable.min.js"></script>
+    <script>
+        $(document).ready(function () {
+
+            var url = "@Url.Action("CbsSetts", new { appcode = Model.AppCode})";
+            $.get(url, function (data) {
+                $('#client-cbs').html(data);
+                $('#cbssetts').dataTable();
+            });
+
+            $('.takeaction').click(function (e) {
+                e.preventDefault();
+                var actionUrl = $(this).attr('href');
+                var actionMsg = $(this).attr('data-msg');
+
+                Swal.fire({
+                    title: 'Confirm Action!',
+                    text: actionMsg,
+                    type: 'warning',
+                    showCancelButton: true,
+                    confirmButtonText: '<i class="fa fa-check"></i> Yes',
+                    cancelButtonText: '<i class="fa fa-close"></i> No',
+                    confirmButtonClass: 'btn-success btn mr-1',
+                    cancelButtonClass: 'btn-danger btn ml-1',
+                    buttonsStyling: false
+                }).then((result) => {
+                    if (result.value) {
+                        $.get(actionUrl, function (data) {
+                            location.reload();
+                        }
+                        )
+                    }
+                });
+            })
+        });
+
+        function clientamend(UCode) {
+            $('#viewclientamend').modal({
+                keyboard: false,
+                backdrop: 'static'
+            })
+            $.get("@Url.Action("clientamend")", { code: UCode}, function (data) {
+                $("#viewclientamend_dets").empty().append(data);
+                $("#viewclientamend_dets").modal("show");
+                manageclientamendButton();
+            });
+        }
+        function clientcbsadd(CCode,ACode) {
+            $('#viewclientcbsadd').modal({
+                keyboard: false,
+                backdrop: 'static'
+            });
+            $.get("@Url.Action("clientcbsadd")", { code: CCode, appcode: ACode}, function (data) {
+                $("#viewclientcbsadd_dets").empty().append(data);
+                $("#viewclientcbsadd_dets").modal("show");
+                manageclientcbsaddButton();
+            });
+        }
+        function clientcbsamend(id) {
+            $('#clientcbsamend').modal({
+                keyboard: false
+            });
+            $.get("@Url.Action("clientcbsamend")", { settcode: id }, function (data) {
+                $("#clientcbsamend_dets").empty().append(data);
+                $("#clientcbsamend_dets").modal("show");
+                manageclientcbsaddbtn();
+            });
+        }
+        @*function client() {
+            $('#clientamend').modal({
+                keyboard: false
+            })
+            $.get("@Url.Action("clientamend", "client",new {code= Model.ClientCode})", function (data) {
+                $("#clientamend_dets").empty().append(data);
+                $("#clientamend_dets").modal("show");
+                manageButton();
+            });
+        }*@
+
+
+
+
+        function manageclientamendButton() {
+            $('#clientamendForm').on('submit', function (e) {
+                e.preventDefault();
+                var formData = $(this).serialize();
+                swal.fire({
+                    title: '<i class="fa fa-spin fa-spinner fa-3x"></i>',
+                    html: '<h4>Processing.....</h4>',
+                    footer: 'Please wait....',
+                    showConfirmButton: false
+                });
+                $.post("@Url.Action("clientamend")", formData, function (data) {
+                    if (data.successfull) {
+                        location.reload();
+                    }
+                    else {
+
+                        Swal.fire({
+                            title: 'Client App-Error',
+                            text: data.message,
+                            type: 'error',
+                            showCancelButton: false,
+                            showConfirmButton: true,
+                            confirmButtonText: '<i class="fa fa-close"></i> Close',
+                            confirmButtonClass: 'btn-danger btn ml-1',
+                            cancelButtonClass: 'btn-danger btn ml-1',
+                            buttonsStyling: false
+                        }).then((result) => {
+                            if (result.value) {
+                            }
+                        });
+                    }
+                })
+            })
+        }
+
+        function manageclientcbsaddButton() {            
+            $('#clientcbsaddForm').on('submit', function (e) {
+                e.preventDefault();
+                var formData = $(this).serialize();
+                swal.fire({
+                    title: '<i class="fa fa-spin fa-spinner fa-3x"></i>',
+                    html: '<h4>Processing.....</h4>',
+                    footer: 'Please wait....',
+                    showConfirmButton: false
+                });
+                $.post("@Url.Action("clientcbsadd")", formData, function (data) {
+                    if (data.successfull) {
+                        location.reload();
+                    }
+                    else {
+
+                        Swal.fire({
+                            title: 'Client CBS Sett-Error',
+                            text: data.message,
+                            type: 'error',
+                            showCancelButton: false,
+                            showConfirmButton: true,
+                            confirmButtonText: '<i class="fa fa-close"></i> Close',
+                            confirmButtonClass: 'btn-danger btn ml-1',
+                            cancelButtonClass: 'btn-danger btn ml-1',
+                            buttonsStyling: false
+                        }).then((result) => {
+                            if (result.value) {
+                            }
+                        });
+                    }
+                })
+            })
+        }
+    </script>
+}
+ 

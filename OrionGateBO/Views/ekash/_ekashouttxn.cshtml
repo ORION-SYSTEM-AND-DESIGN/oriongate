@@ -1,0 +1,42 @@
+﻿@model List<BODeposit>
+<div class="row">
+    <div class="col-sm-12 table-responsive">
+        <table class="table table-sm table-responsive-sm  table-bordered table-striped" id="bodeposits">
+            <thead>
+                <tr>
+                    <th></th>
+                    <th>TxnId</th>
+                    <th>DbtrNm</th>
+                    <th>DbtrAgt</th>
+                    <th>CdtrNm</th>
+                    <th>CdtrAgt</th>
+                    <th>Ccy</th>
+                    <th>Amount</th>
+                    <th>CreateDate</th>
+                    <th>Approved?</th>
+                    <th>Rswitch Status</th>
+                    <th>Maker</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td><a asp-action="Pay" asp-route-txnno="@item.TxnNo"><i class="fa fa-search-plus">View</i></a></td>
+                        <td>@item.TxnNo</td>
+                        <td>@item.DbtrNm</td>
+                        <td>@item.DbtrAgt</td>
+                        <td>@item.CdtrNm</td>
+                        <td>@item.CdtrAgt</td>
+                        <td>@item.Ccy</td>
+                        <td>@item.Amnt</td>
+                        <td>@item.CreDtTm.ToString("dd-MMM-yyyy HH:mm:ss")</td>
+                        <td>@item.CheckerStatName</td>
+                        <td>@item.RStatDesc</td>
+                        <td>@item.Maker<a></a></td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

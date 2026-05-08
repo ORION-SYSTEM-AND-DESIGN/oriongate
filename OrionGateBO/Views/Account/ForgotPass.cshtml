@@ -1,0 +1,14 @@
+﻿@model ResetPassModel
+@{ ViewData["Title"] = "Forgot Password";
+                Layout = "_LayoutAccount"; }
+
+<form method="post" asp-route-returnurl="@ViewData["ReturnUrl"]">
+    <small class="form-text">Enter your username and click on reset button.</small>
+    <div>
+        <input asp-for="Username" class="fadeIn second account-control" />
+        <span asp-validation-for="Username"></span>
+    </div>
+
+    <button type="submit" class="form-submit fadeIn fourth"><i class="fa fa-check"></i> Reset</button>
+
+</form>

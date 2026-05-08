@@ -1,0 +1,236 @@
+﻿
+@model BODeposit
+@{
+    ViewData["Title"] = "eKash";
+    Layout = "";
+}
+<!DOCTYPE html>
+<html>
+<body>
+    <div class="card" id="payhistory">
+        <div class="card-header d-flex align-items-center bg-transparent">
+            <div class="text-muted flex-grow-1">
+                eKash Out Transfer-History
+            </div>
+            <div>
+                <div class="input-group">
+                    <div class="input-group input-group-sm">
+                        <div class="input-group-append">
+                            <button id="btnFull" type="button" onclick="window.print();" class="btn btn-sm btn-block btn-outline-info">Print <i class="fa fa-print"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-sm-6">
+                    <div class="card">
+                        <div class="card-header d-flex align-items-center bg-transparent">
+                            <div class="text-muted flex-grow-1">
+                                Debitor/Sender Information <i class="fa fa-address-card-o" aria-hidden="true"></i>
+                            </div>
+                            <div>
+                                <div class="input-group">
+                                    <div class="input-group-append">
+                                        @if (Model != null && Model.DbtrStat == 1)
+                                        {<span class="text-success fa fa-check-circle-o"></span> }
+                                        else
+                                        {<span class="text-danger fa fa-warning"></span>}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <div class="input-group input-group-sm m-1">
+                                <div class="input-group-prepend">
+                                    <span class="input-group-text" style="width: 150px;">Debitor Account:</span>
+                                </div>
+                                <input asp-for="DbtrAcct" class="form-control  border border-info" readonly />
+                            </div>
+                            <div class="input-group input-group-sm mb-1">
+                                <div class="input-group-prepend">
+                                    <span class="input-group-text" style="width: 150px; ">Full Name(s):</span>
+                                </div>
+                                <input asp-for="DbtrNm" class="form-control  border border-info" readonly />
+                            </div>
+                            <div class="input-group input-group-sm mb-1">
+                                <div class="input-group-prepend">
+                                    <span class="input-group-text" style="width: 150px; ">Bank:</span>
+                                </div>
+                                <input asp-for="DbtrAgtName" class="form-control  border border-info" readonly />
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header d-flex align-items-center bg-transparent">
+                            <div class="text-muted flex-grow-1">
+                                Creditor/Receiver Information  <i class="fa fa-address-card-o" aria-hidden="true"></i>
+                            </div>
+                            <div>
+                                <div class="input-group">
+                                    <div class="input-group-append">
+                                        @if (Model != null && Model.CdtrStat == 1)
+                                        {<span class="text-success fa fa-check-circle-o"></span> }
+                                        else
+                                        {<span class="text-danger fa fa-warning"></span>}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <div class="input-group input-group-sm mb-1">
+                                <div class="input-group-prepend">
+                                    <span class="input-group-text" style="width: 150px; ">Creditor Account:<span class="text-danger">*</span></span>
+                                </div>
+                                <input asp-for="CdtrAcct" class="form-control  border border-info" readonly />
+                            </div>
+                            <div class="input-group input-group-sm mb-1">
+                                <div class="input-group-prepend">
+                                    <span class="input-group-text" style="width: 150px; ">Full Name(s):</span>
+                                </div>
+                                <input asp-for="CdtrNm" class="form-control  border border-info" readonly />
+                            </div>
+                            <div class="input-group input-group-sm mb-1">
+                                <div class="input-group-prepend">
+                                    <span class="input-group-text" style="width: 150px; ">Bank:</span>
+                                </div>
+                                <input asp-for="CdtrAgtName" class="form-control  border border-info" readonly />
+                            </div>
+                        </div>
+
+                    </div>
+
+
+                    <div class="card">
+                        <div class="card-header bg-transparent"> Payment Details <i class="fa fa-credit-card" aria-hidden="true"></i> </div>
+                        <div class="card-body">
+                            <div class="input-group input-group-sm  mb-1">
+                                <div class="input-group-prepend">
+                                    <span class="input-group-text" style="width: 150px; ">Currency:<span class="text-danger">*</span></span>
+                                </div>
+                                <input asp-for="Ccy" class="form-control  form-control-sm border border-info" readonly />
+                            </div>
+                            <div class="input-group input-group-sm mb-1">
+                                <div class="input-group-prepend">
+                                    <span class="input-group-text" style="width: 150px; ">Amount:<span class="text-danger">*</span></span>
+                                </div>
+                                <input asp-for="Amnt" class="form-control  form-control-sm border border-info" readonly />
+                            </div>
+                            <div class="input-group input-group-sm mb-1">
+                                <div class="input-group-prepend">
+                                    <span class="input-group-text" style="width: 150px; "> Payment Description:<span class="text-danger">*</span></span>
+                                </div>
+                                <textarea asp-for="Descr" class="form-control form-control-sm border border-info" readonly></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+                <div class="col-sm-6">
+                    <div class="card">
+                        <div class="card-header bg-transparent"> Core Banking Status/Info. <i class="fa fa-share-square-o" aria-hidden="true"></i> </div>
+                        <div class="card-body">
+                            <div class="input-group input-group-sm mb-1">
+                                <div class="input-group-prepend">
+                                    <span class="input-group-text" style="width: 150px; ">CBS Ref:</span>
+                                </div>
+                                <input asp-for="CbsRef" class="form-control  form-control-sm border border-info" readonly />
+                            </div>
+                            <div class="input-group input-group-sm mb-1">
+                                <div class="input-group-prepend">
+                                    <span class="input-group-text" style="width: 150px; "> CBS Message:</span>
+                                </div>
+                                <textarea asp-for="CbsMsg" class="form-control form-control-sm border border-info" readonly></textarea>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header bg-transparent"> Rswitch Status <i class="fa fa-share-square-o" aria-hidden="true"></i> </div>
+                        <div class="card-body">
+                            <div class="input-group input-group-sm mb-1">
+                                <div class="input-group-prepend">
+                                    <span class="input-group-text" style="width: 150px; ">Rswitch Status:</span>
+                                </div>
+                                <input asp-for="RStatId" class="form-control  form-control-sm border border-info" readonly />
+                            </div>
+                            <div class="input-group input-group-sm mb-1">
+                                <div class="input-group-prepend">
+                                    <span class="input-group-text" style="width: 150px; "> Rswitch Message:</span>
+                                </div>
+                                <input asp-for="RStatDesc" class="form-control  form-control-sm border border-info" readonly />
+                            </div>
+                            <div class="input-group input-group-sm mb-1">
+                                <div class="input-group-prepend">
+                                    <span class="input-group-text" style="width: 150px; "> Rswitch Count:</span>
+                                </div>
+                                <input asp-for="RCnt" class="form-control  form-control-sm border border-info" readonly />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header bg-transparent"> Maker-Checker <i class="fa fa-user" aria-hidden="true"></i> </div>
+                        <div class="card-body">
+                            <div class="input-group input-group-sm mb-1">
+                                <div class="input-group-prepend">
+                                    <span class="input-group-text" style="width: 150px; ">Maker:</span>
+                                </div>
+                                <input asp-for="Maker" class="form-control  form-control-sm border border-info" readonly />
+                            </div>
+                            <div class="input-group input-group-sm mb-1">
+                                <div class="input-group-prepend">
+                                    <span class="input-group-text" style="width: 150px; "><i class="fa fa-calendar"></i> Created Date:</span>
+                                </div>
+                                <input asp-for="CreDtTm" class="form-control  form-control-sm border border-info" readonly />
+                            </div>
+                            <div class="input-group input-group-sm mb-1">
+                                <div class="input-group-prepend">
+                                    <span class="input-group-text" style="width: 150px; "><i class="fa fa-user "></i> Checker:</span>
+                                </div>
+                                <input asp-for="CheckerByName" class="form-control  form-control-sm border border-info" readonly />
+                            </div>
+                            <div class="input-group input-group-sm mb-1">
+                                <div class="input-group-prepend">
+                                    <span class="input-group-text" style="width: 150px; "><i class="fa fa-clock-o"></i> Checker Date:</span>
+                                </div>
+                                <input asp-for="CheckerDtTm" class="form-control  form-control-sm border border-info" readonly />
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+         
+        <div class="card-footer d-flex align-items-center bg-transparent">
+            <div class="text-muted flex-grow-1">
+                eKash Out Transfer-[pacs.008.001.08]
+            </div>
+            <div>
+
+                <div class="input-group input-group-sm">
+                    <div class="input-group-append">
+                        Note: (<span class="text-danger">*</span>) Mandatory
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</body>
+</html>
+
+@section css{
+    <style type="text/css" media="print">
+        body {
+            visibility: hidden;
+        }
+
+        .print {
+            visibility: visible;
+        }
+    </style>
+} 

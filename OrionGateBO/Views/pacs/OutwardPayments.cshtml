@@ -1,0 +1,130 @@
+﻿@{
+    ViewData["Title"] = "Payments";
+}
+
+<div class="card small">
+    <div class="card-header d-flex align-items-center bg-transparent">
+        <div class="text-muted flex-grow-1"> List of Outward Payments</div>
+    </div>
+    <div class="card-body">
+        <div class="row">
+            <form asp-action="OutTxnsList" method="get" id="outtxnslistform">
+                <div id="report-filters">
+                    <p class="col-md-offset-4 col-md-8"><i class="fa fa-filter"></i> Report filters</p>
+                </div>
+            </form>
+        </div> 
+    </div>
+    <div class="card-footer bg-transparent"> 
+        <div class="row">
+            <div id="stmnt-data" class="table-responsive">
+                <p class="text-center">
+                    <strong>Select Report Criteria then Search.</strong>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal -->
+    <div class="modal fade" id="viewouttxn" role="dialog" aria-labelledby="myModalLabel"
+         aria-hidden="true">
+        <div class="modal-dialog modal-lg" id="outtxn_modal" role="document">
+            
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h4 class="modal-title" id="myModalLabel">
+                        Outward Payment Details
+                    </h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body" id="outtxn_modal_body">
+                    <div id="viewouttxn_dets">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+@section css{
+    <link href="~/css/mydatatable.min.css" rel="stylesheet" />
+}
+@section Scripts{
+    <script src="~/js/mydatatable.min.js"></script>
+        @*<script type="text/javascript" src="~/lib/Buttons-1.6.1/js/buttons.flash.min.js"></script>*@
+        <script type="text/javascript" src="~/lib/JSZip-2.5.0/jszip.min.js"></script>
+        <script type="text/javascript" src="~/lib/Buttons-1.6.1/js/dataTables.buttons.min.js"></script>
+        <script type="text/javascript" src="~/lib/pdfmake-0.1.36/pdfmake.min.js"></script>
+        <script type="text/javascript" src="~/lib/pdfmake-0.1.36/vfs_fonts.js"></script>
+        <script type="text/javascript" src="~/lib/Buttons-1.6.1/js/buttons.html5.min.js"></script>
+        <script type="text/javascript" src="~/lib/Buttons-1.6.1/js/buttons.print.min.js"></script>
+   
+        <script type="text/javascript">
+        const pgView = "<p class='text-center'><i class='fa fa-spinner fa-48px fa-spin'></i><br/>Loading......</p>";
+        $(document).ready(function () {
+            var url = "@Url.Action("OutTxnfilters")";
+            $("#outtxnslistform").submit();
+            $.get(url, function (data) {
+                $('#report-filters').html(data);
+            });
+            $(".viewouttxn").on('click', function (event) {
+                event.preventDefault();
+                var id = $(this).attr("val");
+                viewoutCredit(id);
+            });
+        });
+        function viewoutCredit(id) {
+            $('#viewouttxn').modal({
+                keyboard: false
+            })
+            $.get("@Url.Action("OutTxnView")", { txnno: id }, function (data) {
+                $("#viewouttxn_dets").empty().append(data);
+                $("#viewouttxn_dets").modal("show");
+                modalFuns();
+            });
+        }
+
+        $("#outtxnslistform").on('submit', function (e) {
+            //prevent Default functionality
+            e.preventDefault();
+            //get the action-url of the form
+            var actionurl = "@Url.Action("OutTxnsList")";
+            $('#stmnt-data').html(pgView);
+            //do your own request an handle the results
+            $.ajax({
+                url: actionurl,
+                type: 'post',
+                data: $("#outtxnslistform").serialize(),
+                success: function (data) {
+                    $('#stmnt-data').html(data);
+                    $('#outtxnslist').DataTable({
+                        dom: 'Bfrtip',
+                        buttons: [{
+                            extend: 'excelHtml5',
+                            text: '<i class="fa fa-file-excel-o"></i> ',
+                            title: 'Outward Transfers',
+                        },
+                        {
+                            extend: 'pdfHtml5',
+                            text: '<i class="fa fa-file-pdf-o"></i> ',
+                            title: 'Outward Transfers',
+                            orientation: 'landscape',
+                            pageSize: 'LEGAL',
+
+                        },],
+                        pagingType: "full_numbers",
+                    });
+                },
+                error: function (error) {
+                    alert("Error loading data!")
+                }
+            });
+
+        });
+
+
+        </script>
+}
+

@@ -1,0 +1,29 @@
+﻿@model ChangeUserPassModel
+@{
+    ViewData["Title"] = "Change Password";
+    Layout = "_LayoutAccount";
+}
+
+<!-- Login Form --> 
+<form method="post" asp-route-returnurl="@ViewData["ReturnUrl"]" autocomplete="off" class="form-horizontal" role="form">
+    <small class="text-center">Enter the details required to change your password</small>
+    <input asp-for="UserCode" type="hidden" />
+    <input asp-for="RawPwd" type="hidden" />
+    <input type="hidden" asp-for="@Model.UserCode" />
+    <div>
+        <input asp-for="OldPassword" class="fadeIn second account-control" />
+        <span asp-validation-for="OldPassword"></span>
+    </div>
+    <div>
+        <input asp-for="NewPassword" class="fadeIn third account-control" />
+        <span asp-validation-for="NewPassword"></span>
+    </div>
+    <div>
+        <input asp-for="ConfirmPassword" class="fadeIn third account-control" />
+        <span asp-validation-for="ConfirmPassword"></span>
+    </div>
+
+    <button type="submit" class="form-submit fadeIn fourth"><i class="fa fa-check"></i> Change</button>
+</form> 
+
+

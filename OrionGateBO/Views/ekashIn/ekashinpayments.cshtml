@@ -1,0 +1,113 @@
+﻿@{
+    ViewData["Title"] = "ekash";
+}
+<div class="card small">
+    <div class="card-header d-flex align-items-center bg-transparent">
+        <div class="text-muted flex-grow-1"> List of Inward eKash Transactions </div>
+        <div>
+
+        </div>
+    </div>
+    <div class="card-body">
+        <div class="row">
+            <form asp-action="ekashinpaymentlist" method="get" id="ekashinpaymentlistform">
+                <div id="report-filters">
+                    <p class="col-md-offset-4 col-md-8"><i class="fa fa-filter"></i> Report filters</p>
+                </div>
+            </form>
+        </div>
+    </div>
+    <div class="card-footer bg-transparent">
+        <div class="row">
+            <div id="stmnt-data" class="table-responsive">
+                <p class="text-center">
+                    <strong>Select Report Criteria then Search.</strong>
+                </p>
+            </div>
+        </div>
+    </div>
+    <!-- Modal -->
+    <div class="modal fade" id="ekashinView" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg" id="ekashinView_modal" role="document">
+            <div class="modal-content">
+                <div class="modal-body" id="ekashinView_modal_body">
+                    <div id="ekashinView_dets">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+@section css{
+    <link href="~/css/mydatatable.min.css" rel="stylesheet" />
+    <link href="~/lib/sweetalert2/sweetalert2.min.css" rel="stylesheet" />
+}
+@section Scripts{
+    <partial name="_ValidationScriptsPartial" />
+    <script src="~/js/mydatatable.min.js"></script>
+    @*<script type="text/javascript" src="~/lib/Buttons-1.6.1/js/buttons.flash.min.js"></script>*@
+    <script type="text/javascript" src="~/lib/JSZip-2.5.0/jszip.min.js"></script>
+    <script type="text/javascript" src="~/lib/Buttons-1.6.1/js/dataTables.buttons.min.js"></script>
+    <script type="text/javascript" src="~/lib/pdfmake-0.1.36/pdfmake.min.js"></script>
+    <script type="text/javascript" src="~/lib/pdfmake-0.1.36/vfs_fonts.js"></script>
+    <script type="text/javascript" src="~/lib/Buttons-1.6.1/js/buttons.html5.min.js"></script>
+    <script type="text/javascript" src="~/lib/Buttons-1.6.1/js/buttons.print.min.js"></script>
+    <script>
+        const pgView = "<p class='text-center'><i class='mdi mdi-loading mdi-48px mdi-spin'></i><br />Loading......</p>";
+        $(document).ready(function () {
+            $("#ekashinpaymentlistform").submit();
+            $.get("@Url.Action("InTxnfilters")", function (data) {
+                $('#report-filters').html(data);
+            });
+        });
+        function viewekash(id) {
+            $('#ekashinView').modal({
+                keyboard: false,
+                backdrop: 'static'
+            })
+            $.get("@Url.Action("ekashinView")", { txnno: id }, function (data) {
+                $("#ekashinView_dets").empty().append(data);
+                $("#ekashinView_dets").modal("show");
+            });
+        }
+
+        $("#ekashinpaymentlistform").on('submit', function (e) {
+            //prevent Default functionality
+            e.preventDefault();
+            $('#stmnt-data').html(pgView);
+            //do your own request an handle the results
+            $.post({
+                url:"@Url.Action("ekashinpaymentlist")",
+                type: 'post',
+                data: $("#ekashinpaymentlistform").serialize(),
+                success: function (data) {
+                    $('#stmnt-data').html(data);
+                    $('#ekashinlist').DataTable({
+                        dom: 'Bfrtip',
+                        buttons: [{
+                            extend: 'excelHtml5',
+                            text: '<i class="fa fa-file-excel-o"></i> ',
+                            title: 'ekash Inward',
+                        },
+                        {
+                            extend: 'pdfHtml5',
+                            text: '<i class="fa fa-file-pdf-o"></i> ',
+                            title: 'ekash Inward',
+                            orientation: 'landscape',
+                            pageSize: 'LEGAL',
+
+                        },],
+                        pagingType: "full_numbers",
+                    });
+                },
+                error: function (error) {
+                    alert("Error loading data!")
+                }
+            });
+        });
+
+    </script>
+}
+
+

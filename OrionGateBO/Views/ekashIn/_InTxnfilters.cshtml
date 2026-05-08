@@ -1,0 +1,17 @@
+﻿
+@model RptFilterModel;
+
+<div class="input-group input-group-sm">
+    <div class="input-group-append">
+        <span class="input-group-text">  <a class="fa fa-calendar">Start Date</a> </span>
+        <input asp-for="DateFrom" type="date" id="dateFrom" class="form-control form-control-sm" required /><span asp-validation-for="DateFrom" class="text-danger"></span>
+
+    </div>
+    <div class="input-group-append">
+        <span class="input-group-text"><a class="fa fa-calendar">End Date</a></span>
+        <input asp-for="DateTo" class="form-control form-control-sm" type="date" id="dateTo" required /><span asp-validation-for="DateTo" class="text-danger"></span>
+    </div>
+    <div class="input-group-append">
+        <button type="submit" value="Search" class="btn btn-outline-info  btn-sm "><i class="fa fa-search" aria-hidden="true">View..</i>  </button>
+    </div> 
+</div>

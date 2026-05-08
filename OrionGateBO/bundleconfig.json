@@ -1,0 +1,107 @@
+[
+  {
+    "outputFileName": "wwwroot/css/account.min.css",
+    "inputFiles": [
+      "wwwroot/lib/bootstrap/css/bootstrap.min.css",
+      "wwwroot/lib/font-awesome/css/font-awesome.min.css",
+      "wwwroot/lib/sweetalert2/sweetalert2.min.css",
+      "wwwroot/css/account.css",
+      "wwwroot/css/site.css"
+    ]
+  },
+  {
+    "outputFileName": "wwwroot/css/site.min.css",
+    // An array of relative input file paths. Globbing patterns supported
+    "inputFiles": [
+      "wwwroot/lib/bootstrap/css/bootstrap.min.css",
+      "wwwroot/css/template.css",
+      "wwwroot/lib/font-awesome/css/font-awesome.min.css",
+      "wwwroot/css/site.css"
+    ]
+  },
+  {
+    "outputFileName": "wwwroot/js/site.min.js",
+    "inputFiles": [
+      "wwwroot/lib/jquery/jquery.min.js",
+      "wwwroot/lib/bootstrap/js/bootstrap.bundle.js",
+      "wwwroot/js/site.js"
+    ],
+    // Optionally specify minification options
+    "minify": {
+      "enabled": true,
+      "renameLocals": true
+    },
+    // Optionally generate .map file
+    "sourceMap": false
+  },
+  {
+    "outputFileName": "wwwroot/css/mydatatable.min.css",
+    "inputFiles": [
+      "wwwroot/lib/datatables/css/jquery.dataTables.min.css",
+      "wwwroot/lib/datatables/css/dataTables.bootstrap4.min.css"
+    ],
+    "minify": {
+      "enabled": true,
+      "renameLocals": true
+    }
+  },
+  {
+    "outputFileName": "wwwroot/js/template.min.js",
+    "inputFiles": [
+      "wwwroot/js/template/detect.js",
+      "wwwroot/js/template/jquery.slimscroll.js",
+      "wwwroot/js/template/jquery.nicescroll.js",
+      "wwwroot/js/template/jquery.scrollTo.min.js",
+      "wwwroot/js/template/fastclick.js",
+      "wwwroot/js/template/wow.min.js",
+      "wwwroot/js/template/waves.js",
+      "wwwroot/js/template/jquery.app.js"
+    ],
+    "minify": {
+      "enabled": true,
+      "renameLocals": true
+    },
+    "sourceMap": false
+  },
+  {
+    "outputFileName": "wwwroot/js/jqueryval.min.js",
+    "inputFiles": [
+      "wwwroot/lib/jquery-validation/jquery.validate.min.js",
+      "wwwroot/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"
+    ],
+    // Optionally specify minification options
+    "minify": {
+      "enabled": true,
+      "renameLocals": true
+    },
+    // Optionally generate .map file
+    "sourceMap": false
+  },
+  {
+    "outputFileName": "wwwroot/js/mydatatable.min.js",
+    "inputFiles": [
+      "wwwroot/lib/datatables/js/jquery.dataTables.min.js",
+      "wwwroot/lib/datatables/js/dataTables.bootstrap.min.js",
+      "wwwroot/lib/datatables/js/dataTables.foundation.min.js",
+      "wwwroot/lib/datatables/js/dataTables.jqueryui.min.js",
+      "wwwroot/lib/datatables/js/dataTables.material.min.js",
+      "wwwroot/lib/datatables/js/dataTables.semanticui.min.js",
+      "wwwroot/lib/datatables/js/dataTables.uikit.min.js",
+      "wwwroot/lib/Buttons-1.6.1/js/buttons.flash.min.js",
+      "wwwroot/lib/JSZip-2.5.0/jszip.min.js",
+      "wwwroot/lib/Buttons-1.6.1/js/dataTables.buttons.min.js",
+      "wwwroot/lib/Buttons-1.6.1/js/buttons.html5.min.js",
+      "wwwroot/lib/Buttons-1.6.1/js/buttons.print.min.js",
+      "wwwroot/lib/pdfmake-0.1.36/pdfmake.min.js",
+      "wwwroot/lib/pdfmake-0.1.36/vfs_fonts.js",
+      "wwwroot/lib/datatables/js/dataTables.uikit.min.js",
+      "wwwroot/lib/datatables/js/dataTables.bootstrap4.min.js"
+    ],
+    "minify": {
+      "enabled": true,
+      "renameLocals": true
+    },
+    "sourceMap": false
+  }
+]
+    

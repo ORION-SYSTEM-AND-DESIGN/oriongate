@@ -1,0 +1,74 @@
+﻿@model IEnumerable<SysUserModel>
+@{ ViewData["Title"] = "Security"; }
+ 
+<div class="card small"> 
+    <div class="card-header d-flex align-items-center bg-transparent">
+        <div class="text-muted flex-grow-1">
+            @ViewData["Title"] : List of Users
+        </div>
+        <div>
+            <div class="input-group-sm">
+                <div class="input-group-append">                    
+                    <a asp-action="groups" class="btn btn-outline-info  btn-sm"><i class="fa fa-arrow-left"></i> Return</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="card-body">
+        <div class="col-sm-12 table-responsive">
+            <table class="table table-sm table-responsive-sm  table-bordered table-striped no-wrap" id="myTable">
+                <thead>
+                    <tr>
+                        <th>Username</th>
+                        <th>FullNames</th>
+                        <th>Email</th>
+                        <th>Phone</th>
+                        <th>Profile</th>
+                        <th>Reg Date</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var user in Model)
+                    {
+                        <tr>
+                            <td>@user.UserName</td>
+                            <td>@user.FullNames</td>
+                            <td>@user.Email</td>
+                            <td>@user.PhoneNo</td>
+                            <td> 
+                                <a asp-action="ManageGroup" asp-route-code="@user.ProfileCode.ToGuid()"><span class="fa fa-group"></span>  @user.ProfileName</a>
+                             </td>
+                            <td>@user.CreateDate.ToString("dd-MMM-yyyy HH:mm")</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+
+        </div>
+    </div>
+</div>
+
+@section css{
+    <link href="~/css/mydatatable.min.css" rel="stylesheet" />
+}
+@section Scripts{
+    <script src="~/js/mydatatable.min.js"></script>
+    <script>
+        $(document).ready(function () {
+            $('#myTable').DataTable(
+                {
+                    dom: 'Bfrtip',
+                    buttons: ['copy', 'csv', 'excel', 'pdf', 'print'],
+                    pagingType: "full_numbers"
+                }
+            );
+        });
+    </script>
+}
+
+
+
+
+
+
+

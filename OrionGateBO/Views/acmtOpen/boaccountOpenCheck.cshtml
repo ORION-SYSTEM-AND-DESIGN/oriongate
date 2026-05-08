@@ -1,0 +1,173 @@
+﻿@model BOAccountOpeningRequest;
+@{
+    ViewData["Title"] = "Account Management ";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+} 
+<form asp-action="boaccountOpenCheck" enctype="multipart/form-data" method="get">
+    <div class="card small">
+        <div class="card-header bg-transparent d-flex align-items-center">
+            <div class="text-muted flex-grow-1">
+                @ViewData["Title"] : acmt {@Model.TxnNo }
+            </div>
+            <div>
+                <div class="input-group input-group-sm">
+                    <div class="input-group-append">
+                        <a asp-action="boaccountOpen" class="btn btn-outline-info  btn-sm"><i class="fa fa-arrow-left"></i> Return</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-sm-6">
+                    <div class="input-group">
+                        <input asp-for="TxnNo" type="hidden" />
+                        <input asp-for="Data1" type="hidden" />
+                        <input asp-for="Data2" type="hidden" />
+                    </div>
+                    <div class="input-group input-group-sm mb-1">
+                        <div class="input-group-prepend">
+                            <span class="input-group-text" style="width: 150px; "> MsgId:</span>
+                        </div>
+                        <input asp-for="MsgId" class="form-control  border border-info" type="text" readonly />
+                    </div>
+                    <div class="input-group input-group-sm mb-1">
+                        <div class="input-group-prepend">
+                            <span class="input-group-text" style="width: 150px; "> TxnId:</span>
+                        </div>
+                        <input asp-for="TxnId" class="form-control  border border-info" type="text" readonly />
+                    </div>
+                    <div class="input-group input-group-sm mb-1">
+                        <div class="input-group-prepend">
+                            <span class="input-group-text" style="width: 150px; "> CreDtTm:</span>
+                        </div>
+                        <input asp-for="CreDtTm" class="form-control  border border-info" type="text" readonly />
+                    </div>
+                    <div class="input-group input-group-sm mb-1">
+                        <div class="input-group-prepend">
+                            <span class="input-group-text" style="width: 150px; "> AcctId:</span>
+                        </div>
+                        <input asp-for="AcctId" class="form-control  border border-info" type="text" readonly />
+                    </div>
+                    <div class="input-group input-group-sm mb-1">
+                        <div class="input-group-prepend">
+                            <span class="input-group-text" style="width: 150px; "> acctnm:</span>
+                        </div>
+                        <input asp-for="acctnm" class="form-control  border border-info" type="text" readonly />
+                    </div>
+                    <div class="input-group input-group-sm mb-1">
+                        <div class="input-group-prepend">
+                            <span class="input-group-text" style="width: 150px; "> Email:</span>
+                        </div>
+                        <input asp-for="emailadr" class="form-control  border border-info" type="text" readonly />
+                    </div>
+                    <div class="input-group input-group-sm mb-1">
+                        <div class="input-group-prepend">
+                            <span class="input-group-text" style="width: 150px; "> Ccy:</span>
+                        </div>
+                        <input asp-for="ccy" class="form-control  border border-info" type="text" readonly />
+                    </div>
+                    <div class="input-group input-group-sm mb-1">
+                        <div class="input-group-prepend">
+                            <span class="input-group-text" style="width: 150px; "> Source:</span>
+                        </div>
+                        <input asp-for="AppName" class="form-control  border border-info" type="text" readonly />
+                    </div>                   
+
+                    <div class="input-group input-group-sm mb-1">
+                        <div class="input-group-prepend">
+                            <span class="input-group-text" style="width: 150px; "> Status:</span>
+                        </div>
+                        <textarea asp-for="RStatDesc" class="form-control  border border-info" type="text" readonly rows="3"> </textarea>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+
+</form>
+
+
+<div class="card">
+    <div class="card-header bg-transparent">@ViewData["Title"] : acmt {@Model.TxnNo }</div>
+    <div class="card-body">
+       
+        <div class="row card-text">
+            <div class="col-sm-9">
+                <div class="row">
+                    <div class="col-sm-6">
+                           
+                        <div class="row">
+                            <label asp-for="ccy" class="col-sm-6 control-label form-control-sm"></label>
+                            <div class="col-sm-6">
+                                <input asp-for="ccy" class="form-control  form-control-sm" readonly />
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-sm-6">
+
+                        <div class="row">
+                            <label asp-for="idno" class="col-sm-6 control-label form-control-sm"></label>
+                            <div class="col-sm-6">
+                                <input asp-for="idno" class="form-control  form-control-sm" readonly />
+                            </div>
+                        </div>
+                        <div class="row">
+                            <label asp-for="phoneno" class="col-sm-6 control-label form-control-sm"></label>
+                            <div class="col-sm-6">
+                                <input asp-for="phoneno" class="form-control  form-control-sm" readonly />
+                            </div>
+                        </div>
+                        <div class="row">
+                            <label asp-for="ProxyId" class="col-sm-6 control-label form-control-sm"></label>
+                            <div class="col-sm-6">
+                                <input asp-for="ProxyId" class="form-control  form-control-sm" readonly />
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <label asp-for="RStatId" class="col-sm-6 control-label form-control-sm"></label>
+                            <div class="col-sm-6">
+                                <input asp-for="RStatId" class="form-control  form-control-sm" readonly />
+                            </div>
+                        </div>
+                        <div class="row">
+                            <label asp-for="RStatDesc" class="col-sm-6 control-label form-control-sm"></label>
+                            <div class="col-sm-6">
+                                <input asp-for="RStatDesc" class="form-control  form-control-sm" readonly />
+                            </div>
+                        </div>
+
+                    </div>
+
+
+                </div>
+            </div>
+            <div class="col-sm-3">
+                 
+            </div>
+        </div>
+
+    </div>
+    <div class="card-footer bg-transparent">
+        @if (Model.RStatId == "100")
+        {
+
+            <p class="card-text"><small class="text-muted"> <span class="text-success"><a class="fa fa-check-square-o"></a>@Model.RStatDesc</span>  </small></p>
+        }
+        else
+        {
+            <p class="card-text"><small class="text-muted"> <span class="text-danger"><a class="fa fa-exclamation-triangle"></a>@Model.RStatDesc</span>  </small></p>
+        }
+    </div>
+    
+</div>
+
+
+@section Scripts
+{
+
+}

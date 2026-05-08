@@ -1,0 +1,178 @@
+﻿@{
+    UserModel currentUserData = null;
+    if (User.Identities.Any(u => u.IsAuthenticated))
+    {
+        currentUserData = Util.GetCurrentUserData(User.Identities);
+    }
+}
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="keywords" content="Orion Gate">
+    <meta name="description" content="Orion Systen and Design">
+    <meta name="author" content="Orion Gate">
+    <link rel="shortcut icon" href="~/favicon.ico">
+    <title>Orion Gate| @ViewData["Title"] </title>
+
+    <link href="~/css/import.css" rel="stylesheet" />
+    <link rel="stylesheet" href="~/css/site.min.css" />
+    @RenderSection("css", false)
+</head>
+
+<body class="fixed-left">
+    <!-- Begin page -->
+    <div id="wrapper">
+        <!-- Top Bar Start -->
+        <div class="topbar">
+            <!-- LOGO -->
+            <div class="topbar-left">
+                <div class="text-center app-logo-content">
+                    <a href="#" class="logo"><img src="~/images/logo.png" class="icon-magnet icon-c-logo applogo" /><span>OrionGate</span></a>
+                </div>
+            </div>
+            <!-- Button mobile view to collapse sidebar menu -->
+            <nav class="navbar-custom">
+                <ul class="list-inline float-right mb-0">
+                    <li class="list-inline-item dropdown notification-list">
+                        <a class="nav-link dropdown-toggle arrow-none waves-light waves-effect" data-toggle="dropdown" href="#" role="button"
+                           aria-haspopup="false" aria-expanded="false">
+                            <i class="fa fa-bell noti-icon"></i>
+                            <span class="badge badge-pink noti-icon-badge">0</span>
+                        </a>
+                    </li>
+                    <li class="list-inline-item notification-list">
+                        <a class="nav-link waves-light waves-effect" href="#" id="btn-fullscreen">
+                            <i class="fa fa-arrows-alt noti-icon"></i>
+                        </a>
+                    </li>
+                    <li class="list-inline-item dropdown notification-list">
+                        <a class="nav-link dropdown-toggle waves-effect waves-light nav-user" data-toggle="dropdown" href="#" role="button"
+                           aria-haspopup="false" aria-expanded="false">
+                            @if (currentUserData != null)
+                            {
+                                <span> <i class="fa fa-user-circle noti-icon mr-0"></i>Hi <strong>@currentUserData.FullNames</strong>!</span>
+                            }
+                        </a>
+                        <div class="dropdown-menu dropdown-menu-right profile-dropdown " aria-labelledby="Preview">
+                            <a href="javascript:void(0);" class="dropdown-item notify-item">
+                                <i class="fa fa-user-circle"></i> <span>Profile</span>
+                            </a>
+                            <a asp-action="pwdreset" asp-controller="security" class="dropdown-item notify-item">
+                                <i class="fa fa-key"></i> <span>Change Password</span>
+                            </a>
+                            <a asp-action="logout" asp-controller="account" class="dropdown-item notify-item">
+                                <i class="fa fa-power-off"></i> <span>Logout</span>
+                            </a>
+                        </div>
+                    </li>
+                </ul>
+                <ul class="list-inline menu-left mb-0">
+                    <li class="float-left">
+                        <button class="button-menu-mobile open-left waves-light waves-effect">
+                            <i class="fa fa-bars"></i>
+                        </button>
+                    </li>
+                    <li class="hide-phone app-search">
+                        @if (currentUserData != null)
+                        {
+                            <a href="#">@currentUserData.ClientName</a>
+                        }
+
+                    </li>
+                </ul>
+            </nav>
+        </div>
+        <!-- Top Bar End -->
+        <!-- ========== Left Sidebar Start ========== -->
+        @if (currentUserData != null)
+        {
+            <div class="left side-menu">
+                <div class="sidebar-inner slimscrollleft">
+                    <!--- Divider -->
+                    <div id="sidebar-menu">
+                        <ul>
+                            <li class="text-muted menu-title">Main Menu</li>
+                            <li class="">
+                                <a asp-action="index" asp-controller="home" class="waves-effect"><i class="fa fa-home"></i> <span> Home </span> </a>
+                            </li>
+
+                            @if (currentUserData.ProfileAccessData != null)
+                            {
+                                foreach (var menu in currentUserData.ProfileAccessData.Where(x => x.MenuLevel == 0).OrderBy(x => x.OrderBy))
+                                {
+                                    <li class="has_sub">
+                                        <a href="javascript:void(0);" class="waves-effect"><i class="@menu.IconName"></i><span>@menu.MenuName</span><span class="menu-arrow"></span></a>
+                                        <ul class="list-unstyled">
+                                            @foreach (var menu_child in currentUserData.ProfileAccessData.Where(x => x.ParentId == menu.MenuCode & x.MenuLevel > 0).OrderBy(x => x.OrderBy))
+                                            {
+                                                <li><a asp-action="@menu_child.ActionName" asp-controller="@menu_child.Controller"><span> @menu_child.MenuName</span></a></li>
+
+                                            }
+                                        </ul>
+                                    </li>
+                                }
+                            }
+                            <li class="">
+                                <a asp-action="logout" asp-controller="account" class="waves-effect"><i class="fa fa-power-off"></i><span> Logout </span></a>
+                            </li>
+
+                        </ul>
+                        <div class="clearfix"></div>
+                    </div>
+                </div>
+
+            </div>
+
+        }
+        <!-- Left Sidebar End -->
+        <!-- ============================================================== -->
+        <!-- Start right Content here -->
+        <!-- ============================================================== -->
+        <div class="content-page">
+            <!-- Start content -->
+            <div class="content">
+                <div class="container-fluid">
+                    <div id="AlertsContainer">
+                        <partial name="_AlertsAdmin" />
+                    </div>
+
+                    @RenderBody()
+                </div> <!-- container -->
+            </div> <!-- content -->
+            <footer class="footer text-right">
+                Copyright © Orion System and Solution 2020 - @DateTime.Now.Year . All Rights Reserved.
+            </footer>
+        </div>
+
+        <!-- ============================================================== -->
+        <!-- End Right content here -->
+        <!-- ============================================================== -->
+    </div>
+    <script>
+        var resizefunc = [];
+    </script>
+
+    <script src="~/js/site.min.js"></script>
+    <script src="~/js/template.min.js"></script>
+    <script src="~/lib/knockout/knockout-latest.min.js"></script>
+    @* <script>
+        document.getElementById('saveButton').addEventListener('click', function () {
+            // Perform saving logic
+            // After saving, allow navigation
+            window.allowNavigation = true;
+        });
+
+        window.addEventListener('beforeunload', function (e) {
+            if (!window.allowNavigation) {
+                var confirmationMessage = 'You have unsaved changes. Are you sure you want to leave this page?';
+                (e || window.event).returnValue = confirmationMessage; // For legacy browsers
+                return confirmationMessage;
+            }
+        });
+    </script> *@
+    @RenderSection("Scripts", required: false)
+</body>
+
+</html>

@@ -1,0 +1,513 @@
+﻿@model BODeposit
+@{
+    ViewData["Title"] = "Pay";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var currency = ViewData["ccys"] as List<SelectListItem>;
+    var data1 = ViewBag.data1;
+}
+<div class="card">
+    <div class="card-header d-flex align-items-center bg-transparent">
+        <div class="text-muted flex-grow-1">
+            eKash Out Transfer
+        </div>
+        <div>
+            <div class="input-group input-group-sm">
+                @if (Model != null && Model.Id > 1 && Model.AmntStat>0)
+                {
+                <div class="input-group-append">
+                    <a asp-action="MakerTakeAction" acode="@Model.TxnNo" actn="1" data-dg-title="Confirm?" data-dg-msg="Are you sure you want to Complete and Move to Authorizer?"
+                       class="btn btn-success btn-sm takeaction">
+                        <i class="fa fa-check mr-1" aria-hidden="true"> </i>Complete and Move to Authorizer?
+                    </a> 
+                </div>
+                }
+                @if (Model != null && Model.Id > 1)
+                {
+                    <div class="input-group-append">
+                        <a asp-action="MakerTakeAction" acode="@Model.TxnNo" actn="2" data-dg-title="Revoke !" data-dg-msg="Are you sure you want to Revoke this Transaction?"
+                           class="btn btn-danger btn-sm takeaction">
+                            <i class="fa fa-close mr-1" aria-hidden="true"></i>Revoke Transaction
+                        </a>
+                    </div>
+                }
+                    <div class="input-group-append">
+                        <a asp-action="ekashouttxns" class="btn btn-outline-info form-control-sm btn-sm"><i class="fa fa-arrow-left mr-1"></i> Return</a>
+                    </div>
+              </div>
+        </div>
+    </div>
+
+    <div class="card-body">
+        <div class="row">
+            <div class="col-sm-6">
+                <form asp-action="payDbtr" method="post" autocomplete="off" class="form-horizontal" role="form" id="payDbtrform">
+                    <div class="card small">
+                        <div class="card-header d-flex align-items-center bg-transparent">
+                            <div class="text-muted flex-grow-1">
+                                Debitor/Sender Information <i class="fa fa-address-card-o" aria-hidden="true"></i>
+                            </div>
+                            <div>
+                                <div class="input-group input-group-sm mb-1">
+                                    <div class="input-group-append">
+                                        @if (Model != null && Model.DbtrStat == 1)
+                                        {<span class="text-success fa fa-check-circle-o"></span> }
+                                        else
+                                        {<span class="text-danger fa fa-warning"></span>}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-body">
+
+                            @Html.AntiForgeryToken()
+                            <div asp-validation-summary="ModelOnly"></div>
+                            <input asp-for="Id" type="hidden" />
+                            <input asp-for="TxnNo" type="hidden" />
+                            <input asp-for="TxnId" type="hidden" />
+                            <input asp-for="DbtrNm" type="hidden" />
+                            <input asp-for="DbtrAgt" type="hidden" />
+                            <input asp-for="DbtrAgtName" type="hidden" />
+                            <input asp-for="DbtrMsg" type="hidden" />
+                            <input asp-for="DbtrStat" type="hidden" id="dbstat" />
+                            <div class="input-group input-group-sm mb-1">
+                                <div class="input-group-prepend">
+                                    <span class="input-group-text" style="width: 150px;">Debitor Account:<span class="text-danger">*</span></span>
+                                </div>
+                                <input asp-for="DbtrAcct" class="form-control   border-info" placeholder="Enter Sender/Debitor Account No" required maxlength="30" />
+                                <button type="submit" value="Search" class="btn btn-default btn-sm form-control-sm"><i class="fa fa-search" aria-hidden="true">Search</i>  </button>
+                                <span asp-validation-for="DbtrAcct" class="text-danger"></span>
+                            </div>
+                            <div class="input-group input-group-sm mb-1">
+                                <div class="input-group-prepend">
+                                    <span class="input-group-text" style="width: 150px; ">Full Name(s):</span>
+                                </div>
+                                <input asp-for="DbtrNm" class="form-control   border-info" readonly />
+                            </div>
+                            <div class="input-group input-group-sm mb-1">
+                                <div class="input-group-prepend">
+                                    <span class="input-group-text" style="width: 150px; ">Bank:</span>
+                                </div>
+                                <input asp-for="DbtrAgtName" class="form-control  border-info" readonly />
+                            </div>
+
+                        </div>
+
+                    </div>
+                </form>
+                @if (Model != null && Model.CdtrStat == 1)
+                {
+
+                    <form asp-action="payOtherdet" method="post" autocomplete="off" class="form-horizontal" role="form" id="payOtherdetform">
+                        <div class="card small">
+                            <div class="card-header bg-transparent"> Payment Details <i class="fa fa-credit-card" aria-hidden="true"></i> </div>
+                            <div class="card-body">
+                                @Html.AntiForgeryToken()
+                                <div asp-validation-summary="ModelOnly"></div>
+                                <input asp-for="Id" type="hidden" />
+                                <input asp-for="TxnNo" type="hidden" />
+                                <input asp-for="TxnId" type="hidden" />
+                                <input asp-for="CdtrNm" type="hidden" />
+                                <input asp-for="CdtrAgtName" type="hidden" />
+                                <input asp-for="DbtrAgt" type="hidden" />
+                                <input asp-for="DbtrAcct" type="hidden" />
+                                <input asp-for="CdtrStat" type="hidden" />
+                                <div class="input-group input-group-sm mb-1">
+                                    <div class="input-group-prepend">
+                                        <span class="input-group-text" style="width: 150px; ">Amount:<span class="text-danger">*</span></span>
+                                    </div>
+                                    <input asp-for="Amnt" class="form-control  form-control-sm border border-info" onkeypress="validate(event)" required maxlength="30" />
+                                    <span asp-validation-for="Amnt" class="text-danger"></span>
+                                    <select asp-for="Ccy" asp-items="currency" class="form-control  border border-info" required><option>----Select Currency----</option></select>
+                                    <span asp-validation-for="Ccy" class="text-danger"></span>
+                                </div>
+                                <div class="input-group input-group-sm mb-1 ">
+                                    <div class="input-group-prepend">
+                                        <span class="input-group-text" style="width: 150px; "> Payment Description:<span class="text-danger">*</span></span>
+                                    </div>
+                                    <textarea asp-for="Descr" class="form-control form-control-sm border border-info" required maxlength="100"></textarea>
+                                    <span asp-validation-for="Descr" class="text-danger"></span>
+                                </div>
+                                <div class="input-group input-group-sm mb-1 ">
+                                    <div class="input-group-prepend">
+                                        <span style="width: 150px; "> </span>
+                                    </div>
+                                    <button type="submit" class="btn btn-outline-info btn-sm"><i class="fa fa-check"></i> Update</button>
+                                </div>
+
+                            </div>
+
+
+                        </div>
+                    </form>
+                }
+            </div>
+            <div class="col-sm-6 ">
+                @if (Model != null && Model.DbtrStat == 1)
+                {
+                    <form asp-action="payCdtr" method="post" autocomplete="off" class="form-horizontal" role="form" id="payCdtrform">
+                        <div class="card small">
+                            <div class="card-header d-flex align-items-center bg-transparent">
+                                <div class="text-muted flex-grow-1">
+                                    Creditor/Receiver Information  <i class="fa fa-address-card-o" aria-hidden="true"></i>
+                                </div>
+                                <div>
+                                    <div class="input-group">
+                                        <div class="input-group-append">
+                                            @if (Model != null && Model.CdtrStat == 1)
+                                            {<span class="text-success fa fa-check-circle-o"></span> }
+                                            else
+                                            {<span class="text-danger fa fa-warning"></span>}
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                @Html.AntiForgeryToken()
+                                <div asp-validation-summary="ModelOnly"></div>
+                                <input asp-for="Id" type="hidden" />
+                                <input asp-for="TxnNo" type="hidden" />
+                                <input asp-for="TxnId" type="hidden" />
+                                <input asp-for="CdtrNm" type="hidden" />
+                                <input asp-for="CdtrAgtName" type="hidden" />
+                                <input asp-for="CdtrStat" type="hidden" />
+                                <input asp-for="DbtrAgt" type="hidden" />
+                                <input asp-for="CdtrMsg" type="hidden" />
+                                <input asp-for="DbtrStat" type="hidden" id="dbstat" />
+                                <input asp-for="DbtrAcct" type="hidden" />
+                                <div class="input-group input-group-sm mb-1">
+                                    <div class="input-group-prepend">
+                                        <span class="input-group-text" style="width: 150px; ">Creditor Account:<span class="text-danger">*</span></span>
+                                    </div>
+                                    <input asp-for="CdtrAcct" class="form-control  border border-info" placeholder="Enter Receiver/Creditor Account No" required maxlength="30" />
+                                    <button type="submit" value="Search" class="btn btn-default btn-sm form-control-sm"><i class="fa fa-search" aria-hidden="true">Search</i>  </button>
+                                    <span asp-validation-for="CdtrAcct" class="text-danger"></span>
+                                </div>
+                                <div class="input-group input-group-sm mb-1">
+                                    <div class="input-group-prepend">
+                                        <span class="input-group-text" style="width: 150px; ">Full Name(s):</span>
+                                    </div>
+                                    <input asp-for="CdtrNm" class="form-control  border border-info" readonly />
+                                </div>
+                                <div class="input-group input-group-sm mb-1">
+                                    <div class="input-group-prepend">
+                                        <span class="input-group-text" style="width: 150px; ">Bank:</span>
+                                    </div>
+                                    <input asp-for="CdtrAgtName" class="form-control  border border-info" readonly />
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                }
+                @if (Model != null && Model.CdtrStat == 1)
+                {
+                    <form asp-action="paycbs" method="post" autocomplete="off" class="form-horizontal" role="form" id="paycbsform">
+                        <div class="card small">
+                            <div class="card-header bg-transparent"> Core Banking Status/Info. <i class="fa fa-share-square-o" aria-hidden="true"></i> </div>
+                            <div class="card-body">
+                                <input asp-for="Id" type="hidden" />
+                                <input asp-for="TxnNo" type="hidden" />
+                                <input asp-for="TxnId" type="hidden" />
+                                <input asp-for="DbtrAgt" type="hidden" />
+                                <input asp-for="DbtrAcct" type="hidden" />
+                                <div class="input-group input-group-sm mb-1">
+                                    <div class="input-group-prepend">
+                                        <span class="input-group-text" style="width: 150px; ">CBS Ref:</span>
+                                    </div>
+                                    <input asp-for="CbsRef" class="form-control  form-control-sm border border-info" required maxlength="100" />
+                                    <span asp-validation-for="CbsRef" class="text-danger"></span>
+                                </div>
+                                <div class="input-group input-group-sm mb-1">
+                                    <div class="input-group-prepend">
+                                        <span class="input-group-text" style="width: 150px; "> CBS Message:</span>
+                                    </div>
+                                    <textarea asp-for="CbsMsg" class="form-control form-control-sm border border-info" required maxlength="100"></textarea>
+                                    <span asp-validation-for="CbsMsg" class="text-danger"></span>
+                                </div>
+                                <div class="input-group input-group-sm mb-1 ">
+                                    <div class="input-group-prepend">
+                                        <span style="width: 150px; "> </span>
+                                    </div>
+                                    <button type="submit" class="btn btn-outline-info btn-sm"><i class="fa fa-check"></i> Update CBS</button>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                }
+            </div>
+        </div>
+
+    </div>
+     
+</div>
+     
+ 
+
+@section css
+{
+    <link href="~/lib/sweetalert2/sweetalert2.min.css" rel="stylesheet" /> 
+}
+@section Scripts{
+    @await Html.PartialAsync("_ValidationScriptsPartial")
+    <script src="~/lib/sweetalert2/sweetalert2.min.js"></script>
+    <script>
+        const pgtitle = '<i class="fa fa-spin fa-spinner fa-3x"></i>';
+        const pghtml = '<h4>Processing.....</h4>';
+        const pgfooter = 'Please wait....';
+
+        $(document).ready(function () {
+            $('.takeaction').click(function (e) {
+
+                e.preventDefault()
+                var url = $(this).attr('href');
+                /*alert(url);*/
+                var code = $(this).attr('acode');
+                var actn = $(this).attr('actn');
+
+                if (actn === "1") {
+                    showConfirmMessage('Approve', 'Are you sure you want to APPROVE this action?', function () {
+                        executeAction(url, code, actn, '');
+                    })
+                } else {
+                      showConfirmMessage('Reject!', 'Are you sure you want to REJECT this action?', function () {
+
+                          Swal.fire({
+                              title: "Reject Reason",
+                              input: 'text',
+                              animation: "slide-from-top",
+                              inputPlaceholder: "Enter the reject reason...."
+                          }).then((result) => {
+                              if (result.dismiss === Swal.DismissReason.cancel)
+                                  return;
+                              if (result.value === false) return false;
+                              if (result.value === "") {
+                                  swal.showInputError("You need to enter the reason!");
+                                  return false
+                              }
+                              var reason = result.value;
+                              executeAction(url, code, actn, reason);
+                          });
+                    })
+                }
+            })
+        })
+
+        function showConfirmMessage(title, message, callback) {
+            Swal.fire({
+                title: title,
+                text: message,
+                type: 'warning',
+                showCancelButton: true,
+                confirmButtonText: '<i class="fa fa-check"></i> Yes',
+                cancelButtonText: '<i class="fa fa-close"></i> No',
+                confirmButtonClass: 'btn-success btn mr-1',
+                cancelButtonClass: 'btn-danger btn ml-1',
+                buttonsStyling: false
+            }).then((result) => {
+                if (result.value) {
+                    callback();
+                }
+            });
+        }
+
+        function executeAction(url, code, actn, reason) {
+             swal.fire({
+                title: '<i class="fa fa-spin fa-spinner fa-3x"></i>',
+                html: '<h4>Processing.....</h4>',
+                footer: 'Please wait....',
+                showConfirmButton: false
+             });
+
+            $.ajax({
+                type: "post",
+                url: url,
+                data: { code: code, reason: reason, actn: actn }
+            }).done(function (data) {
+                if (data.success) {
+                    window.location.href = "@Url.Action("ekashouttxns")";
+                } else {
+                    //location.reload();
+                     window.location.href = "@Url.Action("ekashouttxns")";
+                }
+            });
+        }
+
+        $('#payDbtrform').on('submit', function (e) {
+            e.preventDefault();
+            var formData = $(this).serialize();
+            swal.fire({
+                title: pgtitle,
+                html: pghtml,
+                footer: pgfooter,
+                showConfirmButton: false
+            });
+            $.post("@Url.Action("payDbtr")", formData, function (data) {
+                if (data.successfull) {
+                    window.location.href = "Pay?txnno=" + data.data1;
+                } else {
+
+                    Swal.fire({
+                        title: 'eKash Debitor/Sender Information Error-Response',
+                        text: data.message,
+                        type: 'error',
+                        showCancelButton: false,
+                        showConfirmButton: true,
+                        confirmButtonText: '<i class="fa fa-close"></i> Close',
+                        confirmButtonClass: 'btn-danger btn ml-1',
+                        cancelButtonClass: 'btn-danger btn ml-1',
+                        buttonsStyling: false
+                    }).then((result) => {
+                        if (result.value) {
+                            location.reload();
+                        }
+                    });
+                }
+            })
+
+        });
+        $('#payCdtrform').on('submit', function (e) {
+            /*  alert('payDbtrform');*/
+            e.preventDefault();
+            var formData = $(this).serialize();
+            swal.fire({
+                title: pgtitle,
+                html: pghtml,
+                footer: pgfooter,
+                showConfirmButton: false
+            });
+            $.post("@Url.Action("payCdtr")", formData, function (data) {
+                if (data.successfull) {
+                    window.location.href = "Pay?txnno=" + data.data1;
+                } else {
+
+                    Swal.fire({
+                        title: 'eKash Beneficiary/Receiver Information Error-Response',
+                        text: data.message,
+                        type: 'error',
+                        showCancelButton: false,
+                        showConfirmButton: true,
+                        confirmButtonText: '<i class="fa fa-close"></i> Close',
+                        confirmButtonClass: 'btn-danger btn ml-1',
+                        cancelButtonClass: 'btn-danger btn ml-1',
+                        buttonsStyling: false
+                    }).then((result) => {
+                        if (result.value) {
+                            location.reload();
+                        }
+                    });
+                }
+            })
+
+        });
+
+        $('#payOtherdetform').on('submit', function (e) {
+            /*  alert('ndede');*/
+            e.preventDefault();
+            var formData = $(this).serialize();
+            swal.fire({
+                title: pgtitle,
+                html: pghtml,
+                footer: pgfooter,
+                showConfirmButton: false
+            });
+            $.post("@Url.Action("payOtherdet")", formData, function (data) {
+                if (data.successfull) {
+                    window.location.href = "Pay?txnno=" + data.data1;
+                } else {
+                    Swal.fire({
+                        title: 'eKash Payment Details Error-Response',
+                        text: data.message,
+                        type: 'error',
+                        showCancelButton: false,
+                        showConfirmButton: true,
+                        confirmButtonText: '<i class="fa fa-close"></i> Close',
+                        confirmButtonClass: 'btn-danger btn ml-1',
+                        cancelButtonClass: 'btn-danger btn ml-1',
+                        buttonsStyling: false
+                    }).then((result) => {
+                        if (result.value) {
+                            location.reload();
+                        }
+                    });
+                }
+            })
+        });
+
+        $('#paycbsform').on('submit', function (e) {
+            /*  alert('ndede');*/
+            e.preventDefault();
+            var formData = $(this).serialize();
+            swal.fire({
+                title: pgtitle,
+                html: pghtml,
+                footer: pgfooter,
+                showConfirmButton: false
+            });
+            $.post("@Url.Action("paycbs")", formData, function (data) {
+                if (data.successfull) {
+                    window.location.href = "Pay?txnno=" + data.data1;
+                } else {
+                    Swal.fire({
+                        title: 'eKash Core Banking Status Error-Response',
+                        text: data.message,
+                        type: 'error',
+                        showCancelButton: false,
+                        showConfirmButton: true,
+                        confirmButtonText: '<i class="fa fa-close"></i> Close',
+                        confirmButtonClass: 'btn-danger btn ml-1',
+                        cancelButtonClass: 'btn-danger btn ml-1',
+                        buttonsStyling: false
+                    }).then((result) => {
+                        if (result.value) {
+                            location.reload();
+                        }
+                    });
+                }
+            })
+        });
+
+        //$(document).ready(function () {
+        //    $('.confirm-action').click(function (e) {
+        //        e.preventDefault();
+        //        var el2 = $(this);
+        //        var url = el2.attr('href');
+        //        var title = el2.attr('data-dg-title');
+        //        var message = el2.attr('data-dg-msg');
+        //        showConfirmMessage(title, message, function () {
+        //            $.get(url, function () {
+        //                location.reload();
+        //            });
+        //        })
+        //    });
+        //});
+        //function showConfirmMessage(title, message, callback) {
+        //    Swal.fire({
+        //        title: title,
+        //        text: message,
+        //        type: 'warning',
+        //        showCancelButton: true,
+        //        confirmButtonText: '<i class="fa fa-check"></i> Yes',
+        //        cancelButtonText: '<i class="fa fa-close"></i> No',
+        //        confirmButtonClass: 'btn-success btn mr-1',
+        //        cancelButtonClass: 'btn-danger btn ml-1',
+        //        buttonsStyling: false
+        //    }).then((result) => {
+        //        if (result.value) {
+        //            /*callback();*/
+        //            window.location.href = "ekashouttxns";
+        //        }
+        //    });
+        //};
+
+        function validate(evt) {
+            var theEvent = evt || window.event;
+            var key = theEvent.keyCode || theEvent.which;
+            key = String.fromCharCode(key);
+            var regex = /[0-9]|\./;
+            if (!regex.test(key)) {
+                theEvent.returnValue = false;
+                if (theEvent.preventDefault) theEvent.preventDefault();
+            }
+        };
+    </script>
+
+}

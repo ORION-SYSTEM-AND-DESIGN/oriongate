@@ -1,0 +1,105 @@
+﻿@model RptFilterModel
+@{
+    ViewData["Title"] = "Report List";
+    var rptcode = ViewData["ReportCode"] as List<SelectListItem>;
+}
+<div class="row">
+    <div class="col-sm-12">
+        <form method="post" role="form" action="ReportList">
+            <div class="card">
+                <div class="card-header">                    
+                    <div class="row">
+                        <div class="col-md-3">
+                            @ViewData["Title"]
+                        </div>
+                        <div class="col-md-9"> 
+                            <div class="input-group">
+                                <div class="input-group-append">
+                                    <div class="editor-label">Report Name</div>
+                                    <div class="editor-field">
+                                        <select id="code"  asp-for="Code" asp-items="@rptcode" class="form-control"><option value="">--ALL--</option></select>
+                                        <span asp-validation-for="Code" class="text-danger"></span>
+                                    </div>
+                                </div>
+                                <div class="input-group-append">
+                                    <div class="editor-label">Start Date</div>
+                                    <div class="editor-field"><input asp-for="DateFrom" class="form-control" type="date" id="dFrom" /><span asp-validation-for="DateFrom" class="text-danger"></span></div>
+                                </div>
+                                <div class="input-group-append">
+                                    <div class="editor-label">To Date</div>
+                                    <div class="editor-field"><input asp-for="DateTo" class="form-control" type="date" id="dTo" /><span asp-validation-for="DateTo" class="text-danger"></span></div>
+                                </div>
+                                <div class="input-group-append ml-3">                                    
+                                    <button id="btnFull" type="button" onclick="Pressed(event);" class="btn btn-sm btn-block btn-outline-success">Generate <i class="mdi mdi-arrow-right"></i></button>
+                                </div>
+                            </div>                            
+                        </div>
+                    </div>
+                </div>
+                <div class="card-body"  id="txnrpt">
+                     
+                </div>
+                 
+            </div>
+        </form>
+    </div>
+</div>
+@section css{
+    <link href="~/lib/bootstrap-datetimepicker/css/bootstrap-datetimepicker.min.css" rel="stylesheet" />
+    <link href="~/css/mydatatable.min.css" rel="stylesheet" />
+}
+@section Scripts{
+    <partial name="_ValidationScriptsPartial" />
+    <script src="~/lib/moment/moment.min.js"></script>
+    <script src="~/lib/bootstrap-datetimepicker/js/bootstrap-datetimepicker.min.js"></script>
+    <script src="~/js/mydatatable.min.js"></script>
+    <script type="text/javascript" src="~/lib/Buttons-1.6.1/js/buttons.flash.min.js"></script>
+    <script type="text/javascript" src="~/lib/JSZip-2.5.0/jszip.min.js"></script>
+    <script type="text/javascript" src="~/lib/Buttons-1.6.1/js/dataTables.buttons.min.js"></script>
+    <script type="text/javascript" src="~/lib/pdfmake-0.1.36/pdfmake.min.js"></script>
+    <script type="text/javascript" src="~/lib/pdfmake-0.1.36/vfs_fonts.js"></script>
+    <script type="text/javascript" src="~/lib/Buttons-1.6.1/js/buttons.html5.min.js"></script>
+    <script type="text/javascript" src="~/lib/Buttons-1.6.1/js/buttons.print.min.js"></script>
+
+    <script>
+         const pgView = "<p class='text-center'><i class='mdi mdi-loading mdi-48px mdi-spin'></i><br />Loading......</p>";
+        function Pressed(e) {
+            e.preventDefault();
+             e.stopImmediatePropagation();
+            $('#txnrpt').html(pgView);
+
+            var rcode = document.getElementById('code').value;
+            var dFrom = document.getElementById('dFrom').value;
+            var dTo = document.getElementById('dTo').value; 
+            var tittleoage = "Transaction Reports";
+            var createtime = new Date(Date.now())
+            v/*ar rpttitle = tittleoage + '\n' + 'Outward Accepted Transfers' + '\n' + 'Printed By:Eliud ' + '\n' + 'Printed Date' + createtime;*/
+            var url = "@Url.Action("ReportList")";
+            var fData = { DateFrom: dFrom, DateTo: dTo, code: rcode};
+                $.post(url, fData, function (data) {
+                    $('#txnrpt').html(data);
+                    $("#data").DataTable({
+                        dom: 'Bfrtip',
+                        buttons: [ 
+                            {
+                                extend: 'excelHtml5',
+                                text: '<i class="fa fa-file-excel-o"></i> ',
+                                title: function () { return $('#txnrpt').val(); },
+                            },
+                            {
+                                extend: 'pdfHtml5',
+                                text: '<i class="fa fa-file-pdf-o"></i> ',
+                                /*title: rpttitle,*/
+                                orientation: 'landscape',
+                                pageSize: 'LEGAL', 
+                            },
+
+                        ], 
+
+                    });
+                });
+        }
+
+    </script>
+}
+

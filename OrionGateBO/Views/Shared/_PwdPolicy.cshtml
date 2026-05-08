@@ -1,0 +1,7 @@
+﻿@model  IEnumerable<PasswordPolicyModel>
+<ul class="text-primary">
+    @foreach (var item in Model)
+    {
+        <li>@item.PolicyText</li>
+    }
+</ul>

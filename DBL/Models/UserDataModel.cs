@@ -1,0 +1,13 @@
+﻿namespace OrionGate.DBL.Models
+{
+    public class UserDataModel
+    {
+        public string FullNames { get; set; }
+        public string UserName { get; set; }
+        public int UserRole { get; set; }
+        //public string SessionNo { get; set; }
+        public int UserCode { get; set; }
+        public int UserStatus { get; set; }
+        public string SessionID { get; set; }
+    }
+}

@@ -1,0 +1,243 @@
+﻿@{
+    ViewData["Title"] = "Home";
+    var currentUserData = Util.GetCurrentUserData(User.Identities);
+    Layout = "_Layout";
+}
+
+<div id="dboardApp">
+    <div class="row">
+        <div class="col-sm-12">
+            <div class="card small">
+                @*<div class="card-header bg-transparent"> <h3>Dashboard</h3></div>*@
+                <div class="card-header  bg-transparent d-flex align-items-center">
+                    <div class="text-muted flex-grow-1">
+                        <header>Dashboard</header>
+                    </div>
+                    <div>
+                        <div class="input-group small ">
+                            <div class="input-group-append">
+                                <a asp-action="MonitoringSummaryrpt" asp-controller="Report" class="small btn btn-outline-info  btn-sm"><i class="fa fa-list-ol">View Monitor Summary</i><span class="fa fa-refresh"></span> </a>
+                                <a asp-action="KPISummaryrpt" asp-controller="Report" class="small btn btn-outline-info  btn-sm"><i class="fa fa-list-ol">Financial KPIs Report</i><span class="fa fa-search"></span> </a>
+                            </div>
+                        </div>
+                    </div>
+                </div> 
+                <hr class="style18">
+                <div class="card-body">
+                    <p>Hello <i class="mdi mdi-account text-muted"></i> <strong>@currentUserData.FullNames</strong>! Welcome to Orion Gate, you logged in at: <i class="mdi mdi-clock text-muted"></i> <b>@currentUserData.LoginTime</b></p>
+                    <hr class="style18">
+                    <br>
+
+                    <div class="row">
+                        <div class="col-lg-3 col-md-6 col-sm-6">
+                            <div class="card card-stats">
+                                <div class="card-header card-header-success card-header-icon">
+                                    <div class="card-icon">
+                                        <i class="dboard-icon fa fa-check"></i>
+                                    </div>
+                                    <p class="card-category">Look Up:</p>
+                                    <h5 class="card-title" data-bind="text:Lookuptxns">0</h5>
+                                </div>
+                                <div class="card-footer">
+                                    <div class="stats">
+                                        <i class="dboard-icon fa fa-cog text-inverse"></i>
+                                        <a href="#"> No of LookUp Calls</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-md-6 col-sm-6">
+                            <div class="card card-stats">
+                                <div class="card-header card-header-rose card-header-icon">
+                                    <div class="card-icon">
+                                        <i class="dboard-icon fa fa-list-ol"></i>
+                                    </div>
+                                    <p class="card-category">Total Txns:</p>
+                                    <h5 class="card-title" data-bind="text:TxnCount">0</h5>
+                                </div>
+                                <div class="card-footer">
+                                    <div class="stats">
+                                        <i class="dboard-icon fa fa-list-ol text-purple"></i>
+                                        <a href="#">Today total transactions</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-md-6 col-sm-6">
+                            <div class="card card-stats">
+                                <div class="card-header card-header-primary card-header-icon">
+                                    <div class="card-icon">
+                                        <i class="dboard-icon fa fa-upload"></i>
+                                    </div>
+                                    <p class="card-category">Out Transfer:</p>
+                                    <h3 class="card-title" data-bind="text:OutCount">
+                                        0
+                                    </h3>
+                                </div>
+                                <div class="card-footer">
+                                    <div class="stats">
+                                        <i class="dboard-icon fa fa-upload text-accent"></i>
+                                        <a href="#">Today outgoing transactions</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-md-6 col-sm-6">
+                            <div class="card card-stats">
+                                <div class="card-header card-header-info card-header-icon">
+                                    <div class="card-icon">
+                                        <i class="dboard-icon fa fa-download"></i>
+                                    </div>
+                                    <p class="card-category">In Transfers:</p>
+                                    <h3 class="card-title" data-bind="text:InCount">0</h3>
+                                </div>
+                                <div class="card-footer">
+                                    <div class="stats">
+                                        <i class="dboard-icon fa fa-download text-pink"></i>
+                                        <a href="#">Today incoming transactions</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-7">
+                            <div class="card">
+                                <div class="card-header d-flex align-items-center">
+                                    <div class="text-muted flex-grow-1">
+                                        Last 10 transactions:
+                                    </div>
+                                    @*<div>
+                                <a asp-action="MonitoringSummaryrpt" asp-controller="Report" class="badge alert-danger"><i class="fa fa-list-ol">View Monitor Summary</i><span class="fa fa-spinner fa-spin"></span> </a>
+                            </div>*@
+                                </div>
+                                <div class="card-body">
+                                    <div class="table-responsive">
+                                        <table class="table table-sm  table-sm table-bordered table-striped text-nowrap" id="Ltxnstbl">
+                                            <thead>
+                                                <tr>
+                                                    <td class="font-bold">MsgId</td>
+                                                    <td class="font-bold">Ref No</td>
+                                                    <td class="font-bold">Type</td>
+                                                    <td class="text-right font-bold">Amount</td>
+                                                    <td class="font-bold">Date</td>
+                                                </tr>
+                                            </thead>
+                                            <tbody data-bind="foreach: Ltxns">
+                                                <tr>
+                                                    <td data-bind="text: txnCode"></td>
+                                                    <td data-bind="text: refNo"></td>
+                                                    <td data-bind="text: txnType"></td>
+                                                    <td data-bind="text: amount" class="text-right"></td>
+                                                    <td data-bind="text: txnDate"></td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-5">
+                            <div class="card">
+                                <div class="card-header">
+                                    Transactions summary:
+                                </div>
+                                <div class="card-body">
+                                    <ul class="list-group list-group-flush">
+                                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                                            <div><i class="fa fa-upload text-success"></i> Look Up Success</div>
+                                            <span class="badge badge-success badge-pill" data-bind="text:Lksucess"></span>
+                                        </li>
+                                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                                            <div><i class="fa fa-upload text-danger"></i> Look Up Failed</div>
+                                            <span class="badge badge-danger badge-pill" data-bind="text:Lkfailed"></span>
+                                        </li>
+                                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                                            <div><i class="fa fa-upload text-success"></i> Outward Txn Success</div>
+                                            <span class="badge badge-success badge-pill" data-bind="text:Outtxnsucess"></span>
+                                        </li>
+                                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                                            <div><i class="fa fa-upload text-danger"></i> Outward Txn Failed</div>
+                                            <span class="badge badge-danger badge-pill" data-bind="text:Outtxnfailed"></span>
+                                        </li>
+
+                                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                                            <div><i class="fa fa-download text-success"></i> Inward Txn Success</div>
+                                            <span class="badge badge-success badge-pill" data-bind="text:Intxnsucess"></span>
+                                        </li>
+                                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                                            <div><i class="fa fa-download text-danger"></i> Inward Txn Failed</div>
+                                            <span class="badge badge-danger badge-pill" data-bind="text:Intxnfailed"></span>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+            </div>
+        </div>
+
+    </div> 
+     
+</div>
+
+@section css{
+    <link href="~/css/mydatatable.min.css" rel="stylesheet" />
+    <link href="~/css/dashboard.css" rel="stylesheet" />
+    
+}
+@section Scripts{
+    <script src="~/js/mydatatable.min.js"></script>
+    <script>       
+        $('#Ltxnstbl').DataTable(
+            {
+                dom: 'Bfrtip',
+                buttons: ['copy', 'csv', 'excel', 'pdf', 'print'],
+                pagingType: "full_numbers"
+            }
+        );
+    </script>
+    <script>
+        var dboardModel = {
+            Lookuptxns: ko.observable(0),
+            TxnCount: ko.observable(0),
+            OutCount: ko.observable(0),
+            InCount: ko.observable(0),
+            Ltxns: ko.observableArray([]),
+            Lksucess: ko.observable(0),
+            Lkfailed: ko.observable(0),
+            Outtxnsucess: ko.observable(0),
+            Outtxnfailed: ko.observable(0),
+            Intxnsucess: ko.observable(0),
+            Intxnfailed: ko.observable(0),
+            loadData: function () {
+                var self = this;
+                var url = "@Url.Action("getdboarddata", "home")";
+                $.get(url, function (data) {
+                   /* console.log(data);*/
+                    self.Lookuptxns(data.lookupTxns);
+                    self.TxnCount(data.totalTxns);
+                    self.OutCount(data.outgoingTxns);
+                    self.InCount(data.incomingTxns);
+                    self.Ltxns(data.latestTxns);
+                    self.Lksucess(data.lookupTxnsSuccess);
+                    self.Lkfailed(data.lookupTxnsFailed);
+                    self.Outtxnsucess(data.outTxnsSuccess);
+                    self.Outtxnfailed(data.outTxnsFailed);
+                    self.Intxnsucess(data.inTxnsSuccess);
+                    self.Intxnfailed(data.inTxnsFailed);
+                });
+            }
+        }
+        $(document).ready(function () {
+            dboardModel.loadData();
+            
+        });
+        ko.applyBindings(dboardModel, document.getElementById('dboardApp'));
+    </script>
+    
+     
+} 

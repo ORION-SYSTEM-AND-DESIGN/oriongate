@@ -1,0 +1,44 @@
+﻿@model List<BOAccountModifyRequestData>
+
+<div class="row">
+    <div class="col-sm-12 table-responsive">
+        <table class="display table-sm table-responsive-sm  table-bordered table-striped no-wrap" id="acmtamend">
+            <thead>
+                <tr>
+                    <th>TxnNo</th>
+                    <th>MsgId</th>
+                    <th>AcctId</th>
+                    <th>Phone</th>
+                    @*<th>Email</th>*@
+                    <th>operation</th>
+                    <th>Source</th>
+                    <th>CreateDate</th>
+                    <th>Status</th>
+                    <th></th>
+
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                <tr>
+                    <td>@item.TxnNo</td>
+                    <td>@item.MsgId</td>
+                    <td>@item.AcctId</td>
+                    <td>@item.AcctPhoneNo</td>
+                    @*<td>@item.AcctEmail</td>*@
+                    <td>@item.Data1</td>
+                    <th>@item.AppName</th>
+                    <td>@item.CreDtTm.ToString("dd-MMM-yyyy HH:mm:ss")</td>
+                    <td> @item.RStatDesc</td>
+                    <td>
+                        @*<a href="javascript:viewboaccountOpeninfo('@item.TxnNo');" class="accountamendinfo"><span class="fa fa-search-plus"></span>View</a>*@
+                    </td>
+
+                </tr>
+                }
+            </tbody>
+        </table>
+         
+    </div>
+</div>

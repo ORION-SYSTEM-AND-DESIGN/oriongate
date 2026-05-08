@@ -1,0 +1,105 @@
+﻿@model BOAccountOpeningRequest;
+
+<form asp-action="boaccountOpeninfo" enctype="multipart/form-data" method="get">
+
+    <div class="card small">
+        <div class="card-header bg-transparent">Account Opening</div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-sm-6">
+                    <div class="input-group">                        
+                        <input asp-for="TxnNo" type="hidden" />
+                        <input asp-for="Data1" type="hidden" />
+                        <input asp-for="MsgId" type="hidden" />
+                    </div>
+                    <div class="input-group input-group-sm mb-1">
+                        <div class="input-group-prepend">
+                            <span class="input-group-text" style="width: 150px; "> MsgId:</span>
+                        </div>
+                        <input asp-for="MsgId" class="form-control  border border-info" type="text" readonly />
+                    </div>
+                    <div class="input-group input-group-sm mb-1">
+                        <div class="input-group-prepend">
+                            <span class="input-group-text" style="width: 150px; "> TxnId:</span>
+                        </div>
+                        <input asp-for="TxnId" class="form-control  border border-info" type="text" readonly />
+                    </div>
+                    <div class="input-group input-group-sm mb-1">
+                        <div class="input-group-prepend">
+                            <span class="input-group-text" style="width: 150px; "> CreDtTm:</span>
+                        </div>
+                        <input asp-for="CreDtTm" class="form-control  border border-info" type="text" readonly />
+                    </div>
+                    <div class="input-group input-group-sm mb-1">
+                        <div class="input-group-prepend">
+                            <span class="input-group-text" style="width: 150px; "> AcctId:</span>
+                        </div>
+                        <input asp-for="AcctId" class="form-control  border border-info" type="text" readonly />
+                    </div>
+                    <div class="input-group input-group-sm mb-1">
+                        <div class="input-group-prepend">
+                            <span class="input-group-text" style="width: 150px; "> acctnm:</span>
+                        </div>
+                        <input asp-for="acctnm" class="form-control  border border-info" type="text" readonly />
+                    </div>
+                    <div class="input-group input-group-sm mb-1">
+                        <div class="input-group-prepend">
+                            <span class="input-group-text" style="width: 150px; "> Email:</span>
+                        </div>
+                        <input asp-for="emailadr" class="form-control  border border-info" type="text" readonly />
+                    </div>
+                    <div class="input-group input-group-sm mb-1">
+                        <div class="input-group-prepend">
+                            <span class="input-group-text" style="width: 150px; "> Ccy:</span>
+                        </div>
+                        <input asp-for="ccy" class="form-control  border border-info" type="text" readonly />
+                    </div>
+                     
+                    <div class="input-group input-group-sm mb-1">
+                        <div class="input-group-prepend">
+                            <span class="input-group-text" style="width: 150px; "> Resp MsgId:</span>
+                        </div>
+                        <input asp-for="RMsgId" class="form-control  border border-info" type="text" readonly />
+                    </div>
+                    <div class="input-group input-group-sm mb-1">
+                        <div class="input-group-prepend">
+                            <span class="input-group-text" style="width: 150px; "> Resp Stat:</span>
+                        </div>
+                        <input asp-for="RStatId" class="form-control  border border-info" type="text" readonly />
+                    </div>
+                    <div class="input-group input-group-sm mb-1">
+                        <div class="input-group-prepend">
+                            <span class="input-group-text" style="width: 150px; "> Created Date:</span>
+                        </div>
+                        <input asp-for="CreDtTm" class="form-control  border border-info" type="text" readonly />
+                    </div>
+                    <div class="input-group input-group-sm mb-1">
+                        <div class="input-group-prepend">
+                            <span class="input-group-text" style="width: 150px; "> Created By:</span>
+                        </div>
+                        <input value="API Call" class="form-control  border border-info" type="text" readonly />
+                    </div>
+                    <div class="input-group input-group-sm mb-1">
+                        <div class="input-group-prepend">
+                            <span class="input-group-text" style="width: 150px; "> Source:</span>
+                        </div>
+                        <input asp-for="AppName" class="form-control  border border-info" type="text" readonly />
+                    </div>
+                </div>
+                <div class="col-sm-6">
+                    <div>
+                        <span> Status:</span>
+                        <textarea asp-for="RStatDesc" class="form-control  border border-info" type="text" readonly rows="10"> </textarea>
+                    </div>
+                    
+                </div>
+            </div>
+
+        </div>
+        <div class="card-footer bg-transparent">
+            <a class="btn btn-outline-info  form-control-sm  btn-sm" data-dismiss="modal"><i class="fa fa-arrow-left"></i> Return Back</a>
+        </div>
+    </div>
+
+
+</form>

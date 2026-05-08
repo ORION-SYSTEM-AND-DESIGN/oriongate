@@ -1,0 +1,170 @@
+﻿@model ClientCBSSett
+@{
+    ViewData["Title"] = "Client CBS Setting";
+}
+
+<div class="card small">
+    <div class="card-header d-flex align-items-center bg-transparent">
+        <div class="text-muted flex-grow-1">
+            Manage @ViewData["Title"] -Setting:  [@Model.ClientName - @Model.CBSSettName]
+        </div>
+        <div>
+            <div class="input-group">
+                <div class="input-group-append">                    
+                    <a asp-action="Manage" asp-route-code="@Model.ClientCode" asp-route-appcode="@Model.AppCode" class="btn btn-outline-info  btn-sm"><i class="fa fa-arrow-left"></i> Return</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="card-body">
+        <div class="row">
+            <div class="col-sm-6">
+                <div class="card">
+                    <div class="card-header d-flex align-items-center bg-transparent">
+                        <div class="text-muted flex-grow-1">
+                            CBS Settings
+                        </div>
+                        <div>
+
+                            @if (Model.CBSSettStat == 1)
+                            {
+                            <div class="input-group">
+                                <div class="input-group-append">
+                                    <a href="javascript:;" code="@Model.ClientCode" class="btn btn-outline-warning form-control-sm btn-sm clientamend"><i class="fa fa-edit"></i> Modify</a>
+                                    <a asp-action="changestat" asp-route-code="@Model.ClientCode" asp-route-stat="2" data-msg="Are you sure you want to DISABLE this App?"
+                                       class="btn btn-outline-danger form-control-sm btn-sm takeaction"><i class="fa fa-ban"></i> Disable</a>                                     
+                                </div>
+                            </div> 
+                            }
+                            else if (Model.CBSSettStat == 0)
+                            {
+
+                            }
+                            else
+                            {
+                            <div class="input-group">
+                                <div class="input-group-append">
+                                    <a asp-action="changestat"
+                                       asp-route-code="@Model.ClientCode"
+                                       asp-route-stat="1"
+                                       data-msg="Are you sure you want to ACTIVATE this App?"
+                                       class="btn btn-outline-success form-control-sm btn-sm takeaction"><i class="fa fa-check-circle"></i> Activate</a>
+                                </div>
+                            </div>
+                            }
+                        </div>
+                     </div>
+                        
+                    <div class="card-body">
+                            <div class="form-group">
+                                <div class="col-md-12">
+                                    <div asp-validation-summary="ModelOnly"></div>
+                                </div>
+                                <input asp-for="ClientCode" type="hidden" />
+                                <input asp-for="AppCode" type="hidden" />
+                                <input asp-for="AppCode" type="hidden" />
+                            </div>
+                            <div class="input-group input-group-sm mb-1">
+                                <div class="input-group-prepend">
+                                    <span class="input-group-text" style="width: 150px; "> CBS Setting Name</span>
+                                </div>
+                                <input asp-for="CBSSettName" class="form-control  border border-info" readonly />
+                            </div>
+                            <div class="input-group input-group-sm mb-1">
+                                <div class="input-group-prepend">
+                                    <span class="input-group-text" style="width: 150px; "> CBS Setting Url/Endpoint</span>
+                                </div>
+                                <input asp-for="CBSSettEndPoint" class="form-control  border border-info" readonly />
+                            </div>
+                            <div class="input-group input-group-sm mb-1">
+                                <div class="input-group-prepend">
+                                    <span class="input-group-text" style="width: 150px; "> CBS Setting Descr.</span>
+                                </div> 
+                                <textarea asp-for="CBSSettDescr" class="form-control  border border-info" type="text" maxlength="50" minlength="7" required readonly rows="10"> </textarea>
+                            </div>
+                            <div class="input-group input-group-sm mb-1">
+                                <div class="input-group-prepend">
+                                    <span class="input-group-text" style="width: 150px; ">Create Date <i class="fa fa-calendar" aria-hidden="true"></i> </span>
+                                </div>
+                                <input asp-for="CreDtTm" class="form-control  border border-info" readonly />
+                            </div>
+                            <div class="input-group input-group-sm mb-1">
+                                <div class="input-group-prepend">
+                                    <span class="input-group-text" style="width: 150px; "> Maker <i class="fa fa-user" aria-hidden="true"></i></span>
+                                </div>
+                                <input asp-for="Maker" class="form-control  border border-info" readonly />
+                            </div>
+
+                        </div>
+                         
+                    </div>
+            </div> 
+            <div class="col-sm-6">
+                <div class="card">
+                    <div class="text-muted card-header bg-transparent">CBS User </div>
+                    <div class="card-body">
+                        <div class="form-group">
+                            <div class="col-md-12">
+                                <div asp-validation-summary="ModelOnly"></div>
+                            </div>
+                            <input asp-for="ClientCode" type="hidden" />
+                            <input asp-for="AppCode" type="hidden" />
+                            <input asp-for="AppCode" type="hidden" />
+                        </div>
+                        <div class="input-group input-group-sm mb-1">
+                            <div class="input-group-prepend">
+                                <span class="input-group-text" style="width: 150px; "> CBS Setting User.</span>
+                            </div>
+                            <input asp-for="CBSSettUsr" class="form-control  border border-info" readonly />
+                        </div> 
+
+                    </div>
+                    
+                </div>
+
+                <br />
+
+                <div class="card">
+                    <div class="text-muted card-header bg-transparent">CBS Certificates </div>
+                    <div class="card-body">
+                        <div class="form-group">
+                            <div class="col-md-12">
+                                <div asp-validation-summary="ModelOnly"></div>
+                            </div>
+                            <input asp-for="ClientCode" type="hidden" />
+                            <input asp-for="AppCode" type="hidden" />
+                            <input asp-for="AppCode" type="hidden" />
+                        </div>                         
+                        <div class="input-group input-group-sm mb-1">
+                            <div class="input-group-prepend">
+                                <span class="input-group-text" style="width: 150px; "> CBS Certificate Path</span>
+                            </div>
+                            <input asp-for="CBSSettCertPath" class="form-control  border border-info" readonly />
+                        </div>
+
+
+
+                    </div>
+                   
+                </div>
+
+            </div>
+        </div>
+    </div>
+    <!-- Modal Client Modify -->
+    <div class="modal fade" id="clientamend" role="dialog" aria-labelledby="myModalLabel"
+         aria-hidden="true">
+        <div class="modal-dialog modal-lg" id="clientamend_modal" role="document">
+            <div class="modal-content">
+                <div class="modal-body">
+                    <div id="clientamend_dets">
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+     
+     
+
+</div>

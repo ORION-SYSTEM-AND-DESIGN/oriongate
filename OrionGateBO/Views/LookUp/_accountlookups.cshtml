@@ -1,0 +1,44 @@
+﻿@model List<BOAccountLookUpInfo> 
+<div class="row">
+    <div class="col-sm-12 table-responsive">
+        <table class="display table-sm table-responsive-sm  table-bordered table-striped no-wrap" id="accountlookups">
+            <thead>
+                <tr class="no-wrap">
+                    <th>Id</th>
+                    <th>TxnNo</th>
+                    <th>AccountId</th>
+                    <th>AccountName</th>
+                    @*<th>PhoneNo</th>
+                    <th>EMail</th>*@
+                    @*<th>Proxy/Alias</th>*@
+                    <th>Status</th>
+                    <th>Created Date</th>
+                    <th>Maker</th>
+                    <th></th>
+
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model.OrderByDescending(x=>x.Id))
+                {
+                    <tr>
+                        <td>@item.Id</td>
+                        <td>@item.TxnNo</td>
+                        <td>@item.AcctId</td>
+                        <td>@item.accname</td>
+                        @*<td>@item.mobnb</td>
+                        <td>@item.emailadr</td>
+                        <td>@item.proxyid</td>*@
+                        <td>@item.RespMessage</td>
+                        <td>@item.CreateDate.ToString("dd-MMM-yyyy HH:mm:ss")</td>
+                        <td>@item.Maker</td>
+                        @*<td><a asp-action="accountlookupview" asp-route-TxnNo="@item.TxnNo" asp-route-data1="@item.Data1"><span class="fa fa-search-plus"></span>View</a></td>*@
+                        <td><a href="javascript:viewaccountlookup('@item.TxnNo');" class="viewouttxn"><span class="fa fa-search-plus"></span>View</a></td>
+
+                    </tr>
+                }
+            </tbody>
+        </table>
+
+    </div>
+</div>

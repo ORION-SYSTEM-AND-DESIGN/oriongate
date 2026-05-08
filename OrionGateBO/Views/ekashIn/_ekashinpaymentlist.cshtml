@@ -1,0 +1,45 @@
+﻿@model IEnumerable<InwardPaymentModel>
+<div class="card">
+    <div class="card-body">
+        <div class="row table-responsive">
+            <table class="display table-bordered table-striped responsive nowrap" id="ekashinlist">
+                <thead>
+                    <tr>
+                        <th></th>
+                        <th>Txn No</th>
+                        <th>Msg Id</th>
+                        <th>InstrId</th>
+                        <th>Bank</th>
+                        <th>AccountCr</th>
+                        <th>AccountDr</th>
+                        <th>Amount</th>
+                        <th>Ccy</th>
+                        <th>Status</th>
+                        <th>CreateDate</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>
+                                <a href="javascript:viewekash('@item.TxnNo');"><span class="fa fa-search-plus"></span>View</a>
+                            </td>
+                            <td>@item.TxnNo</td>
+                            <td>@item.MsgId</td>
+                            <td>@item.InstrId</td>
+                            <td>@item.BankId</td>
+                            <td>@item.DbtrAcct</td>
+                            <td>@item.CdtrAcct</td>
+                            <td>@item.Amount</td>
+                            <td>@item.Ccy</td>
+                            <td>@item.CBSMessage</td>
+                            <td>@item.CreDtTm.ToString("dd-MMM-yyyy HH:mm:ss")</td>
+
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

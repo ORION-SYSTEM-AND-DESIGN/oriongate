@@ -1,0 +1,32 @@
+﻿@model IEnumerable<SysUserModel>
+   
+<div class="table-responsive">
+    <table id="myusertbl" class="table table-sm table-bordered table-striped">
+        <thead>
+            <tr>
+                <th>Username</th>
+                <th>Full Names</th>
+                <th>Phone</th>
+                <th>Status</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+<tr>
+    <td>@item.UserName</td>
+    <td>@item.FullNames</td>
+    <td>@item.PhoneNo</td>
+    <td>@item.StatusName</td>
+    <td>
+        <a asp-action="manageuser"
+            asp-route-code="@item.UserCode.ToGuid()"
+            asp-route-pcode="@item.ProfileCode.ToGuid()"><span class="fa fa-cogs"></span> Manage</a>
+    </td>
+</tr>
+}
+        </tbody>
+    </table>
+</div>
+        

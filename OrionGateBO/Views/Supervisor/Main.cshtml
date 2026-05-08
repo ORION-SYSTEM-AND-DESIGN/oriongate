@@ -1,0 +1,50 @@
+﻿@model IEnumerable<SupervisorQueueModel>
+@{ ViewData["Title"] = "Supervisor"; } 
+<div class="card small">
+    <div class="card-header  d-flex align-items-center bg-transparent">
+        <span></span>
+        <div class="text-muted flex-grow-1"> @ViewData["Title"]-List of actions pending approval </div>
+        <div>
+            
+        </div>
+    </div>
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-sm table-responsive-sm  table-bordered table-striped  mt-1 text-nowrap" id="myTable">
+                <thead>
+                    <tr>
+                        <th>Created On</th>
+                        <th>Action Type</th>
+                        <th>Group</th>
+                        <th>Maker</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var client in Model)
+                    {
+                        <tr>
+                            <td>@client.CreateTime</td>
+                            <td>@client.ActionType</td>
+                            <td>@client.GroupName</td>
+                            <td>@client.Maker</td>
+                            <td class="text-right"><a asp-action="manage" asp-route-code="@client.ActionCode.ToGuid()"><span class="fa fa-cogs"></span> Manage</a></td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+@section css{
+    <link href="~/css/mydatatable.min.css" rel="stylesheet" />
+}
+@section Scripts{
+    <script src="~/js/mydatatable.min.js"></script>
+    <script>
+        $(document).ready(function () {
+            $('#myTable').DataTable();
+        });
+    </script>
+}

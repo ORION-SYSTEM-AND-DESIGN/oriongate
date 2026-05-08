@@ -1,0 +1,134 @@
+﻿@model BODeposit
+@{ 
+    var currency = ViewData["ccys"] as List<SelectListItem>;
+}
+<div id="paymentContent">
+
+    <div class="row">
+        <div class="col-sm-6">
+            <form asp-action="payment" method="post" autocomplete="off" class="form-horizontal" role="form" id="payForm">
+                <div class="card small">
+                    <div class="card-header bg-transparent"> Payment Details <i class="fa fa-credit-card" aria-hidden="true"></i> </div>
+                    <div class="card-body">
+                        <div class="form-group">
+                            <div class="col-md-12">
+                                <div asp-validation-summary="ModelOnly"></div>
+                                <input id="ekash_step" type="hidden" value="2" />
+                                <input id="twende" type="hidden" value="1" />
+                                <input asp-for="Id" type="hidden" />
+                                <input asp-for="TxnNo" type="hidden" />
+                                <input asp-for="TxnId" type="hidden" />
+                                <input asp-for="CdtrNm" type="hidden" />
+                                <input asp-for="CdtrAgtName" type="hidden" />
+                                <input asp-for="CdtrStat" type="hidden" />
+                                <input asp-for="CdtrMsg" type="hidden" />
+                                <input asp-for="DbtrStat" type="hidden" id="dbstat" />
+                            </div>
+                        </div>
+
+                        <div class="input-group input-group-sm  mb-1">
+                            <div class="input-group-prepend">
+                                <span class="input-group-text" style="width: 150px; ">Currency:<span class="text-danger">*</span></span>
+                            </div>
+                            <select asp-for="Ccy" asp-items="currency" class="form-control  border border-info" required><option>----Select Currency----</option></select>
+                            <span asp-validation-for="Ccy" class="text-danger"></span>
+                        </div>
+
+                        <div class="input-group input-group-sm mb-1">
+                            <div class="input-group-prepend">
+                                <span class="input-group-text" style="width: 150px; ">Amount:<span class="text-danger">*</span></span>
+                            </div>
+                            <input asp-for="Amnt" class="form-control  form-control-sm border border-info" onkeypress="validate(event)" required maxlength="30" />
+                            <span asp-validation-for="Amnt" class="text-danger"></span>
+                        </div>
+                        <div class="input-group input-group-sm mb-1">
+                            <div class="input-group-prepend">
+                                <span class="input-group-text" style="width: 150px; "> Payment Description:<span class="text-danger">*</span></span>
+                            </div>
+                            <textarea asp-for="Descr" class="form-control form-control-sm border border-info" required maxlength="100"></textarea>
+                            <span asp-validation-for="Descr" class="text-danger"></span>
+                        </div>
+                    </div>
+
+                </div>
+            </form>
+
+        </div>
+        <div class="col-sm-6">
+            <div class="row">
+
+                <div class="card">
+                    <div class="card-header bg-transparent border-success"> Sender Details</div>
+                    <div class="card-body border-success">
+                        <div class="row">
+                            <div class="col-md-4">Reference Number:</div>
+                            <div class="col-md-8 control-label">
+                                <strong>@Model.TxnNo</strong>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-4">Sender Account/Proxy:</div>
+                            <div class="col-md-8 control-label">
+                                <strong>@Model.DbtrAcct</strong>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-4">Sender Name:</div>
+                            <div class="col-md-8 control-label">
+                                <strong>@Model.DbtrNm</strong>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-4">Sender Code :</div>
+                            <div class="col-md-8 control-label">
+                                <strong>@Model.DbtrAgt</strong>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-4">Sender Bank:</div>
+                            <div class="col-md-8 control-label">
+                                <strong>@Model.DbtrAgtName</strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="card ">
+                    <div class="card-header bg-transparent border-success"> Beneficiary Details</div>
+                    <div class="card-body border-success">
+                        <div class="row">
+                            <div class="col-md-4">Beneficiary Account/Proxy:</div>
+                            <div class="col-md-8 control-label">
+                                <strong>@Model.CdtrAcct</strong>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-4">Beneficiary Name:</div>
+                            <div class="col-md-8 control-label">
+                                <strong>@Model.CdtrNm</strong>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-4">Beneficiary Agent :</div>
+                            <div class="col-md-8 control-label">
+                                <strong>@Model.CdtrAgt</strong>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-4">Beneficiary Agent Name:</div>
+                            <div class="col-md-8 control-label">
+                                <strong>@Model.CdtrAgtName</strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            <div class="row">
+
+            </div>
+        </div>
+    </div>
+
+</div>

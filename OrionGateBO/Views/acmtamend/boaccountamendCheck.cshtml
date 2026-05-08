@@ -1,0 +1,712 @@
+﻿@model BOAccountLookUpInfo;
+@{
+    ViewData["Title"] = "Account Management ";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<div class="card small">
+    <div class="card-header d-flex align-items-center bg-transparent">
+        <div class="text-muted flex-grow-1">
+            Account Information Management
+        </div>
+        <div>
+            <div class="input-group input-group-sm">
+                <div class="input-group-append small">
+                    <a href="javascript:addaccountlookup();" class="btn btn-outline-info  btn-sm"><i class="fa fa-plus-circle"></i> Send Account Lookup Request</a>
+                </div>
+
+                <div class="input-group-append">
+                    <a asp-action="boaccountamend" class="btn btn-outline-info  form-control-sm btn-sm"><i class="fa fa-arrow-left"></i> Return</a>
+                </div>
+
+            </div>
+        </div>
+    </div>
+    <div class="card-body">
+        @if (Model.Id > 0)
+        {
+
+        <div class="row">
+            <div class="col-sm-6">
+
+                <input asp-for="TxnNo" type="hidden" />
+                <div class="input-group input-group-sm mb-1">
+                    <div class="input-group-prepend">
+                        <span class="input-group-text" style="width: 150px; "> Txn No:</span>
+                    </div>
+                    <input asp-for="txnNo" class="form-control  border border-info" type="text" readonly />
+                </div>
+                <div class="input-group input-group-sm mb-1">
+                    <div class="input-group-prepend">
+                        <span class="input-group-text" style="width: 150px; "> Msgid:</span>
+                    </div>
+                    <input asp-for="msgid" class="form-control  border border-info" type="text" readonly />
+                </div>
+                <div class="input-group input-group-sm mb-1">
+                    <div class="input-group-prepend">
+                        <span class="input-group-text" style="width: 150px; "> Orginal Msgid:</span>
+                    </div>
+                    <input asp-for="orgMsgId" class="form-control  border border-info" type="text" readonly />
+                </div>
+                <div class="input-group input-group-sm mb-1">
+                    <div class="input-group-prepend">
+                        <span class="input-group-text" style="width: 150px; ">Account No:</span>
+                    </div>
+                    <input asp-for="AcctId" class="form-control  border border-info" type="text" readonly />
+                </div>
+                <div class="input-group input-group-sm mb-1">
+                    <div class="input-group-prepend">
+                        <span class="input-group-text" style="width: 150px; ">Account Name:</span>
+                    </div>
+                    <input asp-for="accname" class="form-control  border border-info" type="text" readonly />
+                </div>
+                <div class="input-group input-group-sm mb-1">
+                    <div class="input-group-prepend">
+                        <span class="input-group-text" style="width: 150px; ">Ccy:</span>
+                    </div>
+                    <input asp-for="ccy" class="form-control  border border-info" type="text" readonly />
+                </div>
+                <div class="input-group input-group-sm mb-1">
+                    <div class="input-group-prepend">
+                        <span class="input-group-text" style="width: 150px; ">ProxyId:</span>
+                    </div>
+                    <input asp-for="proxyid" class="form-control  border border-info" type="text" readonly />
+                </div>
+                <div class="input-group input-group-sm mb-1">
+                    <div class="input-group-prepend">
+                        <span class="input-group-text" style="width: 150px; ">Phone No:</span>
+                    </div>
+                    <input asp-for="mobnb" class="form-control  border border-info" type="text" readonly />
+                </div>
+                <div class="input-group input-group-sm mb-1">
+                    <div class="input-group-prepend">
+                        <span class="input-group-text" style="width: 150px; ">EMail:</span>
+                    </div>
+                    <input asp-for="emailadr" class="form-control  border border-info" type="text" readonly />
+                </div>
+                <div class="input-group input-group-sm mb-1">
+                    <div class="input-group-prepend">
+                        <span class="input-group-text" style="width: 150px; ">Bank:</span>
+                    </div>
+                    <input asp-for="bankid" class="form-control  border border-info" type="text" readonly />
+                </div>
+                <div class="input-group input-group-sm mb-1">
+                    <div class="input-group-prepend">
+                        <span class="input-group-text" style="width: 150px; ">Stat:</span>
+                    </div>
+                    <input asp-for="RespStatus" class="form-control  border border-info" type="text" readonly />
+                </div>
+                <div class="input-group input-group-sm mb-1">
+                    <div class="input-group-prepend">
+                        <span class="input-group-text" style="width: 150px; ">Stat Desc:</span>
+                    </div>
+                    <textarea asp-for="RespMessage" class="form-control  border border-info" type="text" readonly rows="10"> </textarea>
+                </div>
+
+            </div>
+
+            <div class="col-sm-3">
+                @if (Model.RespStatus ==1)
+                            {
+                <ul class="list-group">
+                    <li class="list-group-item">
+                        <a href="javascript:viewboacctamend('@Model.TxnNo');"><i class="fa fa-edit text-warning">Modify Account</i></a>
+                    </li>
+                    <li class="list-group-item"> 
+                        <a href="javascript:viewboacctclsed('@Model.TxnNo');"><i class="fa fa-ban text-danger">Close Account</i></a>                        
+                    </li>
+                    <li class="list-group-item">                         
+                        <a href="javascript:viewboacctsuspend('@Model.TxnNo');"><i class="fa fa-pause-circle-o text-warning">Suspend Account</i></a>
+                    </li>
+                    @*<li class="list-group-item"> 
+                        <a href="javascript:viewboacctReactivate('@Model.TxnNo');"><i class="fa fa-play-circle text-info">Re-Activate Account</i></a>                        
+                    </li>*@
+                    <li class="list-group-item"> 
+                        <a href="javascript:viewboacctaddproxy('@Model.TxnNo');"><i class="fa fa-plus-square-o">Add Proxy</i></a>                        
+                    </li>
+                    <li class="list-group-item"> 
+                        <a href="javascript:viewboacctamendproxy('@Model.TxnNo');"><i class="fa fa-edit text-warning">Amend Proxy</i></a>                        
+                    </li>
+
+                </ul>
+                            }
+            </div>
+
+        </div>
+
+        }
+        else
+            {
+        <span class="align-content-center">No data available in table</span>
+            }
+    </div>
+    <div class="card-footer bg-transparent">
+
+    </div>
+    <!-- Account LookUp Add -->
+    <div class="modal fade" id="addaccountlookup" role="dialog" aria-labelledby="myModalLabel"
+         aria-hidden="true">
+        <div class="modal-dialog" id="addaccountlookup_modal" role="document">
+            <div class="modal-content">                 
+                <div class="modal-body" id="addaccountlookup_modal_body">
+                    <div id="addaccountlookup_dets">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Amend Account-->
+    <div class="modal fade" id="viewboacctamend" role="dialog" aria-labelledby="myModalLabel"
+         aria-hidden="true">
+        <div class="modal-dialog" id="viewboacctamend_modal" role="document">
+            <div class="modal-content">
+                <div class="modal-body" id="viewboacctamend_modal_body">
+                    <div id="viewboacctamend_dets">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Account Closure-->
+    <div class="modal fade" id="viewboacctclsed" role="dialog" aria-labelledby="myModalLabel"
+         aria-hidden="true">
+        <div class="modal-dialog" id="viewboacctclsed_modal" role="document">
+            <div class="modal-content">
+                <div class="modal-body" id="viewboacctclsed_modal_body">
+                    <div id="viewboacctclsed_dets">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Account Closure-->
+    <div class="modal fade" id="viewboacctsuspend" role="dialog" aria-labelledby="myModalLabel"
+         aria-hidden="true">
+        <div class="modal-dialog" id="viewboacctsuspend_modal" role="document">
+            <div class="modal-content">
+                <div class="modal-body" id="viewboacctsuspend_modal_body">
+                    <div id="viewboacctsuspend_dets">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Account Activation-->
+    <div class="modal fade" id="viewboacctReactivate" role="dialog" aria-labelledby="myModalLabel"
+         aria-hidden="true">
+        <div class="modal-dialog" id="viewboacctReactivate_modal" role="document">
+            <div class="modal-content">
+                <div class="modal-body" id="viewboacctReactivate_modal_body">
+                    <div id="viewboacctReactivate_dets">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div> 
+    <!-- Account Add Proxy-->
+    <div class="modal fade" id="viewboacctaddproxy" role="dialog" aria-labelledby="myModalLabel"
+         aria-hidden="true">
+        <div class="modal-dialog" id="viewboacctaddproxy_modal" role="document">
+            <div class="modal-content">
+                <div class="modal-body" id="viewboacctaddproxy_modal_body">
+                    <div id="viewboacctaddproxy_dets">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Account Add Proxy-->
+    <div class="modal fade" id="viewboacctamendproxy" role="dialog" aria-labelledby="myModalLabel"
+         aria-hidden="true">
+        <div class="modal-dialog" id="viewboacctamendproxy_modal" role="document">
+            <div class="modal-content">
+                <div class="modal-body" id="viewboacctamendproxy_modal_body">
+                    <div id="viewboacctamendproxy_dets">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+@section css{ 
+    <link href="~/lib/sweetalert2/sweetalert2.min.css" rel="stylesheet" />
+}
+@section Scripts{ 
+     <partial name="_ValidationScriptsPartial" />  
+    <script src="~/lib/sweetalert2/sweetalert2.min.js"></script> >
+    <script>
+        const pgView = "<p class='text-center'><i class='mdi mdi-loading mdi-48px mdi-spin'></i><br />Loading......</p>";
+        const pgtitle = '<i class="fa fa-spin fa-spinner fa-3x"></i>';
+        const pghtml = '<h4>Processing.....</h4>';
+        const pgfooter = 'Please wait....';
+        function addaccountlookup() {
+            $('#addaccountlookup').modal({
+                keyboard: false,
+                backdrop: 'static'
+            })
+            $.get("@Url.Action("accountlookup","Lookup")", function (data) {
+                $("#addaccountlookup_dets").empty().append(data);
+                $("#addaccountlookup").modal("show");
+                manageButton();
+            });
+        }
+        function viewboacctamend(id) {
+            $('#viewboacctamend').modal({
+                keyboard: false,
+                backdrop: 'static'
+            })
+            $.get("@Url.Action("boacctamend")", { txnno: id }, function (data) {
+                $("#viewboacctamend_dets").empty().append(data);
+                $("#viewboacctamend_dets").modal("show");
+                manageacctamendButton();
+            });
+        }
+        function viewboacctclsed(id) {
+            $('#viewboacctclsed').modal({
+                keyboard: false,
+                backdrop: 'static'
+            })
+            $.get("@Url.Action("boacctclsed")", { txnno: id }, function (data) {
+                $("#viewboacctclsed_dets").empty().append(data);
+                $("#viewboacctclsed_dets").modal("show");
+                manageboacctclsedButton();
+            });
+        }
+        function viewboacctsuspend(id) {
+            $('#viewboacctsuspend').modal({
+                keyboard: false,
+                backdrop: 'static'
+            })
+            $.get("@Url.Action("boacctsuspend")", { txnno: id }, function (data) {
+                $("#viewboacctsuspend_dets").empty().append(data);
+                $("#viewboacctsuspend_dets").modal("show");
+                manageboacctsuspendButton();
+            });
+        }
+        function viewboacctReactivate(id) {
+            $('#viewboacctReactivate').modal({
+                keyboard: false,
+                backdrop: 'static'
+            })
+            $.get("@Url.Action("boacctReactivate")", { txnno: id }, function (data) {
+                $("#viewboacctReactivate_dets").empty().append(data);
+                $("#viewboacctReactivate_dets").modal("show");
+                manageboacctReactivateButton();
+            });
+        }
+        function viewboacctaddproxy(id) {
+            $('#viewboacctaddproxy').modal({
+                keyboard: false,
+                backdrop: 'static'
+            })
+            $.get("@Url.Action("boacctaddproxy")", { txnno: id }, function (data) {
+                $("#viewboacctaddproxy_dets").empty().append(data);
+                $("#viewboacctaddproxy_dets").modal("show");
+                manageboacctaddproxyButton();
+            });
+        }
+        function viewboacctamendproxy(id) {
+            $('#viewboacctamendproxy').modal({
+                keyboard: false,
+                backdrop: 'static'
+            })
+            $.get("@Url.Action("boacctamendproxy")", { txnno: id }, function (data) {
+                $("#viewboacctamendproxy_dets").empty().append(data);
+                $("#viewboacctamendproxy_dets").modal("show");
+                manageboacctamendproxyButton();
+            });
+        }
+        function manageButton() {
+            $('#frmaccountlookupadd').on('submit', function (e) {
+                e.preventDefault();
+                var formData = $(this).serialize();
+                swal.fire({
+                    title: '<i class="fa fa-spin fa-spinner fa-3x"></i>',
+                    html: '<h4>Processing.....</h4>',
+                    footer: 'Please wait....',
+                    showConfirmButton: false
+                });
+                $.post("@Url.Action("accountlookup","Lookup")", formData, function (data) {
+                    if (data.successfull)
+                    {
+                        window.location.href = "boaccountamendCheck?txnno=" + data.data1;
+                        // Swal.fire({
+                        //    title: 'Account Modification Success',
+                        //    text: data.message,
+                        //    type: 'success',
+                        //    showCancelButton: false,
+                        //    showConfirmButton: true,
+                        //    confirmButtonText: '<i class="fa fa-check"></i> OK',
+                        //    /*cancelButtonText: '<i class="fa fa-close"></i> No',*/
+                        //    confirmButtonClass: 'btn-success btn ml-1',
+                        //    cancelButtonClass: 'btn-success btn ml-1',
+                        //    buttonsStyling: false
+                        //}).then((result) => {
+                        //    if (result.value) {
+                        //       window.location.href = "boaccountamendCheck?txnno=" + data.data1;
+                        //    }
+                        //});
+                    }
+                    else {
+                        Swal.fire({
+                            title: 'Account Look Up Error-Response',
+                            text: data.message,
+                            type: 'error',
+                            showCancelButton: false,
+                            showConfirmButton: true,
+                            confirmButtonText: '<i class="fa fa-close"></i> Close',
+                            /*cancelButtonText: '<i class="fa fa-close"></i> No',*/
+                            confirmButtonClass: 'btn-danger btn ml-1',
+                            cancelButtonClass: 'btn-danger btn ml-1',
+                            buttonsStyling: false
+                        }).then((result) => {
+                            if (result.value) {
+                                /* location.reload();*/
+                                window.location.href = "boaccountamendCheck?txnno=" + data.data1;
+                            }
+                        });
+
+                    }
+                })
+
+            })
+        }
+
+        function manageacctamendButton() {
+            $('#boacctamendform').on('submit', function (e) {
+                e.preventDefault();
+                var formData = $(this).serialize();
+                swal.fire({
+                    title: '<i class="fa fa-spin fa-spinner fa-3x"></i>',
+                    html: '<h4>Processing.....</h4>',
+                    footer: 'Please wait....',
+                    showConfirmButton: false
+                });
+                $.post("@Url.Action("boacctamend")", formData, function (data) {
+                    if (data.successfull)
+                    {
+                        /*window.location.href = "boaccountamendCheck?txnno=" + data.data1;*/
+                        Swal.fire({
+                            title: 'Account Modification Success',
+                            text: data.message,
+                            type: 'success',
+                            showCancelButton: false,
+                            showConfirmButton: true,
+                            confirmButtonText: '<i class="fa fa-check"></i> OK',
+                            /*cancelButtonText: '<i class="fa fa-close"></i> No',*/
+                            confirmButtonClass: 'btn-success btn ml-1',
+                            cancelButtonClass: 'btn-success btn ml-1',
+                            buttonsStyling: false
+                        }).then((result) => {
+                            if (result.value) {
+                                /* location.reload();*/
+                                 window.location.href = "@Url.Action("boaccountamend")";
+                            }
+                        });
+
+                    }
+                    else
+                    {
+                        Swal.fire({
+                            title: 'Account Modification Error',
+                            text: data.message,
+                            type: 'error',
+                            showCancelButton: false,
+                            showConfirmButton: true,
+                            confirmButtonText: '<i class="fa fa-close"></i> Close',
+                            /*cancelButtonText: '<i class="fa fa-close"></i> No',*/
+                            confirmButtonClass: 'btn-danger btn ml-1',
+                            cancelButtonClass: 'btn-danger btn ml-1',
+                            buttonsStyling: false
+                        }).then((result) => {
+                            if (result.value) {
+                                 location.reload();
+                               /* window.location.href = "boaccountamend";*/
+                            }
+                        });
+
+                    }
+                })
+
+            })
+        }
+
+        function manageboacctclsedButton() {
+            $('#boacctclsedform').on('submit', function (e) {
+                e.preventDefault();
+                var formData = $(this).serialize();
+                swal.fire({
+                    title: '<i class="fa fa-spin fa-spinner fa-3x"></i>',
+                    html: '<h4>Processing.....</h4>',
+                    footer: 'Please wait....',
+                    showConfirmButton: false
+                });
+                $.post("@Url.Action("boacctclsed")", formData, function (data) {
+                    if (data.successfull)
+                    {
+                        window.location.href = "@Url.Action("boaccountamend")";
+                        @*Swal.fire({
+                            title: 'Account Closure Success',
+                            text: data.message,
+                            type: 'success',
+                            showCancelButton: false,
+                            showConfirmButton: true,
+                            confirmButtonText: '<i class="fa fa-check"></i> OK',
+                            confirmButtonClass: 'btn-success btn ml-1',
+                            cancelButtonClass: 'btn-success btn ml-1',
+                            buttonsStyling: false
+                        }).then((result) => {
+                            if (result.value) {
+                                /* location.reload();*/
+                                 window.location.href = "@Url.Action("boaccountamend")";
+                            }
+                        });*@
+
+                    }
+                    else
+                    {
+                        Swal.fire({
+                            title: 'Account Closure Error',
+                            text: data.message,
+                            type: 'error',
+                            showCancelButton: false,
+                            showConfirmButton: true,
+                            confirmButtonText: '<i class="fa fa-close"></i> Close',
+                            confirmButtonClass: 'btn-danger btn ml-1',
+                            cancelButtonClass: 'btn-danger btn ml-1',
+                            buttonsStyling: false
+                        }).then((result) => {
+                            if (result.value) {
+                                 location.reload();
+                            }
+                        });
+
+                    }
+                })
+
+            })
+        }
+
+        function manageboacctsuspendButton() {
+            $('#boacctsuspendform').on('submit', function (e) {
+                e.preventDefault();
+                var formData = $(this).serialize();
+                swal.fire({
+                    title: pgtitle,
+                    html: pghtml,
+                    footer: pgfooter,
+                    showConfirmButton: false
+                });
+                $.post("@Url.Action("boacctsuspend")", formData, function (data) {
+                    if (data.successfull)
+                    {
+                        window.location.href = "@Url.Action("boaccountamend")";
+                        @*Swal.fire({
+                            title: 'Account Suspension Success',
+                            text: data.message,
+                            type: 'success',
+                            showCancelButton: false,
+                            showConfirmButton: true,
+                            confirmButtonText: '<i class="fa fa-check"></i> OK',
+                            confirmButtonClass: 'btn-success btn ml-1',
+                            cancelButtonClass: 'btn-success btn ml-1',
+                            buttonsStyling: false
+                        }).then((result) => {
+                            if (result.value) {
+                                /* location.reload();*/
+                                 window.location.href = "@Url.Action("boaccountamend")";
+                            }
+                        });*@
+
+                    }
+                    else
+                    {
+                        Swal.fire({
+                            title: 'Account Suspension Error',
+                            text: data.message,
+                            type: 'error',
+                            showCancelButton: false,
+                            showConfirmButton: true,
+                            confirmButtonText: '<i class="fa fa-close"></i> Close',
+                            confirmButtonClass: 'btn-danger btn ml-1',
+                            cancelButtonClass: 'btn-danger btn ml-1',
+                            buttonsStyling: false
+                        }).then((result) => {
+                            if (result.value) {
+                                 location.reload();
+                            }
+                        });
+
+                    }
+                })
+
+            })
+        }
+
+        function manageboacctReactivateButton() {
+            $('#boacctReactivateform').on('submit', function (e) {
+                e.preventDefault();
+                var formData = $(this).serialize();
+                swal.fire({
+                    title: pgtitle,
+                    html: pghtml,
+                    footer: pgfooter,
+                    showConfirmButton: false
+                });
+                $.post("@Url.Action("boacctReactivate")", formData, function (data) {
+                    if (data.successfull)
+                    {
+                        window.location.href = "@Url.Action("boaccountamend")";
+                        @*Swal.fire({
+                            title: 'Account Activation Success',
+                            text: data.message,
+                            type: 'success',
+                            showCancelButton: false,
+                            showConfirmButton: true,
+                            confirmButtonText: '<i class="fa fa-check"></i> OK',
+                            confirmButtonClass: 'btn-success btn ml-1',
+                            cancelButtonClass: 'btn-success btn ml-1',
+                            buttonsStyling: false
+                        }).then((result) => {
+                            if (result.value) {
+                                 window.location.href = "@Url.Action("boaccountamend")";
+                            }
+                        });*@
+
+                    }
+                    else
+                    {
+                        Swal.fire({
+                            title: 'Account Activation Error',
+                            text: data.message,
+                            type: 'error',
+                            showCancelButton: false,
+                            showConfirmButton: true,
+                            confirmButtonText: '<i class="fa fa-close"></i> Close',
+                            confirmButtonClass: 'btn-danger btn ml-1',
+                            cancelButtonClass: 'btn-danger btn ml-1',
+                            buttonsStyling: false
+                        }).then((result) => {
+                            if (result.value) {
+                                 location.reload();
+                            }
+                        });
+
+                    }
+                })
+
+            })
+        }
+
+        function manageboacctaddproxyButton() {
+            $('#boacctaddproxyform').on('submit', function (e) {
+                e.preventDefault();
+                var formData = $(this).serialize();
+                swal.fire({
+                    title: pgtitle,
+                    html: pghtml,
+                    footer: pgfooter,
+                    showConfirmButton: false
+                });
+                $.post("@Url.Action("boacctaddproxy")", formData, function (data) {
+                    if (data.successfull)
+                    {
+                        window.location.href = "@Url.Action("boaccountamend")";
+                        @*Swal.fire({
+                            title: 'Account Proxy Addition Success',
+                            text: data.message,
+                            type: 'success',
+                            showCancelButton: false,
+                            showConfirmButton: true,
+                            confirmButtonText: '<i class="fa fa-check"></i> OK',
+                            confirmButtonClass: 'btn-success btn ml-1',
+                            cancelButtonClass: 'btn-success btn ml-1',
+                            buttonsStyling: false
+                        }).then((result) => {
+                            if (result.value) {
+                                 window.location.href = "@Url.Action("boaccountamend")";
+                            }
+                        });*@
+                    }
+                    else
+                    {
+                        Swal.fire({
+                            title: 'Account Proxy Addition Error',
+                            text: data.message,
+                            type: 'error',
+                            showCancelButton: false,
+                            showConfirmButton: true,
+                            confirmButtonText: '<i class="fa fa-close"></i> Close',
+                            confirmButtonClass: 'btn-danger btn ml-1',
+                            cancelButtonClass: 'btn-danger btn ml-1',
+                            buttonsStyling: false
+                        }).then((result) => {
+                            if (result.value) {
+                                 location.reload();
+                            }
+                        });
+
+                    }
+                })
+
+            })
+        }
+
+        function manageboacctamendproxyButton() {
+            $('#boacctamendproxyform').on('submit', function (e) {
+                e.preventDefault();
+                var formData = $(this).serialize();
+                swal.fire({
+                    title: pgtitle,
+                    html: pghtml,
+                    footer: pgfooter,
+                    showConfirmButton: false
+                });
+                $.post("@Url.Action("boacctamendproxy")", formData, function (data) {
+                    if (data.successfull)
+                    {
+                        window.location.href = "@Url.Action("boaccountamend")";
+                        @*Swal.fire({
+                            title: 'Account Proxy Modification Success',
+                            text: data.message,
+                            type: 'success',
+                            showCancelButton: false,
+                            showConfirmButton: true,
+                            confirmButtonText: '<i class="fa fa-check"></i> OK',
+                            confirmButtonClass: 'btn-success btn ml-1',
+                            cancelButtonClass: 'btn-success btn ml-1',
+                            buttonsStyling: false
+                        }).then((result) => {
+                            if (result.value) {
+                                 window.location.href = "@Url.Action("boaccountamend")";
+                            }
+                        });*@
+                    }
+                    else
+                    {
+                        Swal.fire({
+                            title: 'Account Proxy Modification Error',
+                            text: data.message,
+                            type: 'error',
+                            showCancelButton: false,
+                            showConfirmButton: true,
+                            confirmButtonText: '<i class="fa fa-close"></i> Close',
+                            confirmButtonClass: 'btn-danger btn ml-1',
+                            cancelButtonClass: 'btn-danger btn ml-1',
+                            buttonsStyling: false
+                        }).then((result) => {
+                            if (result.value) {
+                                 location.reload();
+                            }
+                        });
+
+                    }
+                })
+
+            })
+        }
+
+    </script>
+
+}

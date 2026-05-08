@@ -1,0 +1,118 @@
+﻿@model FSPAccount
+@{
+    ViewData["Title"] = "Customer";
+}
+<div class="row">
+    <div class="col-sm-12">
+        <div class="card border-success bg-transparent">
+            <div class="card-header"><h4>Create Account</h4> </div>
+            <div class="card-body bg-transparent">
+                <form asp-action="Customer" method="post" autocomplete="off" class="form-horizontal" role="form">
+                    <div class="row">
+                        <div class="col-sm-5">
+
+                            @Html.AntiForgeryToken()
+                            <input asp-for="CreatedBy" type="hidden" />
+                            <input asp-for="Id" type="hidden" />
+                            <input asp-for="Code" type="hidden" />
+                            <div class="form-group">
+                                <div class="col-md-12">
+                                    <div asp-validation-summary="ModelOnly"></div>
+                                </div>
+                            </div>
+                            <div class="form-group row">
+                                <label asp-for="AccountNo" class="col-md-4 control-label form-control-sm"></label>
+                                <div class="col-md-8">
+                                    <input asp-for="AccountNo" class="form-control  form-control-sm" />
+                                    <span asp-validation-for="AccountNo" class="text-danger"></span>
+                                </div>
+                            </div>
+                            <div class="form-group row">
+                                <label asp-for="Ccy" class="col-md-4 control-label form-control-sm"></label>
+                                <div class="col-md-8">
+                                    <input asp-for="Ccy" class="form-control  form-control-sm" />
+                                    <span asp-validation-for="Ccy" class="text-danger"></span>
+                                </div>
+                            </div>
+                            <div class="form-group row">
+                                <label asp-for="NamePrfx" class="col-md-4 control-label form-control-sm"></label>
+                                <div class="col-md-8">
+                                    <input asp-for="NamePrfx" class="form-control form-control-sm" />
+                                    <span asp-validation-for="NamePrfx" class="text-danger"></span>
+                                </div>
+                            </div>
+                            <div class="form-group row">
+                                <label asp-for="FullNames" class="col-md-4 control-label form-control-sm"></label>
+                                <div class="col-md-8">
+                                    <input asp-for="FullNames" class="form-control form-control-sm" />
+                                    <span asp-validation-for="FullNames" class="text-danger"></span>
+                                </div>
+                            </div>
+                            <div class="form-group row">
+                                <label asp-for="PhoneNo" class="col-md-4 control-label form-control-sm"></label>
+                                <div class="col-md-8">
+                                    <input asp-for="PhoneNo" class="form-control form-control-sm" />
+                                    <span asp-validation-for="PhoneNo" class="text-danger"></span>
+                                </div>
+                            </div>
+                            <div class="form-group row">
+                                <label asp-for="EmailAdr" class="col-md-4 control-label form-control-sm"></label>
+                                <div class="col-md-8">
+                                    <input asp-for="EmailAdr" class="form-control form-control-sm" type="email" />
+                                    <span asp-validation-for="EmailAdr" class="text-danger"></span>
+                                </div>
+                            </div>
+
+                        </div>
+                        <div class="col-sm-6"> 
+                            <div class="form-group row">
+                                <label asp-for="DOB" class="col-md-4 control-label form-control-sm"></label>
+                                <div class="col-md-8">
+                                    <input asp-for="DOB" class="form-control form-control-sm" type="date" />
+                                    <span asp-validation-for="DOB" class="text-danger"></span>
+                                </div>
+                            </div>
+                            <div class="form-group row">
+                                <label asp-for="COB" class="col-md-4 control-label form-control-sm"></label>
+                                <div class="col-md-8">
+                                    <input asp-for="COB" class="form-control form-control-sm" />
+                                    <span asp-validation-for="COB" class="text-danger"></span>
+                                </div>
+                            </div>
+                            <div class="form-group row">
+                                <label asp-for="NationIdNo" class="col-md-4 control-label form-control-sm"></label>
+                                <div class="col-md-8">
+                                    <input asp-for="NationIdNo" class="form-control form-control-sm" />
+                                    <span asp-validation-for="NationIdNo" class="text-danger"></span>
+                                </div>
+                            </div>
+                            <div class="form-group row">
+                                <label asp-for="OtherDet" class="col-md-4 control-label form-control-sm"></label>
+                                <div class="col-md-8">
+                                    <textarea asp-for="OtherDet" class="form-control form-control-sm"></textarea>
+                                    <span asp-validation-for="OtherDet" class="text-danger"></span>
+                                </div>
+                            </div>
+
+                            <div class="form-group row">
+                                <div class="offset-md-4 col-md-8">
+                                    <button type="submit" class="btn btn-outline-secondary form-control-sm"><i class="mdi mdi-check"></i> Submit</button>
+                                    <a asp-action="customerlist" class="btn btn-outline-danger form-control-sm"><i class="mdi mdi-close"></i> Cancel</a>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </form>
+             </div>
+        </div>
+
+
+    </div>
+</div>
+
+@section Scripts{
+    <partial name="_ValidationScriptsPartial" />
+}
+
+

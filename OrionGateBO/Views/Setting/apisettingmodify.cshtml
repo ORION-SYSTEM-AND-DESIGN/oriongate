@@ -1,0 +1,86 @@
+﻿@model APISetting
+@{
+    ViewData["Title"] = "Setting";
+}
+<div class="row">
+    <div class="col-sm-12">
+        <div class="card">
+            <div class="card-header"><h4>@ViewData["Title"] : Modify OrionGate API Setting</h4> </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-sm-11">
+                        <form asp-action="apisettingmodify" method="post" autocomplete="off" class="form-horizontal" role="form">
+                            @Html.AntiForgeryToken()
+                            <div class="form-group">
+                                <div class="col-sm-12">
+                                    <div asp-validation-summary="ModelOnly"></div>
+                                </div>
+                            </div>
+                            <input asp-for="Id" type="hidden" />
+                            <input asp-for="MakerId" type="hidden" />
+                            <input asp-for="ModifierId" type="hidden" />
+                            <input asp-for="StatusId" type="hidden" />
+                            <div class="form-group row">
+                                <label asp-for="EndPointName" class="col-sm-3 control-label form-control-sm"></label>
+                                <div class="col-sm-9">
+                                    <input asp-for="EndPointName" class="form-control  form-control-sm " readonly />
+                                    <span asp-validation-for="EndPointName" class="text-danger"></span>
+                                </div>
+                            </div>
+                            <div class="form-group row">
+                                <label asp-for="EndPointValue" class="col-sm-3 control-label form-control-sm"></label>
+                                <div class="col-sm-9">
+                                    <textarea asp-for="EndPointValue" class="form-control form-control-sm"></textarea>
+                                    <span asp-validation-for="EndPointValue" class="text-danger"></span>
+                                </div>
+                            </div>
+                            <div class="form-group row">
+                                <label asp-for="EndPointAuthValue" class="col-sm-3 control-label form-control-sm"></label>
+                                <div class="col-sm-9">
+                                    <textarea asp-for="EndPointAuthValue" class="form-control form-control-sm"></textarea>
+                                    <span asp-validation-for="EndPointAuthValue" class="text-danger"></span>
+                                </div>
+                            </div>
+                            <div class="form-group row">
+                                <label asp-for="EndPointUsr" class="col-sm-3 control-label form-control-sm"></label>
+                                <div class="col-sm-9">
+                                    <textarea asp-for="EndPointUsr" class="form-control form-control-sm"></textarea>
+                                    <span asp-validation-for="EndPointUsr" class="text-danger"></span>
+                                </div>
+                            </div>
+                            <div class="form-group row">
+                                <label asp-for="EndPointPwd" class="col-sm-3 control-label form-control-sm"></label>
+                                <div class="col-sm-9">
+                                    <textarea asp-for="EndPointPwd" class="form-control form-control-sm"></textarea>
+                                    <span asp-validation-for="EndPointPwd" class="text-danger"></span>
+                                </div>
+                            </div>
+                            <div class="form-group row">
+                                <label asp-for="Descr" class="col-sm-3 control-label form-control-sm"></label>
+                                <div class="col-sm-9">
+                                    <textarea asp-for="Descr" class="form-control form-control-sm"></textarea>
+                                    <span asp-validation-for="Descr" class="text-danger"></span>
+                                </div>
+                            </div>                             
+                            <div class="form-group row">
+                                <div class="offset-sm-3 col-sm-9">
+                                    <button type="submit" class="btn btn-outline-secondary form-control-sm"><i class="mdi mdi-check"></i> Submit</button>
+                                    <a asp-action="apisettingmanage" asp-route-id="@Model.Id" class="btn btn-outline-danger form-control-sm"><i class="mdi mdi-close"></i> Cancel</a>
+
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+    </div>
+</div>
+
+@section Scripts{
+    <partial name="_ValidationScriptsPartial" />
+}
+
+

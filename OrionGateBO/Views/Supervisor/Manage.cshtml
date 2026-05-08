@@ -1,0 +1,154 @@
+﻿@model MCActionDataModel
+@{ ViewData["Title"] = "Manage Action"; }
+
+<a asp-action="main"><i class="fa fa-long-arrow-left"></i> Go back</a>
+<h4 class="header-title">Manage Action</h4>
+<div class="row">
+    <div class="col-md-5">
+        <div class="card">
+            <div class="card-header">
+                Action Header Data
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-5 text-right">
+                        Create Date:
+                    </div>
+                    <div class="col-md-7">
+                        <strong>@Model.Header.CreateTime.ToString("dd-MMM-yyyy")</strong>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-5 text-right">
+                        Create Time:
+                    </div>
+                    <div class="col-md-7">
+                        <strong>@Model.Header.CreateTime.ToString("hh:mm:ss tt")</strong>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-5 text-right">
+                        Action Type:
+                    </div>
+                    <div class="col-md-7">
+                        <strong>@Model.Header.ActionType</strong>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-5 text-right">
+                        Action Group:
+                    </div>
+                    <div class="col-md-7">
+                        <strong>@Model.Header.GroupName</strong>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-5 text-right">
+                        Maker:
+                    </div>
+                    <div class="col-md-7">
+                        <strong>@Model.Header.Maker</strong>
+                    </div>
+                </div>
+            </div>
+            <div class="card-footer">
+                <a asp-action="takeaction" acode="@Model.Header.ActionCode" actn="1" class="btn btn-success takeaction"><i class="fa fa-check"></i> Approve</a>
+                <a asp-action="takeaction" acode="@Model.Header.ActionCode" actn="0" class="btn btn-danger takeaction"><i class="fa fa-close"></i> Reject</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-7">
+        <partial name="_GroupData" model="@Model.GroupData" />
+        <partial name="_ActionData" model="@Model.ActionData" />
+    </div>
+</div>
+
+@section css{
+    <link href="~/lib/sweetalert2/sweetalert2.min.css" rel="stylesheet" />
+}
+@section Scripts{
+    <script src="~/lib/sweetalert2/sweetalert2.min.js"></script>
+    <script>
+        $(document).ready(function () {
+            $('.takeaction').click(function (e) {
+                e.preventDefault()
+                var url = $(this).attr('href');
+                var code = $(this).attr('acode');
+                var actn = $(this).attr('actn');
+
+                if (actn === "1") {
+                    showConfirmMessage('Approve', 'Are you sure you want to APPROVE this action?', function () {
+                        executeAction(url, code, actn, '');
+                    })
+                } else {
+                      showConfirmMessage('Reject!', 'Are you sure you want to REJECT this action?', function () {
+
+                          Swal.fire({
+                              title: "Reject Reason",
+                              input: 'text',
+                              animation: "slide-from-top",
+                              inputPlaceholder: "Enter the reject reason....",
+                              allowEscapeKey: false,
+                              allowOutsideClick: false,
+                              inputValidator: (value) => {
+                                  if (!value) {
+                                      return 'Rejection reason is required!'
+                                  }
+                              }
+                          }).then((result) => {
+                              if (result.dismiss === Swal.DismissReason.cancel)
+                                  return;
+                              if (result.value === false) return false;
+                              if (result.value === "") {
+                                  swal.showInputError("You need to enter the reason!");
+                                  return false
+                              }
+
+                              var reason = result.value;
+                              executeAction(url, code, actn, reason);
+                          });
+                    })
+                }
+            })
+        })
+
+        function showConfirmMessage(title, message, callback) {
+            Swal.fire({
+                title: title,
+                text: message,
+                type: 'warning',
+                showCancelButton: true,
+                confirmButtonText: '<i class="fa fa-check"></i> Yes',
+                cancelButtonText: '<i class="fa fa-close"></i> No',
+                confirmButtonClass: 'btn-success btn mr-1',
+                cancelButtonClass: 'btn-danger btn ml-1',
+                buttonsStyling: false
+            }).then((result) => {
+                if (result.value) {
+                    callback();
+                }
+            });
+        }
+
+        function executeAction(url, code, actn, reason) {
+             swal.fire({
+                title: '<i class="fa fa-spin fa-spinner fa-3x"></i>',
+                html: '<h4>Processing.....</h4>',
+                footer: 'Please wait....',
+                showConfirmButton: false
+             });
+
+            $.ajax({
+                type: "post",
+                url: url,
+                data: { code: code, reason: reason, actn: actn }
+            }).done(function (data) {
+                if (data.success) {
+                    window.location.href = "@Url.Action("main")";
+                } else {
+                    location.reload();
+                }
+            });
+        }
+    </script>
+}

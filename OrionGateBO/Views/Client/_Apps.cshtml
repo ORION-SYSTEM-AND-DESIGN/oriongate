@@ -1,0 +1,27 @@
+﻿@model IEnumerable<ClientApp>
+
+<div class="table-responsive">
+    <table class="table table-striped table-bordered table-responsive-md table-sm mt-1 text-nowrap" id="Data">
+        <thead>
+            <tr>
+                <td>Name</td>
+                <td>App Id</td>
+                <td>App Key</td>
+                <td>Status</td>
+                <td></td>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+            <tr>
+                <td>@item.AppName</td>
+                <td>@item.AppId</td>
+                <td>@item.AppKey</td>
+                <td class="badge badge-@(item.AppStat==0?"success":"danger")">@item.AppStatName</td>
+                <td><a asp-action="manageapp" asp-route-code="@item.AppCode"><span class="mdi-cogs"></span></a></td>
+            </tr>
+            }
+        </tbody>
+    </table>
+</div>

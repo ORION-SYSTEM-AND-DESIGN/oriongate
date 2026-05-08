@@ -1,0 +1,14 @@
+﻿@model ResultModel
+
+@if (Model.Successfull)
+{
+<div class="border border-success rounded p-4 text-center">
+    <i class="mdi mdi-check-circle-outline mdi-48px text-success"></i><br />
+    <h5 class="text-success text-center">@Model.Message</h5>
+</div> }
+            else
+            {
+<div class="border border-danger rounded p-4 text-center">
+    <i class="mdi mdi-alert-circle-outline mdi-48px text-danger"></i><br />
+    <h5 class="text-success text-danger">@Model.Message</h5>
+</div>}

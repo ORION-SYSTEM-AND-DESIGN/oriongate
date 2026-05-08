@@ -1,0 +1,10 @@
+﻿{
+  "profiles": {
+    "OrionGateService": {
+      "commandName": "Project",
+      "environmentVariables": {
+        "DOTNET_ENVIRONMENT": "Development"
+      }
+    }
+  }
+}

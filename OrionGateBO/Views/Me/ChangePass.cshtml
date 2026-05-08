@@ -1,0 +1,80 @@
+﻿@model  ChangeUserPassModel
+@{
+    ViewData["Title"] = "Change Password";
+}
+ 
+<div class="row">
+    <div class="col-md-5">
+        <form method="post">
+            <div class="card border-success">
+                <div class="card-header"><span class="h4 text-success"> @ViewData["Title"] </span></div>
+                <div class="card-body">
+                    <div class="col-sm-12">
+
+                        @*<div class="row float-right alert-warning">
+            <span>Make sure the password meets the bank complixity <a class="pwd-policy" data-poload="@Url.Action("policy")" href="#">policy</a>.</span>
+
+        </div>*@
+                        @*<div class="row">
+            <hr class="style14 text-success">
+            <br />
+        </div>*@
+
+                        <div class="form-group row">
+                            <div class="input-group">
+                                <input class="form-control" asp-for="OldPassword">
+                                <div class="input-group-append">
+                                    <span class="input-group-text">
+                                        <i class="mdi mdi-key-change"></i>
+                                    </span>
+                                </div>
+                            </div>
+                            <span asp-validation-for="OldPassword"></span>
+                        </div>
+                        <div class="form-group row">
+                            <div class="input-group">
+                                <input type="password" class="form-control" asp-for="NewPassword">
+                                <div class="input-group-append">
+                                    <span class="input-group-text">
+                                        <i class="mdi mdi-key-plus"></i>
+                                    </span>
+                                </div>
+                            </div>
+                            <span asp-validation-for="NewPassword"></span>
+                        </div>
+                        <div class="form-group row">
+                            <div class="input-group">
+                                <input type="password" class="form-control" asp-for="ConfirmPassword">
+                                <div class="input-group-append">
+                                    <span class="input-group-text">
+                                        <i class="mdi mdi-key-plus"></i>
+                                    </span>
+                                </div>
+                            </div>
+                            <span asp-validation-for="ConfirmPassword"></span>
+                        </div>
+                        <div class="row float-right alert-danger  mdi mdi-alert-circle-outline">
+                            <span>Make sure the password meets the bank complixity <a class="pwd-policy" data-poload="@Url.Action("policy")" href="#">policy</a>.</span>
+
+                        </div>
+                    </div>
+                </div>
+                <div class="card-footer bg-transparent">
+                    <div class="form-group row">
+                        <div class="col-sm-4">
+                        </div>
+                        <div class="col-sm-5">
+                            <button class="btn btn-next btn-fill btn-success btn-wd btn-sm"><i class="mdi mdi-check-circle"></i> Change Password</button>
+                        </div>
+                        <div class="col-sm-3"> 
+                            <a asp-action="index" asp-controller="home" class="btn btn-fill btn-default btn-block btn-wd btn-sm"><i class="mdi mdi-cancel"></i> Cancel</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </form>
+     </div>
+</div>
+@section Scripts{ 
+        <partial name="_ValidationScriptsPartial" />
+}

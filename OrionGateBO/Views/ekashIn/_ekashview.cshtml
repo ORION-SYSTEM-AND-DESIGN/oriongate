@@ -1,0 +1,259 @@
+﻿@model TransferView
+@{
+    ViewData["Title"] = "ekash";
+}
+<div class="card">
+    <div class="card-header bg-transparent"><h4>eKash-Inward Transaction[pacs.008.001.08]</h4> </div>
+    <div class="card-body"> 
+
+        <div class="row">
+            <div class="col-sm-6">
+                <div class="card">
+                    <div class="card-header bg-transparent">Group Header</div>
+                    <div class="card-body">
+                        <div class="input-group input-group-sm">
+                            <div class="input-group-prepend ">
+                                    <span class="input-group-text" style="width: 100px; ">MsgId</span>
+                            </div>
+                            <input asp-for="MessageId" class="form-control form-control-sm border-info" />  
+                        </div>
+                        <div class="input-group input-group-sm">
+                            <div class="input-group-prepend ">
+                                <span class="input-group-text" style="width: 100px; ">CreDtTm</span>
+                            </div>
+                            <input asp-for="CreateDate" class="form-control form-control-sm border-info" />
+                        </div> 
+                        <div class="input-group input-group-sm">
+                            <div class="input-group-prepend ">
+                                <span class="input-group-text" style="width: 100px; ">NbOfTxns</span>
+                            </div>
+                            <input asp-for="NbOfTxns" class="form-control form-control-sm border-info" />
+                        </div> 
+                        <div class="input-group input-group-sm">
+                            <div class="input-group-prepend ">
+                                <span class="input-group-text" style="width: 100px; ">SttlmMtd</span>
+                            </div>
+                            <input asp-for="Settlement" class="form-control form-control-sm border-info" />
+                        </div> 
+                        <div class="input-group input-group-sm">
+                            <div class="input-group-prepend ">
+                                <span class="input-group-text" style="width: 100px; ">InstgAgt</span>
+                            </div>
+                            <input asp-for="InstructingAgent" class="form-control form-control-sm border-info" />
+                        </div>  
+                        <div class="input-group input-group-sm">
+                            <div class="input-group-prepend ">
+                                <span class="input-group-text" style="width: 100px; ">InstdAgt</span>
+                            </div>
+                            <input asp-for="InstructedAgent" class="form-control form-control-sm border-info" />
+                        </div> 
+                        <div class="input-group input-group-sm">
+                            <div class="input-group-prepend ">
+                                <span class="input-group-text" style="width: 100px; ">Purp</span>
+                            </div>
+                            <input asp-for="PurposeCode" class="form-control form-control-sm border-info" />
+                        </div>
+
+                    </div>
+                </div> 
+                                
+               
+            </div>
+            <div class="col-sm-6">
+                <div class="card">
+                    <div class="card-header bg-transparent">Payment Info</div>
+                    <div class="card-body">
+                        <div class="input-group input-group-sm">
+                            <div class="input-group-prepend ">
+                                <span class="input-group-text" style="width: 100px; ">InstrId</span>
+                            </div>
+                            <input asp-for="InstructionId" class="form-control form-control-sm border-info" />
+                        </div>
+                        <div class="input-group input-group-sm">
+                            <div class="input-group-prepend ">
+                                <span class="input-group-text" style="width: 100px; ">EndToEndId</span>
+                            </div>
+                            <input asp-for="EndToEndId" class="form-control form-control-sm border-info" />
+                        </div>
+                        <div class="input-group input-group-sm">
+                            <div class="input-group-prepend ">
+                                <span class="input-group-text" style="width: 100px; ">TxId</span>
+                            </div>
+                            <input asp-for="TransactionId" class="form-control form-control-sm border-info" />
+                        </div>
+                        <div class="input-group input-group-sm">
+                            <div class="input-group-prepend ">
+                                <span class="input-group-text" style="width: 100px; ">CtgyPurp</span>
+                            </div>
+                            <input asp-for="CategoryPurpose" class="form-control form-control-sm border-info" />
+                        </div>                      
+                        <div class="input-group input-group-sm">
+                            <div class="input-group-prepend ">
+                                <span class="input-group-text" style="width: 100px; ">IntrBkSttlmAmt</span>
+                            </div>
+                            <input asp-for="SettlementAmount" class="form-control form-control-sm border-info" />
+                            <input asp-for="SettlementCurrency" class="form-control form-control-sm border-info" />
+                        </div>
+                        <div class="input-group input-group-sm">
+                            <div class="input-group-prepend ">
+                                <span class="input-group-text" style="width: 100px; ">IntrBkSttlmDt</span>
+                            </div>
+                            <input asp-for="SettlementDate" class="form-control form-control-sm border-info" />
+                        </div>
+                        <div class="input-group input-group-sm">
+                            <div class="input-group-prepend ">
+                                <span class="input-group-text" style="width: 100px; ">ChrgBr</span>
+                            </div>
+                            <input asp-for="Charge" class="form-control form-control-sm border-info" />
+                        </div> 
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="row">
+            <div class="col-sm-6">
+                <div class="card">
+                    <div class="card-header bg-transparent">Debit</div>
+                    <div class="card-body">
+                        <div class="input-group input-group-sm">
+                            <div class="input-group-prepend ">
+                                <span class="input-group-text" style="width: 100px; ">Name</span>
+                            </div>
+                            <input asp-for="DebtorName" class="form-control form-control-sm border-info" />
+                        </div>
+                        <div class="input-group input-group-sm">
+                            <div class="input-group-prepend ">
+                                <span class="input-group-text" style="width: 100px; ">DbtrAcct</span>
+                            </div>
+                            <input asp-for="DebtorAccount" class="form-control form-control-sm border-info" />
+                        </div>
+                        <div class="input-group input-group-sm">
+                            <div class="input-group-prepend ">
+                                <span class="input-group-text" style="width: 100px; ">DbtrAgt</span>
+                            </div>
+                            <input asp-for="DebtorAgent" class="form-control form-control-sm border-info" />
+                        </div>   
+                    </div>
+                </div>
+
+
+            </div>
+            <div class="col-sm-6">
+                <div class="card">
+                    <div class="card-header bg-transparent">Credit</div>
+                    <div class="card-body">
+                        <div class="input-group input-group-sm">
+                            <div class="input-group-prepend ">
+                                <span class="input-group-text" style="width: 100px; ">Name</span>
+                            </div>
+                            <input asp-for="CreditorName" class="form-control form-control-sm border-info" />
+                        </div>
+                        <div class="input-group input-group-sm">
+                            <div class="input-group-prepend ">
+                                <span class="input-group-text" style="width: 100px; ">CdtrAcct</span>
+                            </div>
+                            <input asp-for="CreditorAccount" class="form-control form-control-sm border-info" />
+                        </div>
+                        <div class="input-group input-group-sm">
+                            <div class="input-group-prepend ">
+                                <span class="input-group-text" style="width: 100px; ">CdtrAgt</span>
+                            </div>
+                            <input asp-for="CreditorAgent" class="form-control form-control-sm border-info" />
+                        </div>   
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="row">
+            <div class="col-sm-6">
+                <div class="card">
+                    <div class="card-header bg-transparent">RmtInf</div>
+                    <div class="card-body">
+                        <div class="input-group input-group-sm">
+                            <div class="input-group-prepend ">
+                                <span class="input-group-text" style="width: 100px; ">Ustrd</span>
+                            </div> 
+                            <textarea asp-for="UnstructuredRemittance" class="form-control  border border-info" type="text" required rows="3"> </textarea>
+                        </div>
+                        <div class="input-group input-group-sm">
+                            <div class="input-group-prepend ">
+                                <span class="input-group-text" style="width: 100px; ">Rem. Code</span>
+                            </div>
+                            <input asp-for="RemittanceCode" class="form-control form-control-sm border-info" />
+                        </div>
+                        <div class="input-group input-group-sm">
+                            <div class="input-group-prepend ">
+                                <span class="input-group-text" style="width: 100px; ">Rem. No</span>
+                            </div>
+                            <input asp-for="RemittanceNumber" class="form-control form-control-sm border-info" />
+                        </div>
+                        <div class="input-group input-group-sm">
+                            <div class="input-group-prepend ">
+                                <span class="input-group-text" style="width: 100px; ">Rem. Date</span>
+                            </div>
+                            <input asp-for="RemittanceDate" class="form-control form-control-sm border-info" />
+                        </div> 
+                    </div>
+                </div>
+
+
+            </div>
+            <div class="col-sm-6">
+                <div class="card">
+                    <div class="card-header bg-transparent">Orion &Aacute; CBS</div>
+                    <div class="card-body">
+                        <div class="input-group input-group-sm">
+                            <div class="input-group-prepend ">
+                                <span class="input-group-text" style="width: 100px; ">TxnNo</span>
+                            </div>
+                            <input asp-for="TxnNo" class="form-control form-control-sm border-info" />
+                        </div>
+                        <div class="input-group input-group-sm">
+                            <div class="input-group-prepend ">
+                                <span class="input-group-text" style="width: 100px; ">CBS Status</span>
+                            </div>
+                            <input asp-for="Status" class="form-control form-control-sm border-info" />
+                        </div>
+                        <div class="input-group input-group-sm">
+                            <div class="input-group-prepend ">
+                                <span class="input-group-text" style="width: 100px; ">CBSRef</span>
+                            </div>
+                            <input asp-for="CBSRef" class="form-control form-control-sm border-info" />
+                        </div>
+                        <div class="input-group input-group-sm">
+                            <div class="input-group-prepend ">
+                                <span class="input-group-text" style="width: 100px; ">CBSReq</span>
+                            </div>
+                            <textarea asp-for="JsonData" class="form-control  border border-info" type="text" required rows="3"> </textarea>
+                        </div>
+                        <div class="input-group input-group-sm">
+                            <div class="input-group-prepend ">
+                                <span class="input-group-text" style="width: 100px; ">CBSMessage</span>
+                            </div> 
+                            <textarea asp-for="CBSMessage" class="form-control  border border-info" type="text" required rows="3"> </textarea>
+                        </div>
+                        <div class="input-group input-group-sm">
+                            <div class="input-group-prepend ">
+                                <span class="input-group-text" style="width: 100px; ">CBS Resp. Data</span>
+                            </div> 
+                            <textarea asp-for="CBSRespData" class="form-control  border border-info" type="text" required rows="3"> </textarea>
+                        </div>
+                       
+                    </div>
+                    <div class="card-footer bg-transparent">
+                        <a class="btn btn-outline-danger  form-control-sm  btn-sm" data-dismiss="modal"><i class="fa fa-close"></i> Cancel</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+         
+    </div>    
+
+</div>
+ 
+
+

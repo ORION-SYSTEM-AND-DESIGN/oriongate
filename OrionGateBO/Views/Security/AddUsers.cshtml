@@ -1,0 +1,55 @@
+﻿@model IEnumerable<UserList>
+@{
+    ViewData["Title"] = "Users List";
+}
+
+<div class="row">
+    <div class="col-sm-12">
+        <div class="card">
+            <div class="card-header d-flex align-items-center">
+                <span class="flex-grow-1">List of current users</span>
+                <a asp-action="adduser" class="btn btn-sm btn-outline-primary"><i class="mdi mdi-plus-circle"></i> Add User</a>
+            </div>
+            <div class="card-body">
+                <div class="col-sm-12">
+                    <table class="table table-striped table-bordered table-responsive-sm small nowrap" id="Data" style="width:100%">
+                        <thead>
+                            <tr>
+                                <td>User Name</td>
+                                <td>Full Names</td>
+                                <td>Creation Date</td>
+                                <td>Last Login</td>
+                                <td>Role</td>
+                                <td>Status</td>
+                                <td></td>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var account in Model)
+                            {
+                            <tr>
+                                <td>@account.UserName</td>
+                                <td>@account.FullNames</td>
+                                <td>@account.CreationDate</td>
+                                <td>@account.LastLogin</td>
+                                <td>@account.GroupName</td>
+                                <td>@account.StatusName</td>
+                                <td><a asp-action="ManageUser" asp-route-code="@account.UserCode"><span class="fa fa-eye"></span>Manage</a></td>
+
+                            </tr>
+                            }
+
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script type="text/javascript">
+    $(document).ready(function () {
+        $('#Data').dataTable();
+    });
+
+</script>
+

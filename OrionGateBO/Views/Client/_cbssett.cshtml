@@ -1,0 +1,24 @@
+﻿@model IEnumerable<ClientCBSSett> 
+        <div class="table-responsive">
+            <table class="table table-striped table-bordered table-responsive-md table-sm mt-1 text-nowrap" id="cbssetts">
+                <thead>
+                    <tr>
+                        <td>Name</td>
+                        <td>End Point/URL</td> 
+                        <td></td>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                    <tr>                         
+                        <td>@item.CBSSettName</td>
+                        <td>@item.CBSSettEndPoint</td> 
+                        <td>
+                            <a asp-action="managecbssett" asp-route-code="@item.ClientCode" asp-route-appcode="@item.AppCode" asp-route-settcode="@item.CBSSettCode"><span class="fa fa-cogs"></span> Manage</a>
+                        </td> 
+                    </tr>
+                    }
+                </tbody>
+            </table>
+        </div> 
