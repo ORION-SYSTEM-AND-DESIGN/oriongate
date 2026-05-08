@@ -1,0 +1,55 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 16
+VisualStudioVersion = 16.0.29215.179
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "OrionGateBO", "OrionGateBO\OrionGateBO.csproj", "{EF4F1552-519A-47B9-98B7-CCA046F00D1F}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "OrionGateMessages", "OrionGateMessages\OrionGateMessages.csproj", "{3DD5CF63-DD12-4DFD-82B0-422B6EE457AF}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "OrionGateSTPA", "OrionGateSTPA\OrionGateSTPA.csproj", "{E91A07C7-4E8C-405B-871F-B4A7A31832C6}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "DBL", "DBL\DBL.csproj", "{F37D0F3B-F46C-470A-8AB7-15B7EFBB0854}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "APITester", "APITester\APITester.csproj", "{45D2F067-CA00-482D-A592-619687442053}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "OrionGateService", "OrionGateService\OrionGateService.csproj", "{CC9C1452-0BF4-4AAA-8F4F-1F0A965926AC}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{EF4F1552-519A-47B9-98B7-CCA046F00D1F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{EF4F1552-519A-47B9-98B7-CCA046F00D1F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{EF4F1552-519A-47B9-98B7-CCA046F00D1F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{EF4F1552-519A-47B9-98B7-CCA046F00D1F}.Release|Any CPU.Build.0 = Release|Any CPU
+		{3DD5CF63-DD12-4DFD-82B0-422B6EE457AF}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{3DD5CF63-DD12-4DFD-82B0-422B6EE457AF}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{3DD5CF63-DD12-4DFD-82B0-422B6EE457AF}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{3DD5CF63-DD12-4DFD-82B0-422B6EE457AF}.Release|Any CPU.Build.0 = Release|Any CPU
+		{E91A07C7-4E8C-405B-871F-B4A7A31832C6}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{E91A07C7-4E8C-405B-871F-B4A7A31832C6}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{E91A07C7-4E8C-405B-871F-B4A7A31832C6}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{E91A07C7-4E8C-405B-871F-B4A7A31832C6}.Release|Any CPU.Build.0 = Release|Any CPU
+		{F37D0F3B-F46C-470A-8AB7-15B7EFBB0854}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{F37D0F3B-F46C-470A-8AB7-15B7EFBB0854}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F37D0F3B-F46C-470A-8AB7-15B7EFBB0854}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{F37D0F3B-F46C-470A-8AB7-15B7EFBB0854}.Release|Any CPU.Build.0 = Release|Any CPU
+		{45D2F067-CA00-482D-A592-619687442053}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{45D2F067-CA00-482D-A592-619687442053}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{45D2F067-CA00-482D-A592-619687442053}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{45D2F067-CA00-482D-A592-619687442053}.Release|Any CPU.Build.0 = Release|Any CPU
+		{CC9C1452-0BF4-4AAA-8F4F-1F0A965926AC}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{CC9C1452-0BF4-4AAA-8F4F-1F0A965926AC}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{CC9C1452-0BF4-4AAA-8F4F-1F0A965926AC}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{CC9C1452-0BF4-4AAA-8F4F-1F0A965926AC}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {CAA633F5-0708-43E3-9DD9-DD1CF6B720C1}
+	EndGlobalSection
+EndGlobal
